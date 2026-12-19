@@ -55,3 +55,8 @@ python3 -m http.server 8899                  # 然後開 http://127.0.0.1:8899/t
 | NPC/地圖**文字說明**、關鍵角色、敵人描述、立繪對照 | `codex_template.html` 的 `META`（`npcs`/`keyChars`/`foeArt`/`foeDesc`/`partyMeta`）| ✋ 手改 |
 | **任務**分頁（主線六小節、F 級三委託、旗標總表、道具流向）| `codex_template.html` 的 `QUEST_MAIN`/`QUEST_FQ`/`QUEST_FLAGS`/`QUEST_ITEMS`（來源 `docs/story/第一章任務攻略.md`）| ✋ 手改 |
 | **劇情**（總覽的主線流程、世界卡片、action 一覽）| `codex_template.html` 的 `FLOW`/`OV_CARDS`/`ACTIONS` | ✋ 手改 |
+
+
+## 路德篇美術圖冊
+
+`art_atlas.json` 收 161 個項目、176 張參考圖，依 P（人物）、M（魔物）、I（道具）、S（場景）編號。選「美術圖冊」分頁後，可用全域搜尋查名稱或編號，並點開大圖。素材 WebP 放在 `assets-source/codex-art/`，與遊戲內資源隔離；造型候選不等於定案。

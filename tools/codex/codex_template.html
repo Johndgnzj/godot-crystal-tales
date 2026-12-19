@@ -282,6 +282,21 @@ footer{margin-top:72px;border-top:1px solid var(--line-soft);padding-top:16px;fo
   .row .head{flex-wrap:wrap}
   .meta{flex:1 0 100%;order:3;min-width:0}
 }
+/* 美術圖冊：延用原設定集的色彩與卡片，不影響既有資料頁。 */
+.atlas-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.atlas-nav a{border:1px solid var(--line-2);border-radius:9px;padding:5px 10px}
+.atlas-group{scroll-margin-top:145px}
+.atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:14px}
+.atlas-card{min-width:0;scroll-margin-top:140px}
+.atlas-card h4{margin:3px 0 10px;overflow-wrap:anywhere}
+.atlas-card figure{margin:0 0 10px}
+.atlas-card .atlas-visual{display:block;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 50% 55%,#31405b,#1a2236)}
+.atlas-card img{display:block;width:100%;height:185px;object-fit:contain}
+.atlas-card[data-cat="S"] img{height:auto;aspect-ratio:16/9}
+.atlas-card figcaption{color:var(--mut);line-height:1.45;font-size:.85em;margin-top:4px}
+.atlas-card summary{cursor:pointer;color:var(--acc)}
+.atlas-card details p{margin:.45rem 0;color:var(--mut)}
+@media(max-width:600px){.atlas-card img{height:205px}}
 </style>
 
 <header class="top">
@@ -427,7 +442,9 @@ function derive(p){
   r.spd=a.agi;
   return r;
 }
-const SECS=[["ov","總覽"],["party","主角隊伍"],["key","關鍵角色"],["npc","NPC 圖鑑"],["foe","敵人圖鑑"],["skill","技能"],["eq","裝備"],["item","道具"],["shop","商店"],["world","地圖與地區"],["quest","任務"],["exp","經驗與升級"],["formula","戰鬥公式"],["system","系統規格"],["story","劇情與對話"]];
+const ART=__ART_JSON__;
+const ART_GROUPS=[["P","人物"],["M","魔物"],["I","道具"],["S","場景"]];
+const SECS=[["ov","總覽"],["party","主角隊伍"],["key","關鍵角色"],["npc","NPC 圖鑑"],["foe","敵人圖鑑"],["skill","技能"],["eq","裝備"],["item","道具"],["shop","商店"],["world","地圖與地區"],["quest","任務"],["exp","經驗與升級"],["formula","戰鬥公式"],["system","系統規格"],["story","劇情與對話"],["art","美術圖冊"]];
 
 /* ══════════ 狀態 ══════════ */
 const state={mode:null,tab:"ov",q:"",open:{}};
@@ -867,8 +884,11 @@ function render(){
     </div>`;
   }).filter(Boolean);
 
+  const art=ART.filter(a=>mm([a.id,a.title,a.status,...a.images.map(i=>i.label)].join(" ").toLowerCase()));
+  if(hasQ)hits+=art.length;
+
   /* ── 可見性 ── */
-  const has={party:party.length,key:keys.length,npc:npcs.length,foe:foes.length,skill:skills.length,eq:eqGroups.length,item:itemGroups.length,shop:shops.length,world:maps.length,story:cuts.length+dlgs.length};
+  const has={party:party.length,key:keys.length,npc:npcs.length,foe:foes.length,skill:skills.length,eq:eqGroups.length,item:itemGroups.length,shop:shops.length,world:maps.length,story:cuts.length+dlgs.length,art:art.length};
   const show=(id,isStatic)=>hasQ?(!isStatic&&has[id]>0):(mode==="tabs"?tab===id:true);
   const showHero=hasQ?false:(mode==="scroll"||tab==="ov");
 
@@ -997,6 +1017,18 @@ function render(){
     <h3 class="sub">NPC 對話（DLG）<span class="mono c-mut" style="font-size:12px;font-weight:400">　${dlgs.length} 名</span></h3>
     <div style="display:flex;flex-direction:column;gap:9px">${dlgs.join("")}</div></section>`);
 
+  if(show("art")){
+    const groups=ART_GROUPS.map(([prefix,label])=>[prefix,label,art.filter(a=>a.id.startsWith(prefix))]).filter(g=>g[2].length);
+    const header=secHead("art","路德篇美術圖冊",art.length+" 項 · "+art.reduce((n,a)=>n+a.images.length,0)+" 張圖");
+    const categoryLinks=groups.map(([prefix,label,items])=>`<a href="#atlas_${prefix}">${label} ${items.length}</a>`).join("");
+    const sections=groups.map(([prefix,label,items])=>`<section class="atlas-group" id="atlas_${prefix}"><h3 class="sub">${label}</h3>
+      <div class="atlas-grid">${items.map(a=>`<article class="card atlas-card" id="art_${a.id}" data-cat="${prefix}"><span class="mono c-acc">${esc(a.id)}</span>
+        <h4>${esc(a.title)}</h4>
+        ${a.images.map(i=>`<figure><a class="atlas-visual" href="${esc(i.full)}" target="_blank" rel="noopener" aria-label="${esc(i.label)}，開啟大圖"><img src="${esc(i.thumb)}" alt="${esc(i.label)}" loading="lazy" decoding="async"></a><figcaption>${esc(i.label)}</figcaption></figure>`).join("")}
+        <details><summary>${esc(a.status)}</summary>${a.notes.map(note=>`<p>${esc(note)}</p>`).join("")}</details></article>`).join("")}</div></section>`).join("");
+    P.push(`<section class="sec pur" id="sec_art">${header}<p class="lead">第一至七章及尾聲的美術參考，含劇透。可用上方搜尋查編號或名稱，點圖看大圖。「造型候選」不是定案，也不表示已實裝。</p><nav class="atlas-nav" aria-label="美術圖冊分類">${categoryLinks}</nav>${sections}</section>`);
+  }
+
   const main=document.getElementById("main");
   main.innerHTML=P.length
     ? P.join("")+`<footer>水晶傳說 Tale of Crystal · 團隊內部設定資料庫 · 資料快照 tools/codex/data.json · 數值由 build_codex.py 解析 <span class="mono">content_db.tres</span> 產生，變動後重跑產生器即更新。</footer>`
@@ -1042,12 +1074,15 @@ document.getElementById("modeBtn").dataset.act="mode";
 /* ══════════ init ══════════ */
 (function init(){
   let saved=null;try{saved=localStorage.getItem("cq_codex_mode");}catch(e){}
-  state.mode=saved||(window.innerWidth<880?"scroll":"tabs");
+  const artDeepLink=/^#(?:sec_art|atlas_[PIMS]|art_[PIMS]\d{2})$/.test(location.hash);
+  state.mode=artDeepLink?"tabs":(saved||(window.innerWidth<880?"scroll":"tabs"));
+  if(artDeepLink)state.tab="art";
   Object.keys(DLG.cuts||{}).forEach(k=>{state.open["cut_"+k]=true;});
   ["weapon","armor","wrist","boots","acc"].forEach(s=>{state.open["eqg_"+s]=true;});
   ["consumable","material","key"].forEach(c=>{state.open["itg_"+c]=true;});
   const tabsEl=document.getElementById("tabs");
   tabsEl.innerHTML=SECS.map(([id,label])=>`<button data-act="tab" data-id="${id}">${label}</button>`).join("");
   render();
+  if(artDeepLink)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 })();
 </script>

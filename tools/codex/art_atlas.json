@@ -1,0 +1,2498 @@
+[
+  {
+    "id": "P01",
+    "title": "路德",
+    "status": "合格・母圖",
+    "images": [
+      {
+        "label": "路德・風格母圖",
+        "full": "../../assets-source/codex-art/P01.webp",
+        "thumb": "../../assets-source/codex-art/P01-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖色細線、皮革與刺繡構成系列質感。 主題：棕亂髮、紅金披風、舊劍及全身比例符合。"
+    ]
+  },
+  {
+    "id": "P02",
+    "title": "瑪琳",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "瑪琳・既有全身母圖",
+        "full": "../../assets-source/codex-art/P02.webp",
+        "thumb": "../../assets-source/codex-art/P02-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：與路德相同的暖色細線、布織層次；淺藍白的衣色不影響風格。 主題：紅棕高馬尾、綠眼、藍白披肩及全身齊。護符由道具圖另說明。"
+    ]
+  },
+  {
+    "id": "P03",
+    "title": "莉莉",
+    "status": "合格・母圖",
+    "images": [
+      {
+        "label": "莉莉・風格母圖",
+        "full": "../../assets-source/codex-art/P03.webp",
+        "thumb": "../../assets-source/codex-art/P03-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：染色線、深色布層與上金屬邊飾一致。 主題：黑髮、紫眼、墨紫斗篷、木渦旋杖及全身齊。"
+    ]
+  },
+  {
+    "id": "P04",
+    "title": "潔絲",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "潔絲・既有全身母圖",
+        "full": "../../assets-source/codex-art/P04.webp",
+        "thumb": "../../assets-source/codex-art/P04-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：白袍保留細線和織物層次，與同套立繪相容。 主題：金髮、綠眼、白淺藍袍與聖徽符合；全身圖的槌翼數不能逐片數，另由道具特寫驗。"
+    ]
+  },
+  {
+    "id": "P05",
+    "title": "亞倫",
+    "status": "合格・母圖",
+    "images": [
+      {
+        "label": "亞倫・風格母圖",
+        "full": "../../assets-source/codex-art/P05.webp",
+        "thumb": "../../assets-source/codex-art/P05-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：織物、皮革、黃銅、細線用法可作成人角色母圖。 主題：暗旅裝、利落身形、深色披風、藍眼和整體自然。"
+    ]
+  },
+  {
+    "id": "P06",
+    "title": "漢克",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "漢克・原立繪",
+        "full": "../../assets-source/codex-art/P06.webp",
+        "thumb": "../../assets-source/codex-art/P06-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：棕短髮、濃鬍、厚布皮衣和磨舊護腕；以退休冒險者版為準，不是鐵匠。"
+    ]
+  },
+  {
+    "id": "P07",
+    "title": "瑪莎",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "瑪莎・原立繪",
+        "full": "../../assets-source/codex-art/P07.webp",
+        "thumb": "../../assets-source/codex-art/P07-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：棕髮盤髻、藕色裙、灰紫披肩，符合退隱後的家庭形象；不是新戰袍。"
+    ]
+  },
+  {
+    "id": "P08",
+    "title": "緹娜",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "緹娜・原立繪",
+        "full": "../../assets-source/codex-art/P08.webp",
+        "thumb": "../../assets-source/codex-art/P08-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：短黑髮、白金外套、斜背徽章和文件，清楚區分鎮分處制服。"
+    ]
+  },
+  {
+    "id": "P09",
+    "title": "老葛雷",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "老葛雷",
+        "full": "../../assets-source/codex-art/P09.webp",
+        "thumb": "../../assets-source/codex-art/P09-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：褪色布料、補丁及手繪皺褶與母圖同系列。 主題：駝背、菸斗與舊礦工衣著可辨；不與阿吉共用面孔。"
+    ]
+  },
+  {
+    "id": "P10",
+    "title": "巴頓",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "巴頓",
+        "full": "../../assets-source/codex-art/P10.webp",
+        "thumb": "../../assets-source/codex-art/P10-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖棕長袍、細金線與原組相容。 主題：金屬鎮章與長袍可辨鎮長身份，未改作王室角色。"
+    ]
+  },
+  {
+    "id": "P11",
+    "title": "希雅",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "希雅・原立繪",
+        "full": "../../assets-source/codex-art/P11.webp",
+        "thumb": "../../assets-source/codex-art/P11-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：銀白髮、白金袍、淺藍披巾和胸飾；和潔絲、瑪格達分得清。"
+    ]
+  },
+  {
+    "id": "P12",
+    "title": "羅素",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "羅素・原立繪",
+        "full": "../../assets-source/codex-art/P12.webp",
+        "thumb": "../../assets-source/codex-art/P12-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：藍披風、單側鋼肩、鎖甲與抱盔，守備隊長對照磚紅制服的布洛克。"
+    ]
+  },
+  {
+    "id": "P13",
+    "title": "朵拉",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "朵拉・原立繪",
+        "full": "../../assets-source/codex-art/P13.webp",
+        "thumb": "../../assets-source/codex-art/P13-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：紅褐盤髮、酒紅裙、米白圍裙和腰鑰匙；呈現旅店老闆娘。"
+    ]
+  },
+  {
+    "id": "P14",
+    "title": "唐恩",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "唐恩",
+        "full": "../../assets-source/codex-art/P14.webp",
+        "thumb": "../../assets-source/codex-art/P14-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：鐵護腕、棕皮與粗布分材清楚。 主題：短白鬍、皮圍裙、鎚鉗符合鐵匠設定。"
+    ]
+  },
+  {
+    "id": "P15",
+    "title": "吉德",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "吉德",
+        "full": "../../assets-source/codex-art/P15.webp",
+        "thumb": "../../assets-source/codex-art/P15-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：金紋、芥末色與手繪衣摺和原組一致。 主題：後梳黑髮、橄欖綠外衣與錢袋符合道具店主。"
+    ]
+  },
+  {
+    "id": "P16",
+    "title": "米拉",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "米拉・原立繪",
+        "full": "../../assets-source/codex-art/P16.webp",
+        "thumb": "../../assets-source/codex-art/P16-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：紅褐雙麻花辮、綠裙和素色圍裙；此版未拿草束，職能另有鏡草圖佐證。"
+    ]
+  },
+  {
+    "id": "P17",
+    "title": "賽拉斯",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "賽拉斯・既有死靈術士立繪",
+        "full": "../../assets-source/codex-art/P17.webp",
+        "thumb": "../../assets-source/codex-art/P17-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暗布層次、細緻金屬和全身比例與母圖同系列。 主題：帶兜帽及黑晶杖的死靈術士造型可沿用；圖冊分級不把他標為教團成員。"
+    ]
+  },
+  {
+    "id": "P18",
+    "title": "布洛克",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "布洛克・原立繪",
+        "full": "../../assets-source/codex-art/P18.webp",
+        "thumb": "../../assets-source/codex-art/P18-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：磚紅鐵灰制服、老士官姿態、短髮與佩件；不同於羅素的藍罩袍。"
+    ]
+  },
+  {
+    "id": "P19",
+    "title": "薇拉",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "薇拉・原立繪",
+        "full": "../../assets-source/codex-art/P19.webp",
+        "thumb": "../../assets-source/codex-art/P19-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：適中尖耳、眼鏡、灰藍公會制服與文件；不是森林法師。"
+    ]
+  },
+  {
+    "id": "P20",
+    "title": "霍夫曼",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "霍夫曼・原立繪",
+        "full": "../../assets-source/codex-art/P20.webp",
+        "thumb": "../../assets-source/codex-art/P20-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：花白後梳、單片眼鏡、深綠金紋官袍；文件在手，未改制服所屬。"
+    ]
+  },
+  {
+    "id": "P21",
+    "title": "瑪格達",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "瑪格達・原立繪",
+        "full": "../../assets-source/codex-art/P21.webp",
+        "thumb": "../../assets-source/codex-art/P21-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：銀髮頭紗、深藍白金長袍和大聖徽；不同於白袍的希雅。"
+    ]
+  },
+  {
+    "id": "P22",
+    "title": "布魯諾",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "布魯諾・原立繪",
+        "full": "../../assets-source/codex-art/P22.webp",
+        "thumb": "../../assets-source/codex-art/P22-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：成年矮人較矮而肩臂厚實，皮圍裙、雙辮鬍和腰間工匠用具保留。"
+    ]
+  },
+  {
+    "id": "P23",
+    "title": "梅格",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "梅格・原立繪",
+        "full": "../../assets-source/codex-art/P23.webp",
+        "thumb": "../../assets-source/codex-art/P23-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：紅棕髻插筆、淺藍圍裙配白衣、帳冊與鑰匙；無須補算盤才認得。"
+    ]
+  },
+  {
+    "id": "P24",
+    "title": "奧托",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "奧托・原立繪",
+        "full": "../../assets-source/codex-art/P24.webp",
+        "thumb": "../../assets-source/codex-art/P24-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：濃鬍、暖褐長圍裙、搭巾與木杯，明確是石橋居老闆。"
+    ]
+  },
+  {
+    "id": "P25",
+    "title": "朗恩",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "朗恩・原立繪",
+        "full": "../../assets-source/codex-art/P25.webp",
+        "thumb": "../../assets-source/codex-art/P25-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線、布料與配件維持既有系列質感，全身與透明邊緣完整。 主題：繃帶、軍綠輕甲、缺角護肩、大劍和爽朗姿態保留；屬第二章支線。"
+    ]
+  },
+  {
+    "id": "P26",
+    "title": "艾琳娜",
+    "status": "合格",
+    "images": [
+      {
+        "label": "艾琳娜・全身立繪",
+        "full": "../../assets-source/codex-art/P26.webp",
+        "thumb": "../../assets-source/codex-art/P26-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：青灰短披與銀線幾何紋，衣料和皮革均可辨；比例、邊緣完整。 主題：低髻眼鏡、三環短杖、書冊及非戰鬥型宮廷職責均符合。"
+    ]
+  },
+  {
+    "id": "P27",
+    "title": "柯爾文",
+    "status": "合格",
+    "images": [
+      {
+        "label": "柯爾文・宮廷首席法師",
+        "full": "../../assets-source/codex-art/P27.webp",
+        "thumb": "../../assets-source/codex-art/P27-thumb.webp"
+      }
+    ],
+    "notes": [
+      "風格合格：靛藍布層、細緻金線和膚色明暗與母圖一致。內容合格：灰黑長髮、短鬚、高領朝服、徽章與完整長杖，沒有一眼就能識破的教團符號。"
+    ]
+  },
+  {
+    "id": "P28",
+    "title": "諾菈",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "諾菈・祭壇後的休養期",
+        "full": "../../assets-source/codex-art/P28.webp",
+        "thumb": "../../assets-source/codex-art/P28-thumb.webp"
+      }
+    ],
+    "notes": [
+      "風格合格：暖灰麻布和草綠披巾沿用細線與有層次的布紋，全身未裁。內容合格：是能自主站立的休養期版本，不加診斷或咒紋；髮型與便服是造型提案。"
+    ]
+  },
+  {
+    "id": "P29",
+    "title": "國王",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "休斯城國王・正裝造型",
+        "full": "../../assets-source/codex-art/P29.webp",
+        "thumb": "../../assets-source/codex-art/P29-thumb.webp"
+      }
+    ],
+    "notes": [
+      "風格合格：金繡、紫白織物及全身比例與莉莉和柯爾文的立繪相容。內容合格：以紫眼和紫色衣料暗示莉莉父女關係，王冠能辨身份、不畫武裝；這是正裝造型提案，不是第六章病床戲服。"
+    ]
+  },
+  {
+    "id": "P30",
+    "title": "阿吉（礦工，回憶／名冊形象；不暗示生死）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "阿吉",
+        "full": "../../assets-source/codex-art/P30.webp",
+        "thumb": "../../assets-source/codex-art/P30-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖棕工作布、厚鞋與有色線稿接續芳蕾鎮原立繪。 主題：是舊礦工生活回憶形象；不畫骸骨或將守衛、唐恩造型挪用，不交代生死。"
+    ]
+  },
+  {
+    "id": "P31",
+    "title": "礦口守衛",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "礦口守衛",
+        "full": "../../assets-source/codex-art/P31.webp",
+        "thumb": "../../assets-source/codex-art/P31-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：粗毛披巾、絎縫外套與舊革皮帶的筆觸和母圖一致。 主題：以厚衣、受寒表情對應北礦站哨；無王室徽記，未畫成交接過場。"
+    ]
+  },
+  {
+    "id": "P32",
+    "title": "休斯城門衛兵／祭壇護送領隊",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "休斯城門衛兵／祭壇護送領隊",
+        "full": "../../assets-source/codex-art/P32.webp",
+        "thumb": "../../assets-source/codex-art/P32-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：藍灰隊服與磨鈍銀肩甲、舊革腰帶分材清楚；保留母圖的細筆輪廓。 主題：持掌示停、開面盔與城門徽是執勤提案；與布洛克及第六章指揮官區分，沒有反派標識。"
+    ]
+  },
+  {
+    "id": "P33",
+    "title": "未涉案的衛隊指揮官",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "未涉案的衛隊指揮官",
+        "full": "../../assets-source/codex-art/P33.webp",
+        "thumb": "../../assets-source/codex-art/P33-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：低彩藍黑軍常服、布肩帶與銀線較城門執勤服沉穩，人物頭腳完整。 主題：以持副本取代作戰動作，對應獨立見證；女性形象只是未定名角色的造型方案。"
+    ]
+  },
+  {
+    "id": "P34",
+    "title": "隨行術士",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "隨行術士",
+        "full": "../../assets-source/codex-art/P34.webp",
+        "thumb": "../../assets-source/codex-art/P34-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：薄布長襟、有色細線與老皮靴屬同一組材質表現，輪廓較衛兵窄。 主題：無正式衛隊標誌，也無教團徽或邪光；僅以實際引導行為辨識，不把外貌當成罪證。"
+    ]
+  },
+  {
+    "id": "P35",
+    "title": "噬根教團追兵",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "噬根教團追兵",
+        "full": "../../assets-source/codex-art/P35.webp",
+        "thumb": "../../assets-source/codex-art/P35-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暗青多層粗布及皮革有亞倫原圖的材質感。 主題：連帽布裝，和賽拉斯及柯爾文的辨識配件區隔，不指定追兵身分或教團制式裝。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "P36",
+    "title": "溪畔路匪甲",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "溪畔路匪甲",
+        "full": "../../assets-source/codex-art/P36.webp",
+        "thumb": "../../assets-source/codex-art/P36-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：赭黃衣、灰巾以磨損邊與細線表現。 主題：寬壯短身、旅袋和日常靴，與路匪乙有輪廓差。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "P37",
+    "title": "溪畔路匪乙",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "溪畔路匪乙",
+        "full": "../../assets-source/codex-art/P37.webp",
+        "thumb": "../../assets-source/codex-art/P37-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：藍灰布、消光紅腰帶延續民間旅裝。 主題：較高瘦、斜分短髮與小水壺，與甲的配色和輪廓分開。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "P38",
+    "title": "診棚父親",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "診棚父親",
+        "full": "../../assets-source/codex-art/P38.webp",
+        "thumb": "../../assets-source/codex-art/P38-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：灰藍布衫、舊背心與磨損衣角用細線和暖冷交疊分材。 主題：只給邀人核對藥量的父親樸素服裝與小藥包，未添加身份或診斷。"
+    ]
+  },
+  {
+    "id": "P39",
+    "title": "診棚孩子",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "診棚孩子",
+        "full": "../../assets-source/codex-art/P39.webp",
+        "thumb": "../../assets-source/codex-art/P39-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細辮、低彩藍背心和矮凳延續舊城布木質感，身形、足部完整。 主題：診棚孩子無可辨病名或病徵，與第五章的黃披肩低街孩子區分。"
+    ]
+  },
+  {
+    "id": "P40",
+    "title": "教會側門門徒",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "教會側門門徒",
+        "full": "../../assets-source/codex-art/P40.webp",
+        "thumb": "../../assets-source/codex-art/P40-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：藍灰布袍、米色圍裙與精細衣紋接續角色立繪。 主題：捲袖方便幫忙搬抬，沒有借用潔絲的武器或王室徽記。"
+    ]
+  },
+  {
+    "id": "P41",
+    "title": "藥棚傷者",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "藥棚傷者",
+        "full": "../../assets-source/codex-art/P41.webp",
+        "thumb": "../../assets-source/codex-art/P41-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：亞麻繃帶、披巾和擔架木桿材質可辨；人物與四個把手完整。 主題：藥棚傷者在便攜布擔架邊等候撤離，未設定傷勢成因或診斷。"
+    ]
+  },
+  {
+    "id": "P42",
+    "title": "低街孩子",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "低街孩子",
+        "full": "../../assets-source/codex-art/P42.webp",
+        "thumb": "../../assets-source/codex-art/P42-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：蜂蜜色短雨披、齊耳黑髮比第一版更易辨識；保留原組手繪布料質感。 主題：無名低街孩子，造型與路德區分，不附會親緣、武裝或特殊身世。"
+    ]
+  },
+  {
+    "id": "P43",
+    "title": "低街成年居民",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "低街成年居民",
+        "full": "../../assets-source/codex-art/P43.webp",
+        "thumb": "../../assets-source/codex-art/P43-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：日常粗布與外層披巾，紋理和陰影不壓過身形。 主題：街坊成年居民的獨立識別形象，未指認她是低街孩子的親屬。"
+    ]
+  },
+  {
+    "id": "P44",
+    "title": "公會傷者",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "公會傷者",
+        "full": "../../assets-source/codex-art/P44.webp",
+        "thumb": "../../assets-source/codex-art/P44-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：靛藍粗布與舊木架的筆觸和布帶有清楚層次。 主題：簡單吊帶、坐姿對應在公會等候的傷者，不與藥棚傷者共用立繪。"
+    ]
+  },
+  {
+    "id": "P45",
+    "title": "王都傳信兵",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "王都傳信兵",
+        "full": "../../assets-source/codex-art/P45.webp",
+        "thumb": "../../assets-source/codex-art/P45-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：藍灰罩袍、霧金邊與城門配色呼應。 主題：傳信皮袋和未展紙卷一眼能辨，沒有加不相干的指揮官甲胄。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "P46",
+    "title": "礦工工裝原型",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "礦工工裝原型",
+        "full": "../../assets-source/codex-art/P46.webp",
+        "thumb": "../../assets-source/codex-art/P46-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：石塵悶色、磨舊皮圍裙及布料摺痕。 主題：礦工日常工裝示意，不是阿吉或任何已指名的礦工，不暗示生死。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "M01",
+    "title": "掠翅鳥",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "掠翅鳥",
+        "full": "../../assets-source/codex-art/M01.webp",
+        "thumb": "../../assets-source/codex-art/M01-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：分層棕羽和爪的細筆符合母圖；透明邊緣與翼尖完整。 主題：雙翼與俯衝爪姿可辨林間猛禽。"
+    ]
+  },
+  {
+    "id": "M02",
+    "title": "綠黏史萊姆",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "綠黏史萊姆",
+        "full": "../../assets-source/codex-art/M02.webp",
+        "thumb": "../../assets-source/codex-art/M02-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：半透明顏料層、邊緣筆觸可見，明綠為物種材質而非背景。 主題：無骨的黏液輪廓和圓形眼點可辨，維持教學小怪。"
+    ]
+  },
+  {
+    "id": "M03",
+    "title": "巨牙蟲",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "巨牙蟲",
+        "full": "../../assets-source/codex-art/M03.webp",
+        "thumb": "../../assets-source/codex-art/M03-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：褐色甲節、泥土和象牙色顎列可靠有色細線分開。 主題：只見節殼與環形顎牙，不加眼睛；下方泥塊是出土姿勢。"
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "野狼",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "野狼",
+        "full": "../../assets-source/codex-art/M04.webp",
+        "thumb": "../../assets-source/codex-art/M04-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：灰鬃、爪與土石用原組细線和層次，四足完整。 主題：普通狼保留灰尾和毛皮土色，與黑紋狼的脈狀紋分開。"
+    ]
+  },
+  {
+    "id": "M05",
+    "title": "洞熊／東之森凶暴熊（先比對是否共用）",
+    "status": "合格・基準及複戰",
+    "images": [
+      {
+        "label": "洞熊／東之森凶暴熊｜基準",
+        "full": "../../assets-source/codex-art/M05.webp",
+        "thumb": "../../assets-source/codex-art/M05-thumb.webp"
+      },
+      {
+        "label": "東之森凶暴熊｜複戰",
+        "full": "../../assets-source/codex-art/M05-2.webp",
+        "thumb": "../../assets-source/codex-art/M05-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：厚棕毛束、陰影和爪質感延續手繪母圖。 主題：北礦洞熊原圖可作森林同種基準；眼邊舊疤可辨。後遇版本另驗收前足傷痕。",
+      "畫風：復用原本毛束、舊眼疤、肩背和爪輪廓；新增一處低彩疤痕。 主題：複戰前足有亞倫留下的傷，頭臉舊傷仍在；不混成受黑晶汙染的狂暴洞熊。"
+    ]
+  },
+  {
+    "id": "M06",
+    "title": "狂暴洞熊",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "狂暴洞熊",
+        "full": "../../assets-source/codex-art/M06.webp",
+        "thumb": "../../assets-source/codex-art/M06-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用熊厚重體型及毛束材質，紫黑異變不掩蓋輪廓。 主題：採黑晶汙染型的狂亂眼色與前肢異變；不是第一章蜂蜜老樹前的新傷。"
+    ]
+  },
+  {
+    "id": "M07",
+    "title": "哥布林拾荒者",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "哥布林拾荒者",
+        "full": "../../assets-source/codex-art/M07.webp",
+        "thumb": "../../assets-source/codex-art/M07-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：黃綠皮、粗布與皮背囊沿用低彩手繪筆觸。 主題：矮小駝背、袋和破衣可辨拾荒者，與頭目的掠來護甲分開。"
+    ]
+  },
+  {
+    "id": "M08",
+    "title": "哥布林頭目",
+    "status": "合格",
+    "images": [
+      {
+        "label": "哥布林頭目",
+        "full": "../../assets-source/codex-art/M08.webp",
+        "thumb": "../../assets-source/codex-art/M08-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：從黑白輪廓重畫彩色材質，深銅、鉚釘、舊皮與綠皮膚清楚。 主題：承接拾荒者同種尖耳及鼻形，頭目透過體格與掠來的異材護甲區分。"
+    ]
+  },
+  {
+    "id": "M09",
+    "title": "獸人挖掘者",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "獸人挖掘者",
+        "full": "../../assets-source/codex-art/M09.webp",
+        "thumb": "../../assets-source/codex-art/M09-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：粗骨骼、舊皮甲和岩鎬以有色細線繪製，頭腳完整。 主題：挖掘者有礦鎬和粗重身形，不合併成哥布林。"
+    ]
+  },
+  {
+    "id": "M10",
+    "title": "礦坑飛魔",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "礦坑飛魔",
+        "full": "../../assets-source/codex-art/M10.webp",
+        "thumb": "../../assets-source/codex-art/M10-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：翼膜、細藍晶面與灰紫皮對比分明，雙翼完整。 主題：小型飛魔帶礦晶，不與黑影小魔的煙霧質地混用。"
+    ]
+  },
+  {
+    "id": "M11",
+    "title": "骷髏礦工",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "骷髏礦工",
+        "full": "../../assets-source/codex-art/M11.webp",
+        "thumb": "../../assets-source/codex-art/M11-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：灰骨、土色破布、磨舊鐵鎬維持低彩手繪。 主題：礦帽和工具保留昔日工種；不指認成阿吉或指定遺體。"
+    ]
+  },
+  {
+    "id": "M12",
+    "title": "暗影小魔",
+    "status": "合格",
+    "images": [
+      {
+        "label": "暗影小魔",
+        "full": "../../assets-source/codex-art/M12.webp",
+        "thumb": "../../assets-source/codex-art/M12-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：將黑色剪影重畫成有灰紫煙層、翼膜和爪光的全身圖。 主題：圓頭、小翼與散煙腿保留小型暗影特徵，不是大型異變魔影。"
+    ]
+  },
+  {
+    "id": "M13",
+    "title": "異變的魔影",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "異變的魔影",
+        "full": "../../assets-source/codex-art/M13.webp",
+        "thumb": "../../assets-source/codex-art/M13-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：深灰紫半透煙影和鬚狀線有可辨層次，輪廓完整。 主題：大翼、無足影形突顯是礦山異影，不是炎龍或暗影小魔。"
+    ]
+  },
+  {
+    "id": "M14",
+    "title": "炎龍（黑晶汙染型態）",
+    "status": "合格",
+    "images": [
+      {
+        "label": "炎龍・黑晶汙染型態",
+        "full": "../../assets-source/codex-art/M14.webp",
+        "thumb": "../../assets-source/codex-art/M14-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：細線與磨舊銅紅鱗片沿用母圖材質語彙；全形在畫內。 主題：四足雙翼、黑晶寄生點清楚，未曝核心，不暗示牠是邪神。"
+    ]
+  },
+  {
+    "id": "M15",
+    "title": "黑紋狼",
+    "status": "合格",
+    "images": [
+      {
+        "label": "黑紋狼",
+        "full": "../../assets-source/codex-art/M15.webp",
+        "thumb": "../../assets-source/codex-art/M15-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用野狼灰棕毛層和低伏姿，深色枝紋可讀，未靠發光。 主題：對應大道較早登場的黑紋野狼，沒有提早在身上畫可定罪的教團符號。"
+    ]
+  },
+  {
+    "id": "M16",
+    "title": "舊隧道狼王",
+    "status": "合格",
+    "images": [
+      {
+        "label": "舊隧道狼王",
+        "full": "../../assets-source/codex-art/M16.webp",
+        "thumb": "../../assets-source/codex-art/M16-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：粗鬃、抬首正面量感與黑灰毛絲處理同組；第二稿改掉初版與普通黑紋狼太相像的姿態。 主題：體格和較密的黑紋讓舊隧道狼王能與同行小狼一眼區別。"
+    ]
+  },
+  {
+    "id": "M17",
+    "title": "祭壇守護者（未汙染石像與甦醒黑晶型態同一設計，狀態可辨）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "祭壇守護者｜石像",
+        "full": "../../assets-source/codex-art/M17.webp",
+        "thumb": "../../assets-source/codex-art/M17-thumb.webp"
+      },
+      {
+        "label": "祭壇守護者｜黑晶甦醒",
+        "full": "../../assets-source/codex-art/M17-2.webp",
+        "thumb": "../../assets-source/codex-art/M17-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：淡砂岩筆觸、低彩植物刻紋承接祭壇石面用色。 主題：石像眼槽與肩座失光，四足像支柱，未汙染狀態已建立。",
+      "畫風：沿用同一石像輪廓、角度及材質，只增加深色肩部晶與裂紋。 主題：與黑晶汙染甦醒對照；沒有另造一隻魔物或混成炎龍。"
+    ]
+  },
+  {
+    "id": "M18",
+    "title": "角兔（第二章大道遭遇）",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "角兔",
+        "full": "../../assets-source/codex-art/M18.webp",
+        "thumb": "../../assets-source/codex-art/M18-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：短棕毛、內耳和獨角細線清楚。 主題：單額角可辨，出現在第二章大道淺段。"
+    ]
+  },
+  {
+    "id": "M19",
+    "title": "荊棘野豬（第二章大道與封鎖區）",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "荊棘野豬",
+        "full": "../../assets-source/codex-art/M19.webp",
+        "thumb": "../../assets-source/codex-art/M19-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：豬鬃、木刺與苔色分材且不混作黑晶。 主題：低重心、兩牙與背部荊棘可辨；第二章大道與封鎖區出現。"
+    ]
+  },
+  {
+    "id": "M20",
+    "title": "大道碩鼠（第二章舊隧道）",
+    "status": "合格",
+    "images": [
+      {
+        "label": "大道碩鼠",
+        "full": "../../assets-source/codex-art/M20.webp",
+        "thumb": "../../assets-source/codex-art/M20-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：棕灰毛束與角兔、野狼舊圖同系列，肉色長尾和前爪完整。 主題：保留碩鼠的低重心、圓耳、對門牙與裸長尾，對應舊隧道遭遇。"
+    ]
+  },
+  {
+    "id": "M21",
+    "title": "朽木甲蟲（第二章舊隧道）",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "朽木甲蟲",
+        "full": "../../assets-source/codex-art/M21.webp",
+        "thumb": "../../assets-source/codex-art/M21-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：木甲分節、青苔和細足用同一畫種處理。 主題：有朽木般拱殼與節足，第二章舊隧道遭遇，與巨牙蟲區隔。"
+    ]
+  },
+  {
+    "id": "I01",
+    "title": "鏡草",
+    "status": "合格",
+    "images": [
+      {
+        "label": "鏡草",
+        "full": "../../assets-source/codex-art/I01.webp",
+        "thumb": "../../assets-source/codex-art/I01-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：以細葉脈和冷暖漸層取代舊像素格，手繪礦物光澤與自然葉肉並存。 主題：保留四片長葉、中央淡色花苞與銀藍反光葉尖；仍是米拉採藥委託的植物。"
+    ]
+  },
+  {
+    "id": "I02",
+    "title": "狼牙",
+    "status": "合格・沿用",
+    "images": [
+      {
+        "label": "狼牙",
+        "full": "../../assets-source/codex-art/I02.webp",
+        "thumb": "../../assets-source/codex-art/I02-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：象牙色層次與粗繩有原組手繪質感，非低解析圖示。 主題：兩枚獠牙綁成一組，可與一般獸皮區分。"
+    ]
+  },
+  {
+    "id": "I03",
+    "title": "獸皮",
+    "status": "合格",
+    "images": [
+      {
+        "label": "獸皮",
+        "full": "../../assets-source/codex-art/I03.webp",
+        "thumb": "../../assets-source/codex-art/I03-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：分層手繪毛束與暖灰陰影，與立繪布皮材質同世界。 主題：洞熊的厚毛製甲材料，與狼牙證物、棄用舊狼皮分開。"
+    ]
+  },
+  {
+    "id": "I04",
+    "title": "礦工帽",
+    "status": "合格",
+    "images": [
+      {
+        "label": "礦工帽",
+        "full": "../../assets-source/codex-art/I04.webp",
+        "thumb": "../../assets-source/codex-art/I04-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：銹斑、薄反光和暗色描線取代舊像素格，保留手繪鐵質。 主題：通用舊礦工帽，保留正中加固帶與橢圓無字額牌，不將舊支線的阿吉頭盔認定為正史證物。"
+    ]
+  },
+  {
+    "id": "I05",
+    "title": "莉莉的木質雙渦旋法杖（由原立繪與設計核對）",
+    "status": "合格・對照原立繪",
+    "images": [
+      {
+        "label": "莉莉的木質雙渦旋法杖",
+        "full": "../../assets-source/codex-art/I05.webp",
+        "thumb": "../../assets-source/codex-art/I05-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：由原立繪與杖稿交叉核對紅棕雙渦旋、紫色小石和木紋。"
+    ]
+  },
+  {
+    "id": "I06",
+    "title": "潔絲的六翼釘頭錘（同上）",
+    "status": "合格・全形與六翼細節",
+    "images": [
+      {
+        "label": "潔絲的六翼釘頭錘",
+        "full": "../../assets-source/codex-art/I06.webp",
+        "thumb": "../../assets-source/codex-art/I06-thumb.webp"
+      },
+      {
+        "label": "I06b 潔絲六翼釘頭錘・六翼特寫",
+        "full": "../../assets-source/codex-art/I06-2.webp",
+        "thumb": "../../assets-source/codex-art/I06-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：銀白本體、淺藍握布與舊金收邊沿用潔絲造型，六翼另用特寫逐片核對。"
+    ]
+  },
+  {
+    "id": "I07",
+    "title": "路德起始短劍（不是父親的劍）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "路德起始短劍",
+        "full": "../../assets-source/codex-art/I07.webp",
+        "thumb": "../../assets-source/codex-art/I07-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：短而樸素、無鍍金與飾帶，和後面父親交付的舊劍明確分開。"
+    ]
+  },
+  {
+    "id": "I08",
+    "title": "父親的舊劍與鞘",
+    "status": "合格・對照原立繪",
+    "images": [
+      {
+        "label": "父親的舊劍與鞘",
+        "full": "../../assets-source/codex-art/I08.webp",
+        "thumb": "../../assets-source/codex-art/I08-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：沿路德原立繪配色，暖金舊護手與紅棕劍鞘同列，保留劍鞘收紙的情節。"
+    ]
+  },
+  {
+    "id": "I09",
+    "title": "瑪琳的瑪瑙護符",
+    "status": "合格",
+    "images": [
+      {
+        "label": "瑪琳・瑪瑙護符",
+        "full": "../../assets-source/codex-art/I09.webp",
+        "thumb": "../../assets-source/codex-art/I09-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：瑪瑙條帶、銅框與磨舊皮繩材質有區隔，筆觸與原立繪配件一致。 主題：家傳小物、不發光、形體與希雅祈福護符區別；保留獨立道具造型。"
+    ]
+  },
+  {
+    "id": "I10",
+    "title": "瑪莎給路德的護身戒",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "瑪莎給路德的護身戒",
+        "full": "../../assets-source/codex-art/I10.webp",
+        "thumb": "../../assets-source/codex-art/I10-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暗金屬、磨痕和淺刻線沿用瑪莎配件的手繪質感。 主題：素戒、無寶石或亮光；是家人給的護身物，不是女神記號。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "I11",
+    "title": "希雅的祈福護符",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "希雅的祈福護符",
+        "full": "../../assets-source/codex-art/I11.webp",
+        "thumb": "../../assets-source/codex-art/I11-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：淺藍繩編與布袋刺繡對照希雅服裝。 主題：腕用細繩配小布護符，和瑪莎瑪瑙吊墜分開；沒有治癒光。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "I12",
+    "title": "父親劍鞘裡的三行紙",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "I12a 三行紙・第一章",
+        "full": "../../assets-source/codex-art/I12.webp",
+        "thumb": "../../assets-source/codex-art/I12-thumb.webp"
+      },
+      {
+        "label": "I12b 父親劍鞘裡的三行紙・尾聲",
+        "full": "../../assets-source/codex-art/I12-2.webp",
+        "thumb": "../../assets-source/codex-art/I12-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：逐字核對第一章三行與尾聲旁註，「查黑晶」沒有劃掉。"
+    ]
+  },
+  {
+    "id": "I13",
+    "title": "老葛雷的失蹤礦工名單",
+    "status": "合格",
+    "images": [
+      {
+        "label": "老葛雷的失蹤礦工名單",
+        "full": "../../assets-source/codex-art/I13.webp",
+        "thumb": "../../assets-source/codex-art/I13-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：紙纖維、磨白摺痕和墨跡延續道具筆觸。 主題：折起／攤開是同一張紙的兩個狀態，左右欄僅示意姓名與住址，不添加假人名、公印或生死結論。"
+    ]
+  },
+  {
+    "id": "I14",
+    "title": "阿吉的木盒",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "阿吉的木盒",
+        "full": "../../assets-source/codex-art/I14.webp",
+        "thumb": "../../assets-source/codex-art/I14-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖色木理、雕葉陰影、榫角磨痕均可辨。 主題：阿吉給女兒的親手刻製婚禮禮物；閉盒，不替故事指定內藏物。"
+    ]
+  },
+  {
+    "id": "I15",
+    "title": "採集蜂蜜用陶罐",
+    "status": "合格",
+    "images": [
+      {
+        "label": "採集蜂蜜用陶罐",
+        "full": "../../assets-source/codex-art/I15.webp",
+        "thumb": "../../assets-source/codex-art/I15-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：粗陶刮痕與淺刻帶，呈一致的暖色手繪質感。 主題：寬口空陶罐明確可供採集，形狀與窄口蜂蜜酒壺區分。"
+    ]
+  },
+  {
+    "id": "I16",
+    "title": "烈火蜂蜜",
+    "status": "合格",
+    "images": [
+      {
+        "label": "烈火蜂蜜",
+        "full": "../../assets-source/codex-art/I16.webp",
+        "thumb": "../../assets-source/codex-art/I16-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：深紅琥珀的液面與沒有釉光的陶土區隔，仍是同系列手繪。 主題：東之森老樹取得的釀製原料；見蜂巢一角而無實際火焰，沿用採集陶罐。"
+    ]
+  },
+  {
+    "id": "I17",
+    "title": "吉德的蜂蜜酒壺",
+    "status": "合格",
+    "images": [
+      {
+        "label": "吉德的蜂蜜酒壺",
+        "full": "../../assets-source/codex-art/I17.webp",
+        "thumb": "../../assets-source/codex-art/I17-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：陶釉、軟木和綁口亞麻質地分明，暖棕線與原組一致。 主題：窄口有塞的酒壺而非藥瓶；對應吉德釀製後交給守衛的酒。"
+    ]
+  },
+  {
+    "id": "I18",
+    "title": "巴頓的請願書",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "巴頓的請願書",
+        "full": "../../assets-source/codex-art/I18.webp",
+        "thumb": "../../assets-source/codex-art/I18-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：折痕、暖褐紙纖維與哑光紅蠟和早期鎮上道具相容。 主題：井紋是本圖的辨識用途，紙面只是求援；不畫成有入關效力的證明。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I19",
+    "title": "布洛克的立功通報",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "布洛克的立功通報",
+        "full": "../../assets-source/codex-art/I19.webp",
+        "thumb": "../../assets-source/codex-art/I19-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：灰米紙與紅褐橢圓印保持手繪印質，已去掉現代英文字。 主題：翻面才看得到立功補記和哨站柵欄印記，跟獨立通行證有別。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I20",
+    "title": "王都通行證",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "王都通行證",
+        "full": "../../assets-source/codex-art/I20.webp",
+        "thumb": "../../assets-source/codex-art/I20-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：象牙紙材、深藍封印和王室胸針背面的花葉語彙相容。 主題：獨立便攜通行憑證，不拿哨站通報替代。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I21",
+    "title": "瑪格達的教會作保文書",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "瑪格達的教會作保文書",
+        "full": "../../assets-source/codex-art/I21.webp",
+        "thumb": "../../assets-source/codex-art/I21-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：冷藍灰蠟印與淡纖維紙像教會常用品。 主題：教會作保使用窄長紙形和葉徽，和王都通行證分得開。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I22",
+    "title": "舊水道調查委託狀",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "舊水道調查委託狀",
+        "full": "../../assets-source/codex-art/I22.webp",
+        "thumb": "../../assets-source/codex-art/I22-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖舊紙與淡鉛筆線沿用濕運送紀錄的文書質感。 主題：備查正面，背面由兩折線畫出到水門的路，不標出超出已知的情報。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I23",
+    "title": "賽拉斯懸賞單（只露名，不畫臉）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "賽拉斯懸賞單",
+        "full": "../../assets-source/codex-art/I23.webp",
+        "thumb": "../../assets-source/codex-art/I23-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：紙上只有清楚、人工筆感的標題，其餘保持淡筆觸。 主題：逐字核對『賽拉斯』三字，不畫臉，讓同伴無法憑圖認出死靈術士。 文書標誌屬造型候選。"
+    ]
+  },
+  {
+    "id": "I24",
+    "title": "莉莉的王室胸針",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "莉莉的王室胸針",
+        "full": "../../assets-source/codex-art/I24.webp",
+        "thumb": "../../assets-source/codex-art/I24-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：低調舊金與深藍琺瑯細邊。 主題：同一枚胸針正背面，背面才露出王室刻紋。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "I25",
+    "title": "黑晶原礦（含碎屑）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "黑晶原礦與碎屑",
+        "full": "../../assets-source/codex-art/I25.webp",
+        "thumb": "../../assets-source/codex-art/I25-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：不規則黑礦、暗紫內紋、兩小碎屑，不作成可攜魔石。"
+    ]
+  },
+  {
+    "id": "I26",
+    "title": "聚落守護水晶（正常淡綠、黑化、失光三狀態）",
+    "status": "合格・三態齊",
+    "images": [
+      {
+        "label": "聚落守護水晶｜正常淡綠",
+        "full": "../../assets-source/codex-art/I26.webp",
+        "thumb": "../../assets-source/codex-art/I26-thumb.webp"
+      },
+      {
+        "label": "聚落守護水晶｜黑化",
+        "full": "../../assets-source/codex-art/I26-2.webp",
+        "thumb": "../../assets-source/codex-art/I26-2-thumb.webp"
+      },
+      {
+        "label": "聚落守護水晶｜失光",
+        "full": "../../assets-source/codex-art/I26-3.webp",
+        "thumb": "../../assets-source/codex-art/I26-3-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：半透明淡綠切面、低石座為手繪造型。 主題：一般守護水晶正常，不是黑晶原礦。",
+      "畫風：沿用同一外形，紫黑染色與裂紋造成材質差異。 主題：黑化仍有殘光，沒有爆炸及媒介推論。",
+      "畫風：同一底座和輪廓，失去光澤，轉為霧灰。 主題：畫失光而非另種水晶，不揭示誰改動。"
+    ]
+  },
+  {
+    "id": "I27",
+    "title": "未汙染天然水晶（淡藍）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "未汙染天然淡藍水晶",
+        "full": "../../assets-source/codex-art/I27.webp",
+        "thumb": "../../assets-source/codex-art/I27-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：淡藍天然晶簇長在灰色岩層，外形不是被切磨的寶石。"
+    ]
+  },
+  {
+    "id": "I28",
+    "title": "可攜魔石（形體與天然礦分開）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "可攜魔石",
+        "full": "../../assets-source/codex-art/I28.webp",
+        "thumb": "../../assets-source/codex-art/I28-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：可攜版本做成圓鈍卵形配舊皮束帶，不長在岩盤，也不是淡綠結界水晶。"
+    ]
+  },
+  {
+    "id": "I29",
+    "title": "瑪琳右腕咒印（發作／穩定淡痕）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "I29a 瑪琳右腕咒印・發作",
+        "full": "../../assets-source/codex-art/I29.webp",
+        "thumb": "../../assets-source/codex-art/I29-thumb.webp"
+      },
+      {
+        "label": "I29b 瑪琳右腕咒印・穩定淡痕",
+        "full": "../../assets-source/codex-art/I29-2.webp",
+        "thumb": "../../assets-source/codex-art/I29-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：同一個瑪琳右腕構圖，發作黑紋轉成同位置淡痕，沒有清成無痕。"
+    ]
+  },
+  {
+    "id": "I30",
+    "title": "女神記號（未啟動／淡綠啟動）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "I30a 路德女神記號・未啟動",
+        "full": "../../assets-source/codex-art/I30.webp",
+        "thumb": "../../assets-source/codex-art/I30-thumb.webp"
+      },
+      {
+        "label": "I30b 路德女神記號・淡綠啟動",
+        "full": "../../assets-source/codex-art/I30-2.webp",
+        "thumb": "../../assets-source/codex-art/I30-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：由原立繪線條與手繪材質比對，透明輪廓和局部細節清楚。 主題：同一版胸前服裝，未啟動近乎無色、啟動淡綠，不當成別針或治癒效果。"
+    ]
+  },
+  {
+    "id": "I31",
+    "title": "舊水道空藥箱",
+    "status": "合格",
+    "images": [
+      {
+        "label": "舊水道空藥箱",
+        "full": "../../assets-source/codex-art/I31.webp",
+        "thumb": "../../assets-source/codex-art/I31-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：粗木紋、磨暗金屬角與舊紙籤和同批手繪材質一致。 主題：打開後確為空箱，可看見内部分隔；破紙痕與貨封可互相對照，沒有黑晶。"
+    ]
+  },
+  {
+    "id": "I32",
+    "title": "撕裂的貨封／封條",
+    "status": "合格",
+    "images": [
+      {
+        "label": "撕裂的貨封／封條",
+        "full": "../../assets-source/codex-art/I32.webp",
+        "thumb": "../../assets-source/codex-art/I32-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：破紙纖維、薄紙折痕及按壓蠟泥分眼可辨。 主題：撕裂處在紙尾而不是封泥；保留對照空藥箱的用途，不用王室徽推斷來源。"
+    ]
+  },
+  {
+    "id": "I33",
+    "title": "賽拉斯拿走的藥匣",
+    "status": "合格",
+    "images": [
+      {
+        "label": "賽拉斯拿走的藥匣",
+        "full": "../../assets-source/codex-art/I33.webp",
+        "thumb": "../../assets-source/codex-art/I33-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：耐磨木色與皮帶、古銅扣的材質各自清楚。 主題：較小、閉合、可攜，與運輸空箱不同；不洩露藥品配方或術士身份。"
+    ]
+  },
+  {
+    "id": "I34",
+    "title": "黑晶運輸檔與抄本",
+    "status": "合格",
+    "images": [
+      {
+        "label": "黑晶運輸檔與抄本",
+        "full": "../../assets-source/codex-art/I34.webp",
+        "thumb": "../../assets-source/codex-art/I34-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：紙面纖維、原稿下緣的水痕與較新的抄紙分明；不挪用王宮厚帳。 主題：兩張是桌上的原稿與路德的副本；右欄以雙菱短線對照貨封，但不指認受貨人或發令者。"
+    ]
+  },
+  {
+    "id": "I35",
+    "title": "莉莉的王室殘篇",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "莉莉的王室殘篇",
+        "full": "../../assets-source/codex-art/I35.webp",
+        "thumb": "../../assets-source/codex-art/I35-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：磨舊薄紙、碎邊與低調章痕沿用休斯文書手繪材質。 主題：第二行有實際斷口；第一行筆鋒能同教典對照，未補寫缺句。"
+    ]
+  },
+  {
+    "id": "I36",
+    "title": "潔絲借來的教典",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "潔絲借來的教典",
+        "full": "../../assets-source/codex-art/I36.webp",
+        "thumb": "../../assets-source/codex-art/I36-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：靛藍布封面、米頁與老縫線不混同公開值勤簿。 主題：開頁第一行與殘篇有相同三尖筆鋒，另保留接續行。"
+    ]
+  },
+  {
+    "id": "I37",
+    "title": "莉莉備的空瓶",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "莉莉備的空瓶",
+        "full": "../../assets-source/codex-art/I37.webp",
+        "thumb": "../../assets-source/codex-art/I37-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：透明玻璃有手繪折射與不規則邊緣。 主題：空瓶口與旁置軟木塞清楚，沒有水線、藥液或神力。 造型為合格參考候選，非新增正史定案。"
+    ]
+  },
+  {
+    "id": "I38",
+    "title": "瑪格達教堂側門的旗布與木楔",
+    "status": "合格",
+    "images": [
+      {
+        "label": "瑪格達教堂側門的旗布與木楔",
+        "full": "../../assets-source/codex-art/I38.webp",
+        "thumb": "../../assets-source/codex-art/I38-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：亞麻布折痕、縫線與未上漆木楔的紋理可辨。 主題：不帶文字的藍綠旗布標識安全門，木楔確為門止，不畫成暗號或武器。"
+    ]
+  },
+  {
+    "id": "I39",
+    "title": "王都通緝令（圖像與公章）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "王都通緝令",
+        "full": "../../assets-source/codex-art/I39.webp",
+        "thumb": "../../assets-source/codex-art/I39-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用王室深藍印與細筆印肖像，和賽拉斯無臉舊懸賞單明顯不同。 主題：已修成『通緝令』；莉莉的臉可辨，但不把公告指控當成事實。"
+    ]
+  },
+  {
+    "id": "I40",
+    "title": "匿名校驗式摺紙",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "匿名校驗式摺紙",
+        "full": "../../assets-source/codex-art/I40.webp",
+        "thumb": "../../assets-source/codex-art/I40-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：淡褐紙纖維、折線與克制的深墨。 主題：匿名無署名、兩校驗行如同錯開一刻，未提供術式或發信人。"
+    ]
+  },
+  {
+    "id": "I41",
+    "title": "晚鐘值勤簿",
+    "status": "合格",
+    "images": [
+      {
+        "label": "晚鐘值勤簿",
+        "full": "../../assets-source/codex-art/I41.webp",
+        "thumb": "../../assets-source/codex-art/I41-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：深藍布封、細紅頁繩與手繪頁邊磨耗，與王宮皮帳材質區分。 主題：教會晚鐘的值勤記錄，鐘形小圖只做書封辨識；內頁不虛填精確時間。"
+    ]
+  },
+  {
+    "id": "I42",
+    "title": "艾琳娜的三環黃銅短杖",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "艾琳娜的三環黃銅短杖",
+        "full": "../../assets-source/codex-art/I42.webp",
+        "thumb": "../../assets-source/codex-art/I42-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：縮短後對回艾琳娜原立繪比例，舊黃銅三層圓環各自清楚。 主題：短杖不是柯爾文的長杖，沒有施術光效。"
+    ]
+  },
+  {
+    "id": "I43",
+    "title": "艾琳娜的原始校驗本與節錄",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "艾琳娜的原始校驗本與節錄",
+        "full": "../../assets-source/codex-art/I43.webp",
+        "thumb": "../../assets-source/codex-art/I43-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：黯褐封本與薄節錄同紙墨語彙，色調和晚鐘簿區分。 主題：原本、節錄並列，保留可回查的標記，不把原件和謄本混成一張。"
+    ]
+  },
+  {
+    "id": "I44",
+    "title": "結界修改批准紀錄",
+    "status": "合格",
+    "images": [
+      {
+        "label": "結界修改批准紀錄",
+        "full": "../../assets-source/codex-art/I44.webp",
+        "thumb": "../../assets-source/codex-art/I44-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：羊皮紙色、低彩紅框、壓印蠟封和木皮道具色階相容。 主題：單頁核准及更新欄位，供查結界權限；不夾帶庫存流向或下咒答案。"
+    ]
+  },
+  {
+    "id": "I45",
+    "title": "黑晶封存庫簽收帳",
+    "status": "合格",
+    "images": [
+      {
+        "label": "黑晶封存庫簽收帳",
+        "full": "../../assets-source/codex-art/I45.webp",
+        "thumb": "../../assets-source/codex-art/I45-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：厚紙與皮面是兩種不同材質，表格以墨線和短筆觸呈現。 主題：庫房簽收帳只供對批次及領取紀錄；不做法杖比對，也不用假簽名填空。"
+    ]
+  },
+  {
+    "id": "I46",
+    "title": "柯爾文法杖與咒印校驗痕跡（造型／紋樣對照，不設計下咒手法）",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "柯爾文法杖與咒印校驗痕跡",
+        "full": "../../assets-source/codex-art/I46.webp",
+        "thumb": "../../assets-source/codex-art/I46-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：長紅褐木柄、黃銅星形杖頭延續柯爾文原圖；拓片使用霧灰線。 主題：拓片雙凹口比對 S39 校驗臺，只呈現比對結果，沒有下咒手法。"
+    ]
+  },
+  {
+    "id": "I47",
+    "title": "芳蕾鎮北口撤離名冊與燈",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "芳蕾鎮北口撤離名冊與燈",
+        "full": "../../assets-source/codex-art/I47.webp",
+        "thumb": "../../assets-source/codex-art/I47-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：磨舊革冊、木桿與煤油燈以村鎮配件標準畫細。 主題：名冊留白，單盞燈掛在長桿上；是北口撤離用，不等於礦道兩盞燈。"
+    ]
+  },
+  {
+    "id": "I48",
+    "title": "賽拉斯的節點研究殘頁",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "賽拉斯的節點研究殘頁",
+        "full": "../../assets-source/codex-art/I48.webp",
+        "thumb": "../../assets-source/codex-art/I48-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖褐折頁與炭筆石紋符合人的研究手記。 主題：沿母脈場景畫出三處相聯的黑晶節點，不補虛構操作文字。"
+    ]
+  },
+  {
+    "id": "I49",
+    "title": "母脈寄生節點",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "母脈寄生節點",
+        "full": "../../assets-source/codex-art/I49.webp",
+        "thumb": "../../assets-source/codex-art/I49-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：裂紋、礦面與深灰底岩對照母脈室熱光。 主題：寄生晶簇仍嵌於岩盤，與可帶走的原礦碎屑有別。"
+    ]
+  },
+  {
+    "id": "I50",
+    "title": "礦道留路用的繩與燈",
+    "status": "合格參考・造型候選",
+    "images": [
+      {
+        "label": "礦道留路用的繩與燈",
+        "full": "../../assets-source/codex-art/I50.webp",
+        "thumb": "../../assets-source/codex-art/I50-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：繩纖維和兩只舊銅燈維持北礦暖灰材質。 主題：獨立繩與恰好兩盞護送照明燈，和鎮口長桿單燈區分。"
+    ]
+  },
+  {
+    "id": "S01",
+    "title": "芳蕾鎮街道與井口",
+    "status": "合格",
+    "images": [
+      {
+        "label": "芳蕾鎮街道與井口",
+        "full": "../../assets-source/codex-art/S01.webp",
+        "thumb": "../../assets-source/codex-art/S01-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖赭土與彩線木構延續人物原圖的手繪質感。 主題：井口位在路口，可停留談委託，也看得到通外地的小路。"
+    ]
+  },
+  {
+    "id": "S02",
+    "title": "路德家門前（開場與尾聲共用母圖）",
+    "status": "合格",
+    "images": [
+      {
+        "label": "路德家門前",
+        "full": "../../assets-source/codex-art/S02.webp",
+        "thumb": "../../assets-source/codex-art/S02-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：板岩瓦、抹灰牆、木樑和 S01 是同一套材質。 主題：門前有劈柴墩、柴堆及可以練劍的空地；開場與尾聲沿用同一外觀。"
+    ]
+  },
+  {
+    "id": "S03",
+    "title": "東之森小徑",
+    "status": "合格",
+    "images": [
+      {
+        "label": "東之森小徑",
+        "full": "../../assets-source/codex-art/S03.webp",
+        "thumb": "../../assets-source/codex-art/S03-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：苔石與樹根筆觸清楚，林間以柔和自然光分層。 主題：東之森淺層可沿乾燥小徑採鏡草；沒有增畫溪流。"
+    ]
+  },
+  {
+    "id": "S04",
+    "title": "東之森蜂巢老樹",
+    "status": "合格",
+    "images": [
+      {
+        "label": "東之森蜂巢老樹",
+        "full": "../../assets-source/codex-art/S04.webp",
+        "thumb": "../../assets-source/codex-art/S04-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：林間光色接續 S03，暗紅蜂巢用層疊結構而非發光效果。 主題：低垂蜂巢、老根和可接近的空地都看得清楚；蜂巢不是燈籠，也沒有火。"
+    ]
+  },
+  {
+    "id": "S05",
+    "title": "東之森深處",
+    "status": "合格",
+    "images": [
+      {
+        "label": "東之森深處",
+        "full": "../../assets-source/codex-art/S05.webp",
+        "thumb": "../../assets-source/codex-art/S05-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：冷青樹影取自既有救援過場，與淺林共用植被語彙。 主題：寬路足以被熊堵住，沒有把遊戲戰鬥背景的遺跡移進故事。"
+    ]
+  },
+  {
+    "id": "S06",
+    "title": "北方礦山礦口",
+    "status": "合格",
+    "images": [
+      {
+        "label": "北方礦山礦口",
+        "full": "../../assets-source/codex-art/S06.webp",
+        "thumb": "../../assets-source/codex-art/S06-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：冷灰粗岩配古木，仍使用同一套手繪輪廓與材質。 主題：石階通往兩座木棚和封閉礦門，守衛木棚沒有生火。"
+    ]
+  },
+  {
+    "id": "S07",
+    "title": "北方礦山採礦場",
+    "status": "合格",
+    "images": [
+      {
+        "label": "北方礦山採礦場",
+        "full": "../../assets-source/codex-art/S07.webp",
+        "thumb": "../../assets-source/codex-art/S07-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖燈只點出礦架、岩壁細節，沒有大型霓虹晶簇。 主題：支架、舊工具與可通行礦道可辨認，保留黑礦脈但不誤畫成母脈室。"
+    ]
+  },
+  {
+    "id": "S08",
+    "title": "南方大道",
+    "status": "合格",
+    "images": [
+      {
+        "label": "南方大道",
+        "full": "../../assets-source/codex-art/S08.webp",
+        "thumb": "../../assets-source/codex-art/S08-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用芳蕾鎮暖赭土和青綠丘陵，樹影比森林開朗。 主題：靠水岔路與坡壁參照原地形；未把哨站與磨坊混進同一地點。"
+    ]
+  },
+  {
+    "id": "S09",
+    "title": "女神祭壇外室（四門、空石座、乾泉）",
+    "status": "合格",
+    "images": [
+      {
+        "label": "女神祭壇・四門與乾泉",
+        "full": "../../assets-source/codex-art/S09.webp",
+        "thumb": "../../assets-source/codex-art/S09-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：石雕線條、溫暖光影、石與青苔材質和角色世界相容。 主題：四門、空台、乾泉皆入鏡，是淨化前總景；不替代四門個別參考圖。"
+    ]
+  },
+  {
+    "id": "S10",
+    "title": "路德家室內／房間",
+    "status": "合格",
+    "images": [
+      {
+        "label": "路德家室內／房間",
+        "full": "../../assets-source/codex-art/S10.webp",
+        "thumb": "../../assets-source/codex-art/S10-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：床、窗與暖木材質對照既有家中過場。 主題：桌椅、折布與藥碗可支援家人照看瘀傷；無神力效果或過場黑框。"
+    ]
+  },
+  {
+    "id": "S11",
+    "title": "芳蕾鎮公會分處",
+    "status": "合格",
+    "images": [
+      {
+        "label": "芳蕾鎮公會分處",
+        "full": "../../assets-source/codex-art/S11.webp",
+        "thumb": "../../assets-source/codex-art/S11-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖木櫃檯與鎮屋共用梁柱、牆面筆觸。 主題：緹娜的櫃檯、記錄簿、委託欄和可容納求助者的空地分得清楚。"
+    ]
+  },
+  {
+    "id": "S12",
+    "title": "芳蕾鎮教堂",
+    "status": "合格",
+    "images": [
+      {
+        "label": "芳蕾鎮教堂",
+        "full": "../../assets-source/codex-art/S12.webp",
+        "thumb": "../../assets-source/codex-art/S12-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：暖木和米灰石牆延續鎮上配色，採光自然。 主題：低祭台與側邊隔簾照護區足以對應希雅放慢咒印；沒有暗示能治癒的光效。"
+    ]
+  },
+  {
+    "id": "S13",
+    "title": "芳蕾鎮南門與守護水晶",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "芳蕾鎮南門與守護水晶",
+        "full": "../../assets-source/codex-art/S13.webp",
+        "thumb": "../../assets-source/codex-art/S13-thumb.webp"
+      },
+      {
+        "label": "S13b 芳蕾鎮南門・結界漸弱",
+        "full": "../../assets-source/codex-art/S13-2.webp",
+        "thumb": "../../assets-source/codex-art/S13-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：鎮屋接上南方大道，以 I26 的淡綠切面與拱龕石座統一水晶設計。 主題：路邊晶座未擋道路，視角由鎮內朝南可直接離開。",
+      "畫風：沿用上一輪南門構圖與同一晶座；近黎明環境光只微調。 主題：補第二章出發時的衰弱狀態，淡綠反光只到門腳，沒有把它畫成黑晶污染。"
+    ]
+  },
+  {
+    "id": "S14",
+    "title": "芳蕾鎮北口（平常／僅剩一盞燈）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "芳蕾鎮北口・雙燈",
+        "full": "../../assets-source/codex-art/S14.webp",
+        "thumb": "../../assets-source/codex-art/S14-thumb.webp"
+      },
+      {
+        "label": "芳蕾鎮北口・只剩一盞燈",
+        "full": "../../assets-source/codex-art/S14-2.webp",
+        "thumb": "../../assets-source/codex-art/S14-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：同一份屋瓦、岩邊與井口材質在暮色中仍清楚。 主題：從北礦方向對回井口，兩張的路線、鏡頭與兩只燈具位置一致，只改左燈是否點亮。"
+    ]
+  },
+  {
+    "id": "S15",
+    "title": "布洛克哨站與柵欄窄口",
+    "status": "合格",
+    "images": [
+      {
+        "label": "布洛克哨站與柵欄窄口",
+        "full": "../../assets-source/codex-art/S15.webp",
+        "thumb": "../../assets-source/codex-art/S15-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：木柵與南方大道共用赭土和風化木筆觸。 主題：正門關閉但右側留單人寬盲道；補修後才看得清瑪琳拉住路德的位置和退回哨外的空地。"
+    ]
+  },
+  {
+    "id": "S16",
+    "title": "舊東隧道與狼巢",
+    "status": "合格・兩景齊",
+    "images": [
+      {
+        "label": "S16a 舊東隧道岔口",
+        "full": "../../assets-source/codex-art/S16.webp",
+        "thumb": "../../assets-source/codex-art/S16-thumb.webp"
+      },
+      {
+        "label": "S16b 狼巢內的半埋黑晶",
+        "full": "../../assets-source/codex-art/S16-2.webp",
+        "thumb": "../../assets-source/codex-art/S16-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：兩張延續同一乾砌石拱、地磚、暖燈，和北礦木支架區分。 主題：岔口有小型回程記號，狼巢重畫後可辨半埋黑晶與整齊挖痕，沒有指認挖掘者。"
+    ]
+  },
+  {
+    "id": "S17",
+    "title": "溪畔夜營",
+    "status": "合格",
+    "images": [
+      {
+        "label": "溪畔夜營",
+        "full": "../../assets-source/codex-art/S17.webp",
+        "thumb": "../../assets-source/codex-art/S17-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：同樣手繪植被以溪水冷反光對比小火堆。 主題：四處鋪位靠同一火堆，旁留清楚的離營路；宿營地不等於燒掉的磨坊。"
+    ]
+  },
+  {
+    "id": "S18",
+    "title": "南端高地眺望休斯城",
+    "status": "合格",
+    "images": [
+      {
+        "label": "南端高地眺望休斯城",
+        "full": "../../assets-source/codex-art/S18.webp",
+        "thumb": "../../assets-source/codex-art/S18-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：南路植被、牆體淺色石和藍灰瓦相容。 主題：先見王宮尖塔與雙山牆公會總部，近城牆有加派崗哨。"
+    ]
+  },
+  {
+    "id": "S19",
+    "title": "休斯城外門與城門廣場",
+    "status": "合格",
+    "images": [
+      {
+        "label": "休斯城外門與城門廣場",
+        "full": "../../assets-source/codex-art/S19.webp",
+        "thumb": "../../assets-source/codex-art/S19-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：外門沿用 S18 的雙塔、藍瓦、木梁和旗色，並維持同一方向日光。 主題：拱門開放、驗證桌在旁邊，廣場有排隊和入城的空間。"
+    ]
+  },
+  {
+    "id": "S20",
+    "title": "公會總部接待大廳",
+    "status": "合格",
+    "images": [
+      {
+        "label": "公會總部接待大廳",
+        "full": "../../assets-source/codex-art/S20.webp",
+        "thumb": "../../assets-source/codex-art/S20-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：延續休斯石造與藍色點綴，暖木把公會和鎮分處連起來。 主題：視覺規模高於芳蕾分處但不是王宮；櫃檯與公告牆可支援核對委託。"
+    ]
+  },
+  {
+    "id": "S21",
+    "title": "旅店石橋居",
+    "status": "合格・兩景齊",
+    "images": [
+      {
+        "label": "S21a 石橋居・半層樓與客房門",
+        "full": "../../assets-source/codex-art/S21.webp",
+        "thumb": "../../assets-source/codex-art/S21-thumb.webp"
+      },
+      {
+        "label": "S21b 石橋居・夜間客房",
+        "full": "../../assets-source/codex-art/S21-2.webp",
+        "thumb": "../../assets-source/codex-art/S21-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：兩視角統一厚石牆、深木和窗格做法；室內外時段各自成立。 主題：夜間窗戶可關、床邊有手套；清晨半層樓到客房門是另一鏡位，不把四人畫成住同一房。"
+    ]
+  },
+  {
+    "id": "S22",
+    "title": "舊水道下層市場與診棚",
+    "status": "合格",
+    "images": [
+      {
+        "label": "舊水道下層市場與診棚",
+        "full": "../../assets-source/codex-art/S22.webp",
+        "thumb": "../../assets-source/codex-art/S22-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：舊石拱、深處青灰水氣與近處暖燈一致，空間較地面低街陰涼。 主題：診棚、卸貨架與通水道方向清楚，保留檢查空箱、封條與家屬談話的空間。"
+    ]
+  },
+  {
+    "id": "S23",
+    "title": "舊水道水閘、斷橋與側梯",
+    "status": "合格",
+    "images": [
+      {
+        "label": "舊水道水閘、斷橋與側梯",
+        "full": "../../assets-source/codex-art/S23.webp",
+        "thumb": "../../assets-source/codex-art/S23-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：潮濕石壁、鐵柵與腐木有手繪層次，燈光用來辨識安全路。 主題：舊橋實際斷開；側梯與連續走道可走，毋須跳橋。"
+    ]
+  },
+  {
+    "id": "S24",
+    "title": "諾菈病床所在的廢研究室",
+    "status": "合格",
+    "images": [
+      {
+        "label": "諾菈的廢研究室",
+        "full": "../../assets-source/codex-art/S24.webp",
+        "thumb": "../../assets-source/codex-art/S24-thumb.webp"
+      }
+    ],
+    "notes": [
+      "風格合格：石壁、粗木、舊布的細線與柔和明暗和祭壇相容。內容合格：玻璃缺失的窗、病床、床下藥匣、文件長桌與右側乾道可辨。"
+    ]
+  },
+  {
+    "id": "S25",
+    "title": "研究室乾道旁門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "研究室乾道旁門",
+        "full": "../../assets-source/codex-art/S25.webp",
+        "thumb": "../../assets-source/codex-art/S25-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：延續廢研究室的舊石牆與近暖遠冷燈色。 主題：旁門寬、門檻無高階，乾道留有能推車通行的淨空；未把配用木車畫在門縫。"
+    ]
+  },
+  {
+    "id": "S26",
+    "title": "城外王道岔口與祭壇外入口",
+    "status": "合格",
+    "images": [
+      {
+        "label": "城外王道岔口與祭壇乾道口",
+        "full": "../../assets-source/codex-art/S26.webp",
+        "thumb": "../../assets-source/codex-art/S26-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用休斯石道路與祭壇舊石材，沒有炫光。 主題：王道與乾道分叉可一眼讀懂，往祭壇與撤回原路的距離都看得見。"
+    ]
+  },
+  {
+    "id": "S27",
+    "title": "祭壇證詞門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "證詞門",
+        "full": "../../assets-source/codex-art/S27.webp",
+        "thumb": "../../assets-source/codex-art/S27-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用祭壇暖灰石面、藤葉雕紋與細線刻痕。 主題：章只在上方一列，光行至一半斷掉；下列完整、無章。"
+    ]
+  },
+  {
+    "id": "S28",
+    "title": "祭壇承重門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "承重門",
+        "full": "../../assets-source/codex-art/S28.webp",
+        "thumb": "../../assets-source/codex-art/S28-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：同套灰米石與葉形淺浮雕延伸到低位機關。 主題：一根石槓有三道可見刻線，三處分擔受力後對齊，不暗示只靠站中央的人。"
+    ]
+  },
+  {
+    "id": "S29",
+    "title": "祭壇回聲門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "回聲門",
+        "full": "../../assets-source/codex-art/S29.webp",
+        "thumb": "../../assets-source/codex-art/S29-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：同樣的淺浮雕與光色，回聲水紋式刻線不搶過門。 主題：印痕位置可接近，旁邊空出退一步的動線；門初開但不象徵咒印消失。"
+    ]
+  },
+  {
+    "id": "S30",
+    "title": "祭壇留位門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "留位門",
+        "full": "../../assets-source/codex-art/S30.webp",
+        "thumb": "../../assets-source/codex-art/S30-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：單扇石門沿用同一院的葉紋和厚石比例。 主題：偏心門樞旁可從側邊支撐；亮處和跨門路線都沒被擋住。"
+    ]
+  },
+  {
+    "id": "S31",
+    "title": "祭壇泉室（啟動與淨化後）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "S31a 泉室・四股水匯入",
+        "full": "../../assets-source/codex-art/S31.webp",
+        "thumb": "../../assets-source/codex-art/S31-thumb.webp"
+      },
+      {
+        "label": "S31b 泉室・淨化後",
+        "full": "../../assets-source/codex-art/S31-2.webp",
+        "thumb": "../../assets-source/codex-art/S31-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：重用 S09 乾泉母圖的四門、空石座和固定鏡位，只修水與水眼。 主題：啟動時四股水沿槽入池而黑殼仍在；淨化後黑殼移除，清淺水如常，不加治癒神光。"
+    ]
+  },
+  {
+    "id": "S32",
+    "title": "教會側街及旗布門",
+    "status": "合格",
+    "images": [
+      {
+        "label": "教會側街及旗布門",
+        "full": "../../assets-source/codex-art/S32.webp",
+        "thumb": "../../assets-source/codex-art/S32-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：雨濕石板、粗糙灰牆、木門及暖室內光用手繪筆觸帶開。 主題：只留側門一面可辨旗布，門楔頂住門片，街面至乾燥走廊留出抬送動線。"
+    ]
+  },
+  {
+    "id": "S33",
+    "title": "衛兵輪值點",
+    "status": "合格",
+    "images": [
+      {
+        "label": "衛兵輪值點",
+        "full": "../../assets-source/codex-art/S33.webp",
+        "thumb": "../../assets-source/codex-art/S33-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：收掉柱腳星芒與天際大晶尖，石材改靠筆觸和表面磨平反光。 主題：柱腳旁就是公開輪值牌；左窄巷與右寬路可一眼區分，無魔法效果冒充換班線索。"
+    ]
+  },
+  {
+    "id": "S34",
+    "title": "休斯低街（平時／守護水晶失控）",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "休斯低街｜平時",
+        "full": "../../assets-source/codex-art/S34.webp",
+        "thumb": "../../assets-source/codex-art/S34-thumb.webp"
+      },
+      {
+        "label": "休斯低街｜守護水晶失控",
+        "full": "../../assets-source/codex-art/S34-2.webp",
+        "thumb": "../../assets-source/codex-art/S34-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：石板、灰牆與右側旗布門沿用休斯城市場的色彩和手繪材質。 主題：左側藥棚、較遠的住宅門、低晶座與右側旗布門皆可辨。平時沒有裂縫，晶座旁留出通行空間。",
+      "畫風：沿用平時圖的透視、街角與材質，只改傍晚狀態、裂縫、水與黑晶。 主題：守護晶碎裂、水沿街心向低處；右側廊下和旗布門相連，撤離線及分組位置不被封死。"
+    ]
+  },
+  {
+    "id": "S35",
+    "title": "教會晚鐘外廊",
+    "status": "合格",
+    "images": [
+      {
+        "label": "教會晚鐘外廊",
+        "full": "../../assets-source/codex-art/S35.webp",
+        "thumb": "../../assets-source/codex-art/S35-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：教會旗門同款灰石拱廊與清晨低光。 主題：鐘、公開值勤簿與臨街入口都看得見；桌台不堵路。"
+    ]
+  },
+  {
+    "id": "S36",
+    "title": "舊結界隔廊",
+    "status": "合格",
+    "images": [
+      {
+        "label": "舊結界隔廊",
+        "full": "../../assets-source/codex-art/S36.webp",
+        "thumb": "../../assets-source/codex-art/S36-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：以王宮的木料、石灰牆延續公開空間，隔廊自然偏暗。 主題：校驗矮臺和可反光的隔牆供影像線索使用；沒有畫出匿名者身分。"
+    ]
+  },
+  {
+    "id": "S37",
+    "title": "王宮存檔庫",
+    "status": "合格",
+    "images": [
+      {
+        "label": "王宮存檔庫",
+        "full": "../../assets-source/codex-art/S37.webp",
+        "thumb": "../../assets-source/codex-art/S37-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：王宮石構配淺色日光，檔櫃以磨損厚木質感區分。 主題：抽屜與紙本對應批准權，沒有把原礦或法杖痕跡畫成同一件證據。"
+    ]
+  },
+  {
+    "id": "S38",
+    "title": "王宮封存庫",
+    "status": "合格",
+    "images": [
+      {
+        "label": "王宮封存庫",
+        "full": "../../assets-source/codex-art/S38.webp",
+        "thumb": "../../assets-source/codex-art/S38-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：王宮同色石材，改用鐵欄、木箱和庫內燈光。 主題：簽收帳與空架同框，對應已移出的批次，而非現場查獲那批黑晶。"
+    ]
+  },
+  {
+    "id": "S39",
+    "title": "王宮結界校驗臺",
+    "status": "合格",
+    "images": [
+      {
+        "label": "王宮結界校驗臺",
+        "full": "../../assets-source/codex-art/S39.webp",
+        "thumb": "../../assets-source/codex-art/S39-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：石臺用淺灰石與克制線刻，延續王宮配色。 主題：同一外輪廓上可辨兩處凹口，旁留核對紙本位置；沒有演成施咒場面。"
+    ]
+  },
+  {
+    "id": "S40",
+    "title": "王座廳與公開聽證",
+    "status": "合格・修訂後",
+    "images": [
+      {
+        "label": "王座廳與公開聽證・調整疏散動線",
+        "full": "../../assets-source/codex-art/S40.webp",
+        "thumb": "../../assets-source/codex-art/S40-thumb.webp"
+      }
+    ],
+    "notes": [
+      "風格合格：紫金旗幟、木石材質及柔和日光延續王都與祭壇的同系列筆觸。內容複驗通過：首版有固定四柱床、證人座阻塞中央走道；修為兩人能抬出的便床，右側拱門和中央通道清出，仍有三個席位與病床邊的證詞小桌。首版不列完成。"
+    ]
+  },
+  {
+    "id": "S41",
+    "title": "宮廷傳信臺",
+    "status": "合格",
+    "images": [
+      {
+        "label": "宮廷傳信臺",
+        "full": "../../assets-source/codex-art/S41.webp",
+        "thumb": "../../assets-source/codex-art/S41-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：聽證廳的石拱與紫金布連到廳外，沙盤則用舊木和細砂。 主題：北向沙盤僅留一盞可見亮點，未交代撤退訊號是誰發的。"
+    ]
+  },
+  {
+    "id": "S42",
+    "title": "北方礦山坍塌退路與兩盞燈",
+    "status": "合格",
+    "images": [
+      {
+        "label": "北方礦山坍塌退路與兩盞燈",
+        "full": "../../assets-source/codex-art/S42.webp",
+        "thumb": "../../assets-source/codex-art/S42-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：冷灰岩質、舊木架和燈色沿用北礦前段。 主題：坍塌木架、尚能承重的支柱和前後兩盞燈同框，右側保留可護送傷者的通道。"
+    ]
+  },
+  {
+    "id": "S43",
+    "title": "母脈室與炎龍核心戰場",
+    "status": "合格・兩態齊",
+    "images": [
+      {
+        "label": "S43a 母脈室・核心遮蔽",
+        "full": "../../assets-source/codex-art/S43.webp",
+        "thumb": "../../assets-source/codex-art/S43-thumb.webp"
+      },
+      {
+        "label": "S43b 母脈室・核心顯露",
+        "full": "../../assets-source/codex-art/S43-2.webp",
+        "thumb": "../../assets-source/codex-art/S43-2-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：同洞室、鏡頭、節點與側道；核心前的斜晶稜變位。 主題：一張遮住核心，一張開出可見空隙；保留撤離側路，不畫炎龍生死結論。"
+    ]
+  },
+  {
+    "id": "S44",
+    "title": "夕陽下的芳蕾鎮出發路（尾聲）",
+    "status": "合格",
+    "images": [
+      {
+        "label": "夕陽下的芳蕾鎮出發路",
+        "full": "../../assets-source/codex-art/S44.webp",
+        "thumb": "../../assets-source/codex-art/S44-thumb.webp"
+      }
+    ],
+    "notes": [
+      "畫風：沿用芳蕾鎮木梁和板岩瓦，改用薄暖夕照而非只替井口圖換色。 主題：出發路往山坡外延伸，與路德家門前是不同鏡位。"
+    ]
+  }
+]

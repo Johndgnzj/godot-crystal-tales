@@ -308,11 +308,22 @@ def main():
         encoding="utf-8")
     print(f"OK {data_out} ({data_out.stat().st_size / 1024:.0f} KB)")
 
+    art = json.loads((HERE / "art_atlas.json").read_text(encoding="utf-8"))
+    expected = {"P": 46, "M": 21, "I": 50, "S": 44}
+    ids = [a["id"] for a in art]
+    if set(ids) != {f"{prefix}{i:02}" for prefix, count in expected.items() for i in range(1, count + 1)} or len(ids) != 161:
+        sys.exit("美術項目編號重複或有缺項")
+    art_files = [item[view] for a in art for item in a["images"] for view in ("full", "thumb")]
+    if any(not a["images"] for a in art) or len(set(art_files)) != 352 or len(art_files) != 352:
+        sys.exit("美術大圖／縮圖引用缺漏或重複")
+    for rel in art_files:
+        if not re.fullmatch(r"\.\./\.\./assets-source/codex-art/[PIMS]\d{2}(?:-[2-9])?(?:-thumb)?\.webp", rel) or not (HERE / rel).is_file():
+            sys.exit(f"找不到美術檔或路徑不合規：{rel}")
     tpl = (HERE / "codex_template.html").read_text(encoding="utf-8")
-    for token, payload in [("__IMG_JSON__", build_img()), ("__DLG_JSON__", dlg), ("__GAME_JSON__", game)]:
+    for token, payload in [("__IMG_JSON__", build_img()), ("__DLG_JSON__", dlg), ("__GAME_JSON__", game), ("__ART_JSON__", art)]:
         if token not in tpl:
             sys.exit(f"模板缺少 {token} 佔位符")
-        tpl = tpl.replace(token, json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
+        tpl = tpl.replace(token, json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
 
     out = HERE / "crystal_codex.html"
     out.write_text(tpl, encoding="utf-8")
