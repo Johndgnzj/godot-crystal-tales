@@ -88,6 +88,16 @@
 | 溪畔路匪乙 | 斜步抄側 | 可選遭遇，換可走的一格後 0.7×；面對側路，攔一次可走格；不因人物種族或旅裝分敵我 |
 
 ## 隨附圖檔
-- [SK-B01_壓爪震地](../../../assets-source/codex-phase2/originals/skills/SK-B01_%E5%A3%93%E7%88%AA%E9%9C%87%E5%9C%B0.png)
-- [SK-L01_架刃援護](../../../assets-source/codex-phase2/originals/skills/SK-L01_%E6%9E%B6%E5%88%83%E6%8F%B4%E8%AD%B7.png)
-- [SK-M01_葉影側斬](../../../assets-source/codex-phase2/originals/skills/SK-M01_%E8%91%89%E5%BD%B1%E5%81%B4%E6%96%AC.png)
+
+公開檔案依類型區分；檢視圖不等於每個格子的獨立原圖。
+
+- [SK-B01_壓爪震地](../../../assets-source/codex-phase2/originals/skills/SK-B01_%E5%A3%93%E7%88%AA%E9%9C%87%E5%9C%B0.png) · 獨立原圖
+- [SK-L01_架刃援護](../../../assets-source/codex-phase2/originals/skills/SK-L01_%E6%9E%B6%E5%88%83%E6%8F%B4%E8%AD%B7.png) · 獨立原圖
+- [SK-M01_葉影側斬](../../../assets-source/codex-phase2/originals/skills/SK-M01_%E8%91%89%E5%BD%B1%E5%81%B4%E6%96%AC.png) · 獨立原圖
+- [48 px 讀圖測試｜三個技能與兩件裝備](../../../assets-source/codex-phase2/gallery/a027.png) · 圖冊圖檔／檢視圖
+- [第二章｜48 px 下的止血禱、偏風、追牙、巢聲](../../../assets-source/codex-phase2/gallery/a072.png) · 圖冊圖檔／檢視圖
+- [四人新招圖示｜48 px 辨識度](../../../assets-source/codex-phase2/gallery/a153.png) · 圖冊圖檔／檢視圖
+- [四人收尾與客座技能圖示](../../../assets-source/codex-phase2/gallery/a159.jpg) · 圖冊圖檔／檢視圖
+- [八種既有敵技圖示](../../../assets-source/codex-phase2/gallery/a190.jpg) · 圖冊圖檔／檢視圖
+- [十個剩餘敵人的十五招](../../../assets-source/codex-phase2/gallery/a197.jpg) · 圖冊圖檔／檢視圖
+- [四個人型事件／可選戰鬥圖示](../../../assets-source/codex-phase2/gallery/a198.jpg) · 圖冊圖檔／檢視圖

@@ -44,4 +44,16 @@ N07–N12 六組已驗收，共六張透明全身、六張預警站姿、十三�
 | N12 灰木斥候頭目 | 灰木外圍遭遇候選；152／17／14／13 | 短哨整隊、錯列壓線、收隊撤哨。頭目追加第三招候選『收隊撤哨』：剩一人時一拍轉向可見出口，不從玩家身後突然刷新。 |
 
 ## 隨附圖檔
-後續公開圖檔另見設定集圖冊。
+
+公開檔案依類型區分；檢視圖不等於每個格子的獨立原圖。
+
+- [森林與山路｜普通與預警姿態對照](../../../assets-source/codex-phase2/gallery/a192.jpg) · 圖冊圖檔／檢視圖
+- [三隻魔物的相對輪廓比例](../../../assets-source/codex-phase2/gallery/a193.png) · 圖冊圖檔／檢視圖
+- [森林與山路六種技能圖示](../../../assets-source/codex-phase2/gallery/a194.jpg) · 圖冊圖檔／檢視圖
+- [閘泥匿蟹、洄水鳴鰻、滲潮菌傘｜兩種姿態](../../../assets-source/codex-phase2/gallery/a200.jpg) · 圖冊圖檔／檢視圖
+- [三個水道候選｜比例輪廓](../../../assets-source/codex-phase2/gallery/a201.png) · 圖冊圖檔／檢視圖
+- [水道與河岸六招｜圖示](../../../assets-source/codex-phase2/gallery/a202.jpg) · 圖冊圖檔／檢視圖
+- [北礦與灰木魔物｜原形和預警](../../../assets-source/codex-phase2/gallery/a205.jpg) · 圖冊圖檔／檢視圖
+- [三個人型對手｜原形和預警](../../../assets-source/codex-phase2/gallery/a206.jpg) · 圖冊圖檔／檢視圖
+- [六個敵人的輪廓對照](../../../assets-source/codex-phase2/gallery/a207.png) · 圖冊圖檔／檢視圖
+- [十三招圖示](../../../assets-source/codex-phase2/gallery/a208.jpg) · 圖冊圖檔／檢視圖

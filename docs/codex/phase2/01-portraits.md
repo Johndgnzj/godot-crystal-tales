@@ -71,13 +71,35 @@
 | P04 潔絲 | 先問感受，等人點頭 | 聽見瑪琳有力氣說話後放鬆 | 看見搶胸針的人逼近，先護退路 | 見公會排滿傷者，沉靜同理 | 聽瑪琳數算「床不是排隊等來的」時發笑 |
 
 ## 隨附圖檔
-- [P01_anger](../../../assets-source/codex-phase2/originals/portraits/P01_anger.png)
-- [P01_joy](../../../assets-source/codex-phase2/originals/portraits/P01_joy.png)
-- [P01_laugh](../../../assets-source/codex-phase2/originals/portraits/P01_laugh.png)
-- [P01_neutral](../../../assets-source/codex-phase2/originals/portraits/P01_neutral.png)
-- [P02_anger](../../../assets-source/codex-phase2/originals/portraits/P02_anger.png)
-- [P01_sorrow](../../../assets-source/codex-phase2/originals/portraits/P01_sorrow.png)
-- [P02_neutral](../../../assets-source/codex-phase2/originals/portraits/P02_neutral.png)
-- [P02_joy](../../../assets-source/codex-phase2/originals/portraits/P02_joy.png)
-- [P02_sorrow](../../../assets-source/codex-phase2/originals/portraits/P02_sorrow.png)
-- [P02_laugh](../../../assets-source/codex-phase2/originals/portraits/P02_laugh.png)
+
+公開檔案依類型區分；檢視圖不等於每個格子的獨立原圖。
+
+- [P01_anger](../../../assets-source/codex-phase2/originals/portraits/P01_anger.png) · 獨立原圖
+- [P01_joy](../../../assets-source/codex-phase2/originals/portraits/P01_joy.png) · 獨立原圖
+- [P01_laugh](../../../assets-source/codex-phase2/originals/portraits/P01_laugh.png) · 獨立原圖
+- [P01_neutral](../../../assets-source/codex-phase2/originals/portraits/P01_neutral.png) · 獨立原圖
+- [P02_anger](../../../assets-source/codex-phase2/originals/portraits/P02_anger.png) · 獨立原圖
+- [P01_sorrow](../../../assets-source/codex-phase2/originals/portraits/P01_sorrow.png) · 獨立原圖
+- [P02_neutral](../../../assets-source/codex-phase2/originals/portraits/P02_neutral.png) · 獨立原圖
+- [P02_joy](../../../assets-source/codex-phase2/originals/portraits/P02_joy.png) · 獨立原圖
+- [P02_sorrow](../../../assets-source/codex-phase2/originals/portraits/P02_sorrow.png) · 獨立原圖
+- [P02_laugh](../../../assets-source/codex-phase2/originals/portraits/P02_laugh.png) · 獨立原圖
+- [P01｜路德表情總覽（使用前五格）](../../../assets-source/codex-phase2/gallery/a021.png) · 圖冊圖檔／檢視圖
+- [P02｜瑪琳表情總覽（中性、喜、怒、哀、樂）](../../../assets-source/codex-phase2/gallery/a022.png) · 圖冊圖檔／檢視圖
+- [莉莉｜左至右：中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a070.png) · 圖冊圖檔／檢視圖
+- [潔絲｜左至右：中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a071.png) · 圖冊圖檔／檢視圖
+- [亞倫、漢克、瑪莎、緹娜｜每列中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a122.jpg) · 圖冊圖檔／檢視圖
+- [老葛雷、巴頓、希雅、羅素｜每列中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a124.jpg) · 圖冊圖檔／檢視圖
+- [朵拉、唐恩、吉德、米拉｜每列中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a126.jpg) · 圖冊圖檔／檢視圖
+- [賽拉斯（前期稱死靈術士）、諾菈（休養期候選）｜每列中性、喜、怒、哀、樂](../../../assets-source/codex-phase2/gallery/a128.jpg) · 圖冊圖檔／檢視圖
+- [王都E_P18-P21｜五情緒總覽](../../../assets-source/codex-phase2/gallery/a130.jpg) · 圖冊圖檔／檢視圖
+- [王都F_P22-P25｜五情緒總覽](../../../assets-source/codex-phase2/gallery/a132.jpg) · 圖冊圖檔／檢視圖
+- [王都G_P26-P27｜五情緒總覽](../../../assets-source/codex-phase2/gallery/a134.jpg) · 圖冊圖檔／檢視圖
+- [事件H_P29-P31｜五情緒對照](../../../assets-source/codex-phase2/gallery/a136.jpg) · 圖冊圖檔／檢視圖
+- [事件I_P32-P35｜五情緒對照](../../../assets-source/codex-phase2/gallery/a138.jpg) · 圖冊圖檔／檢視圖
+- [事件J_P36-P39｜五情緒對照](../../../assets-source/codex-phase2/gallery/a140.jpg) · 圖冊圖檔／檢視圖
+- [事件K_P40-P44a｜五情緒對照](../../../assets-source/codex-phase2/gallery/a142.jpg) · 圖冊圖檔／檢視圖
+- [事件K_P40-P44b｜五情緒對照](../../../assets-source/codex-phase2/gallery/a144.jpg) · 圖冊圖檔／檢視圖
+- [傳信兵L_P45｜五情緒對照](../../../assets-source/codex-phase2/gallery/a146.jpg) · 圖冊圖檔／檢視圖
+- [四位主角｜十六張特定場次表情](../../../assets-source/codex-phase2/gallery/a148.jpg) · 圖冊圖檔／檢視圖
+- [亞倫、賽拉斯及聽證表情](../../../assets-source/codex-phase2/gallery/a150.jpg) · 圖冊圖檔／檢視圖

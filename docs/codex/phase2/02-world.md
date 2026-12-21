@@ -96,5 +96,75 @@
 [44 個場景索引資料（JSON）](scene-index.json)
 
 ## 隨附圖檔
-- [S01_井旁晨間鐵鋪](../../../assets-source/codex-phase2/originals/scenes/S01_%E4%BA%95%E6%97%81%E6%99%A8%E9%96%93%E9%90%B5%E9%8B%AA.png)
-- [S11_委託街口](../../../assets-source/codex-phase2/originals/scenes/S11_%E5%A7%94%E8%A8%97%E8%A1%97%E5%8F%A3.png)
+
+公開檔案依類型區分；檢視圖不等於每個格子的獨立原圖。
+
+- [S01_井旁晨間鐵鋪](../../../assets-source/codex-phase2/originals/scenes/S01_%E4%BA%95%E6%97%81%E6%99%A8%E9%96%93%E9%90%B5%E9%8B%AA.png) · 獨立原圖
+- [S11_委託街口](../../../assets-source/codex-phase2/originals/scenes/S11_%E5%A7%94%E8%A8%97%E8%A1%97%E5%8F%A3.png) · 獨立原圖
+- [S11 芳蕾公會・日暮回報](../../../assets-source/codex-phase2/gallery/a002.png) · 圖冊圖檔／檢視圖
+- [S35 休斯教會・雨後晚鐘](../../../assets-source/codex-phase2/gallery/a003.png) · 圖冊圖檔／檢視圖
+- [S04 蜂巢老樹：採集支線與主路](../../../assets-source/codex-phase2/gallery/a005.jpg) · 圖冊圖檔／檢視圖
+- [S23 水閘：斷橋、側梯與同岸窄道](../../../assets-source/codex-phase2/gallery/a006.jpg) · 圖冊圖檔／檢視圖
+- [S32 旗布門：兩條乾路與共用入口](../../../assets-source/codex-phase2/gallery/a007.jpg) · 圖冊圖檔／檢視圖
+- [S36 舊結界隔廊：公共側與矮臺](../../../assets-source/codex-phase2/gallery/a008.jpg) · 圖冊圖檔／檢視圖
+- [芳蕾鎮家門、南門、北口雙向對接](../../../assets-source/codex-phase2/gallery/a013.png) · 圖冊圖檔／檢視圖
+- [礦口回訪、哨站及隧道的不同放行](../../../assets-source/codex-phase2/gallery/a014.png) · 圖冊圖檔／檢視圖
+- [十區、九接點與章節揭露](../../../assets-source/codex-phase2/gallery/a015.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮家門、家內與教堂｜近場對照](../../../assets-source/codex-phase2/gallery/a028.jpg) · 圖冊圖檔／檢視圖
+- [東之森｜西口、林間分岔、蜂巢老樹與深林](../../../assets-source/codex-phase2/gallery/a031.png) · 圖冊圖檔／檢視圖
+- [北方礦山｜第一章玩家版](../../../assets-source/codex-phase2/gallery/a033.png) · 圖冊圖檔／檢視圖
+- [北方礦山｜製作版剖面（含終章區域）](../../../assets-source/codex-phase2/gallery/a035.png) · 圖冊圖檔／檢視圖
+- [本篇大陸｜已知地帶，不按比例](../../../assets-source/codex-phase2/gallery/a037.png) · 圖冊圖檔／檢視圖
+- [世界地圖｜目前已知地帶與未定區域](../../../assets-source/codex-phase2/gallery/a039.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮路線圖｜木門校正版](../../../assets-source/codex-phase2/gallery/a041.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮｜教堂巷](../../../assets-source/codex-phase2/gallery/a043.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮｜旅店與委託巷](../../../assets-source/codex-phase2/gallery/a044.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮｜第二章南門的衰弱結界](../../../assets-source/codex-phase2/gallery/a045.png) · 圖冊圖檔／檢視圖
+- [S42 石沿兩盞燈](../../../assets-source/codex-phase2/gallery/a046.png) · 圖冊圖檔／檢視圖
+- [S43 母脈室乾側道](../../../assets-source/codex-phase2/gallery/a047.png) · 圖冊圖檔／檢視圖
+- [北礦留路與撤離流程](../../../assets-source/codex-phase2/gallery/a048.png) · 圖冊圖檔／檢視圖
+- [北礦 S06–S07｜礦口與上層原路](../../../assets-source/codex-phase2/gallery/a050.jpg) · 圖冊圖檔／檢視圖
+- [同一礦門：封門與放行](../../../assets-source/codex-phase2/gallery/a051.jpg) · 圖冊圖檔／檢視圖
+- [S06 礦口放行變體｜和標注對齊的無字原畫](../../../assets-source/codex-phase2/gallery/a053.png) · 圖冊圖檔／檢視圖
+- [南門雙向、北口單燈疏散近場](../../../assets-source/codex-phase2/gallery/a054.jpg) · 圖冊圖檔／檢視圖
+- [同一座南門｜淡綠結界常態和衰弱](../../../assets-source/codex-phase2/gallery/a055.jpg) · 圖冊圖檔／檢視圖
+- [S13 第二章衰弱變體｜無字原畫](../../../assets-source/codex-phase2/gallery/a057.png) · 圖冊圖檔／檢視圖
+- [南方大道｜世界動線](../../../assets-source/codex-phase2/gallery/a058.png) · 圖冊圖檔／檢視圖
+- [舊東隧道｜入口、折返與巢穴](../../../assets-source/codex-phase2/gallery/a060.png) · 圖冊圖檔／檢視圖
+- [休斯城｜第二章玩家版](../../../assets-source/codex-phase2/gallery/a062.png) · 圖冊圖檔／檢視圖
+- [休斯城舊水道｜第 3 章分層動線](../../../assets-source/codex-phase2/gallery/a064.png) · 圖冊圖檔／檢視圖
+- [休斯城外門｜城門市集](../../../assets-source/codex-phase2/gallery/a066.png) · 圖冊圖檔／檢視圖
+- [休斯城｜工匠商街](../../../assets-source/codex-phase2/gallery/a067.png) · 圖冊圖檔／檢視圖
+- [休斯城｜石橋居與水岸](../../../assets-source/codex-phase2/gallery/a068.png) · 圖冊圖檔／檢視圖
+- [休斯城｜低街平日](../../../assets-source/codex-phase2/gallery/a069.png) · 圖冊圖檔／檢視圖
+- [休斯城公會總部・等候側廊](../../../assets-source/codex-phase2/gallery/a074.png) · 圖冊圖檔／檢視圖
+- [石橋居・早晨](../../../assets-source/codex-phase2/gallery/a075.png) · 圖冊圖檔／檢視圖
+- [公會和石橋居走動圖](../../../assets-source/codex-phase2/gallery/a076.png) · 圖冊圖檔／檢視圖
+- [S17 溪畔夜營晨間](../../../assets-source/codex-phase2/gallery/a078.png) · 圖冊圖檔／檢視圖
+- [S18 南端高地與市前歇腳](../../../assets-source/codex-phase2/gallery/a079.png) · 圖冊圖檔／檢視圖
+- [溪畔至城門走動圖](../../../assets-source/codex-phase2/gallery/a080.png) · 圖冊圖檔／檢視圖
+- [S22 低層市集：診棚與臨水階](../../../assets-source/codex-phase2/gallery/a082.jpg) · 圖冊圖檔／檢視圖
+- [S25 研究室：留出乾道旁門](../../../assets-source/codex-phase2/gallery/a083.jpg) · 圖冊圖檔／檢視圖
+- [研究室與聽證廳的兩種病床退路](../../../assets-source/codex-phase2/gallery/a085.png) · 圖冊圖檔／檢視圖
+- [S15 哨站與 S16 舊東隧道｜進出對照](../../../assets-source/codex-phase2/gallery/a087.jpg) · 圖冊圖檔／檢視圖
+- [王道岔口｜路亭與乾道外入口](../../../assets-source/codex-phase2/gallery/a089.png) · 圖冊圖檔／檢視圖
+- [女神祭壇｜四門及乾泉未啟動](../../../assets-source/codex-phase2/gallery/a091.png) · 圖冊圖檔／檢視圖
+- [女神祭壇｜泉室淨化後](../../../assets-source/codex-phase2/gallery/a092.png) · 圖冊圖檔／檢視圖
+- [女神祭壇｜可任一門開始的四門動線](../../../assets-source/codex-phase2/gallery/a093.png) · 圖冊圖檔／檢視圖
+- [祭壇｜四槽剛通水、汙石與石掌尚未退](../../../assets-source/codex-phase2/gallery/a096.png) · 圖冊圖檔／檢視圖
+- [祭壇｜主拱受阻時的右側乾道](../../../assets-source/codex-phase2/gallery/a097.png) · 圖冊圖檔／檢視圖
+- [第五章｜藥棚和居民分流至教會旗布側門](../../../assets-source/codex-phase2/gallery/a099.png) · 圖冊圖檔／檢視圖
+- [第六章｜王宮製作平面與可抬床側門](../../../assets-source/codex-phase2/gallery/a101.png) · 圖冊圖檔／檢視圖
+- [第六章｜三份原件與三方交接](../../../assets-source/codex-phase2/gallery/a102.png) · 圖冊圖檔／檢視圖
+- [芳蕾鎮｜尾聲導覽](../../../assets-source/codex-phase2/gallery/a104.jpg) · 圖冊圖檔／檢視圖
+- [S37 存檔庫｜批准與時刻](../../../assets-source/codex-phase2/gallery/a106.jpg) · 圖冊圖檔／檢視圖
+- [S38 封存庫｜簽收帳及空架](../../../assets-source/codex-phase2/gallery/a107.jpg) · 圖冊圖檔／檢視圖
+- [S39 校驗臺｜兩個凹口](../../../assets-source/codex-phase2/gallery/a108.jpg) · 圖冊圖檔／檢視圖
+- [三份證據各查什麼](../../../assets-source/codex-phase2/gallery/a109.png) · 圖冊圖檔／檢視圖
+- [祭壇四門｜四個室內近場](../../../assets-source/codex-phase2/gallery/a112.jpg) · 圖冊圖檔／檢視圖
+- [四門各自回空石座的動線](../../../assets-source/codex-phase2/gallery/a113.png) · 圖冊圖檔／檢視圖
+- [S40 王座廳｜病床與側拱同高](../../../assets-source/codex-phase2/gallery/a117.jpg) · 圖冊圖檔／檢視圖
+- [S41 傳信臺｜回報與沙盤分開](../../../assets-source/codex-phase2/gallery/a118.jpg) · 圖冊圖檔／檢視圖
+- [同一王座廳：常亮與聽證燈低](../../../assets-source/codex-phase2/gallery/a120.jpg) · 圖冊圖檔／檢視圖
+- [S40 燈低事件變體｜無字原畫](../../../assets-source/codex-phase2/gallery/a121.png) · 圖冊圖檔／檢視圖
+- [四人新招圖示｜路德、瑪琳、莉莉、潔絲](../../../assets-source/codex-phase2/gallery/a152.png) · 圖冊圖檔／檢視圖

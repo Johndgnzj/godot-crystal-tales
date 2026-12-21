@@ -54,7 +54,32 @@
 - [影襲爪｜透明獨立原圖](../../../assets-source/codex-phase2/equipment/shadow_claw.png)
 
 ## 隨附圖檔
-- [I07_起始短劍](../../../assets-source/codex-phase2/originals/inventory/I07_%E8%B5%B7%E5%A7%8B%E7%9F%AD%E5%8A%8D.png)
-- [I08_父親舊劍](../../../assets-source/codex-phase2/originals/inventory/I08_%E7%88%B6%E8%A6%AA%E8%88%8A%E5%8A%8D.png)
-- [I07_起始短劍_大圖_沿用](../../../assets-source/codex-phase2/originals/inventory/I07_%E8%B5%B7%E5%A7%8B%E7%9F%AD%E5%8A%8D_%E5%A4%A7%E5%9C%96_%E6%B2%BF%E7%94%A8.png)
-- [I08_父親舊劍_空鞘大圖](../../../assets-source/codex-phase2/originals/inventory/I08_%E7%88%B6%E8%A6%AA%E8%88%8A%E5%8A%8D_%E7%A9%BA%E9%9E%98%E5%A4%A7%E5%9C%96.png)
+
+公開檔案依類型區分；檢視圖不等於每個格子的獨立原圖。
+
+- [鐵劍｜透明獨立原圖](../../../assets-source/codex-phase2/equipment/iron_sword.png) · 獨立原圖
+- [聖銀大劍｜透明獨立原圖](../../../assets-source/codex-phase2/equipment/sacred_greatsword.png) · 獨立原圖
+- [雙月刃｜透明獨立原圖](../../../assets-source/codex-phase2/equipment/twin_crescent.png) · 獨立原圖
+- [影襲爪｜透明獨立原圖](../../../assets-source/codex-phase2/equipment/shadow_claw.png) · 獨立原圖
+- [I07_起始短劍](../../../assets-source/codex-phase2/originals/inventory/I07_%E8%B5%B7%E5%A7%8B%E7%9F%AD%E5%8A%8D.png) · 獨立原圖
+- [I08_父親舊劍](../../../assets-source/codex-phase2/originals/inventory/I08_%E7%88%B6%E8%A6%AA%E8%88%8A%E5%8A%8D.png) · 獨立原圖
+- [I07_起始短劍_大圖_沿用](../../../assets-source/codex-phase2/originals/inventory/I07_%E8%B5%B7%E5%A7%8B%E7%9F%AD%E5%8A%8D_%E5%A4%A7%E5%9C%96_%E6%B2%BF%E7%94%A8.png) · 獨立原圖
+- [I08_父親舊劍_空鞘大圖](../../../assets-source/codex-phase2/originals/inventory/I08_%E7%88%B6%E8%A6%AA%E8%88%8A%E5%8A%8D_%E7%A9%BA%E9%9E%98%E5%A4%A7%E5%9C%96.png) · 獨立原圖
+- [六件裝備道具｜庫存圖示對照](../../../assets-source/codex-phase2/gallery/a155.png) · 圖冊圖檔／檢視圖
+- [六件裝備道具｜48 px 辨識度](../../../assets-source/codex-phase2/gallery/a156.png) · 圖冊圖檔／檢視圖
+- [草藥、礦石、山貨與舊礦工帽](../../../assets-source/codex-phase2/gallery/a161.jpg) · 圖冊圖檔／檢視圖
+- [旅行衣、皮革長靴、布質護腕｜大圖](../../../assets-source/codex-phase2/gallery/a163.png) · 圖冊圖檔／檢視圖
+- [獵刀、見習法杖、普通銅戒｜大圖](../../../assets-source/codex-phase2/gallery/a164.png) · 圖冊圖檔／檢視圖
+- [六件裝備與六個消耗品｜庫存圖示](../../../assets-source/codex-phase2/gallery/a165.jpg) · 圖冊圖檔／檢視圖
+- [護甲、鞋靴、護腕、飾品大圖總覽](../../../assets-source/codex-phase2/gallery/a167.jpg) · 圖冊圖檔／檢視圖
+- [十六件裝備的庫存圖示](../../../assets-source/codex-phase2/gallery/a170.jpg) · 圖冊圖檔／檢視圖
+- [七種材料圖示](../../../assets-source/codex-phase2/gallery/a172.jpg) · 圖冊圖檔／檢視圖
+- [八件劇情物件縮圖](../../../assets-source/codex-phase2/gallery/a174.jpg) · 圖冊圖檔／檢視圖
+- [銳鋒匕、橡木短杖、符文法杖、水晶魔導器](../../../assets-source/codex-phase2/gallery/a176.png) · 圖冊圖檔／檢視圖
+- [四個一對一庫存小圖](../../../assets-source/codex-phase2/gallery/a177.jpg) · 圖冊圖檔／檢視圖
+- [公會登錄證｜獨立透明原圖](../../../assets-source/codex-phase2/gallery/a178.png) · 圖冊圖檔／檢視圖
+- [公會登錄證與王都通行證｜64px](../../../assets-source/codex-phase2/gallery/a179.png) · 圖冊圖檔／檢視圖
+- [龍鱗、聖騎士鎧、遊俠與星紋披袍](../../../assets-source/codex-phase2/gallery/a181.png) · 圖冊圖檔／檢視圖
+- [磐石、風神、符紋與月光靴](../../../assets-source/codex-phase2/gallery/a182.png) · 圖冊圖檔／檢視圖
+- [守護墜飾、魔紋手套、懷錶與深海珍珠](../../../assets-source/codex-phase2/gallery/a183.png) · 圖冊圖檔／檢視圖
+- [十二件庫存與四張手記圖](../../../assets-source/codex-phase2/gallery/a184.jpg) · 圖冊圖檔／檢視圖
