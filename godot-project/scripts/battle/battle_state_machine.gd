@@ -324,9 +324,11 @@ func _pick_menu(pick: int) -> void:
 		state = "item"
 		i_sel = 0
 	elif pick == 3:
-		# 逃跑（原 index 4，防禦移除後遞補為 3）。逃跑成功條件：不是 scripted 戰鬥，也不是 ch1_boss
+		# 逃跑（原 index 4，防禦移除後遞補為 3）。逃跑成功條件：不是 scripted 戰鬥，也不是 ch1_boss，
+		# 也不是有 win_cut 的主線頭目戰（逃掉等於跳過主線）
 		# （見 specs/BATTLE_FORMULAS.md 抄錄自 build_cq2.py L2744：這兩個條件 && 短路，任一為真直接判失敗）。
-		var can_flee: bool = (not scripted) and enc != "ch1_boss"
+		var enc_def: EncounterDef = ContentDB.get_encounter(enc)
+		var can_flee: bool = (not scripted) and enc != "ch1_boss" and (enc_def == null or enc_def.win_cut == "")
 		if can_flee and randf() < 0.7:
 			_sync_party_to_game_state()
 			SceneRouter.battle_result("flee")

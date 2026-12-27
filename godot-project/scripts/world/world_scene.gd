@@ -629,6 +629,8 @@ func _play_enter_cutscenes() -> void:
 		var ok_step: bool = (not c.has("step")) or GameState.flag_get("ch1_step") == int(c["step"])
 		if ok_step:
 			DialogueSystem.play_cutscene(str(c["cut"]))
+	if _approach_battle_pending():
+		_on_approach_cut_ended(String(approach_battle["cut"]))
 
 
 ## 對應 healAll()（build_cq2.py L1375）＋ dialogue_system.gd `_heal_all()` 的同款已知限制：
@@ -695,8 +697,19 @@ func _wire_approach_battle() -> void:
 		var actor := get_node_or_null(actor_name)
 		if actor != null:
 			var once := String(approach_battle.get("once", ""))
-			actor.visible = once == "" or GameState.flag_get(once) == 0
+			actor.visible = once == "" or GameState.flag_get(once) == 0 or _approach_battle_pending()
 	DialogueSystem.cutscene_ended.connect(_on_approach_cut_ended)
+
+
+## 獨白已播完、但定點戰還沒打完（中途關遊戲再讀檔）→ 進場時要直接補打。
+func _approach_battle_pending() -> bool:
+	if approach_battle.is_empty() or DialogueSystem.is_busy():
+		return false
+	var enc: EncounterDef = ContentDB.get_encounter(String(approach_battle.get("encounter", "")))
+	return (
+		enc != null and DialogueSystem.is_cutscene_done(String(approach_battle.get("cut", "")))
+		and not DialogueSystem.is_cutscene_done(enc.story_cut)
+	)
 
 
 ## approach_battle 的觸發過場（獨白）播完 → 鎖輸入 → 自動走向定點 → 抵達即開定點戰。
