@@ -22,6 +22,10 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 
 - ⚠️ **野狼（wolf）為佔位圖**：GDevelop 商店與 LPC 皆無四足野狼素材，`assets/battle/Wolf_Idle.png` 由 grafxkid 洞熊單幀（`Bear_Idle.png`，CC0）於 build 時去飽和＋冷灰調重生（衍生自 CC0，故無授權限制）。外形仍是熊剪影、僅以冷灰色與棕熊區隔——**待日後補上正式四足狼精靈再替換**（gen-art 不適用像素小圖）。
 
+## HD-2D 試驗場景（`scenes/world/hd2d_trial/`）
+- `hd2d_light.gd` 取自、`ground.gdshader` 改自 hd2d-world-builder v0.4.0（https://github.com/Return7-T/hd2d-world-builder ，MIT，Copyright (c) 2026 Return7-T），授權全文見同目錄 `hd2d-world-builder-LICENSE.txt`。
+- `tex/grass.png`、`tex/path.png` 裁自本專案 `assets/map/floret/floret_town.png`；`tex/` 其餘貼圖由 `tools/hd2d_town_data.py` 程式繪製。試驗用，尚待新素材取代。
+
 ## 地形圖磚（LPC Terrain）
 - 來源：OpenGameArt「LPC Tile Atlas」（terrain_atlas.png），已存於 `tools/lpc-terrain/`
 - 作者群：Lanea Zimmerman (Sharm)、Daniel Armstrong (HughSpectrum)、Casper Nilsson 等 LPC 貢獻者
