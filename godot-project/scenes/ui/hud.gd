@@ -4,7 +4,7 @@ extends CanvasLayer
 ## 一般顯示（角色/HP MP/目標/金幣）已移除，改由選單內查看。開選單：點選單圖示走 menu.request_open()
 ## （M 鍵仍可開）。世界場景自身的互動提示 `$HUD/Prompt` 是另一節點、不在此檔。
 ##
-## 除錯選單（只在 OS.is_debug_build()）：選單圖示左邊多一顆 ⚙ 鈕，開後有
+## 除錯選單（只在 OS.is_debug_build()）：選單圖示左邊多一顆「測」鈕，開後有
 ##   直接回城（SceneRouter.go_to Town）／立刻戰鬥（DebugHooks.force_encounter 目前區域遭遇）／
 ##   自動導航（列出本場景 ExitZone → 選定後關面板、自動走向該出口，走進去即換場景）。
 ## 自動導航靠 InputBridge.simulate_action_* 灌 move_* 給既有 PlayerController 走（含碰撞），
@@ -96,7 +96,7 @@ func _find_player() -> Node2D:
 # =========================================================================
 func _build_debug_button() -> void:
 	_dbg_btn = Button.new()
-	_dbg_btn.text = "⚙"
+	_dbg_btn.text = "測"
 	_dbg_btn.focus_mode = Control.FOCUS_NONE
 	_dbg_btn.anchor_left = 1.0
 	_dbg_btn.anchor_right = 1.0

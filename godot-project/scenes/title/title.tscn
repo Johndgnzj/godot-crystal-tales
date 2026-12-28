@@ -9,12 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://jjsjposbamc0" path="res://assets/ui/title_layers/title_en.png" id="7_en"]
 [ext_resource type="Texture2D" uid="uid://gka6v3tsyhbj" path="res://assets/ui/title_layers/title_heroes.png" id="8_heroes"]
 [ext_resource type="Texture2D" uid="uid://5o3seqoescel" path="res://assets/ui/title_layers/title_backplate.png" id="9_backplate"]
-
-[sub_resource type="SystemFont" id="SystemFont_help"]
-font_names = PackedStringArray("PingFang SC", "Heiti SC", "STHeiti", "Hiragino Sans GB", "sans-serif")
+[ext_resource type="FontFile" uid="uid://bv6sda8l87lhl" path="res://assets/fonts/NotoSansTC-Regular.otf" id="font_cjk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_help"]
-font = SubResource("SystemFont_help")
+font = ExtResource("font_cjk")
 font_size = 20
 font_color = Color(0.823, 0.862, 0.949, 1)
 outline_size = 4

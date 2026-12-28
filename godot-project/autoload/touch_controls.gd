@@ -16,7 +16,7 @@ extends CanvasLayer
 ##   世界／戰鬥／選單／標題所有場景。
 ## - **搖桿同時灌 `move_*` 與 `ui_*`**：世界移動要「持續按住」（`move_*` 維持 pressed，方向變才切換），
 ##   游標式選單要「邊緣觸發」（`ui_*` 按一幀就放，長按後以固定間隔重複），兩者是不同 action 故不衝突。
-## - **選單開關不另設按鈕**：HUD 右上角 `MenuBtn`（hud.tscn TextureButton）與選單內 `✕` 觸控本來就能點。
+## - **選單開關不另設按鈕**：HUD 右上角 `MenuBtn`（hud.tscn TextureButton）與選單內 `×` 觸控本來就能點。
 
 const STICK_R := 92.0          # 基座半徑（1280×720 base 座標，canvas_items 會等比縮放到實際視窗）
 const KNOB_R := 40.0

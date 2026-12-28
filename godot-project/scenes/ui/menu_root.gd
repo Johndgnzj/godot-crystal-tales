@@ -101,7 +101,7 @@ func _build_ui() -> void:
 
 	# 關閉鈕（滑鼠/觸控關選單；鍵盤仍可 Esc/M）。
 	var close_btn := Button.new()
-	close_btn.text = "✕"
+	close_btn.text = "×"
 	close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.mouse_filter = Control.MOUSE_FILTER_STOP
 	close_btn.custom_minimum_size = Vector2(42, 40)
