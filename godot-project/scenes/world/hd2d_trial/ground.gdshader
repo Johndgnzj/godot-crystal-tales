@@ -9,7 +9,7 @@ float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
 void vertex(){xz=(MODEL_MATRIX*vec4(VERTEX,1.)).xz;}
 void fragment(){
-	vec2 p=floor(xz*32.)/32.;
+	vec2 p=floor(xz*64.)/64.;
 	float a=n2(p*.35),b=n2(p*1.6),c=n2(p*5.2);
 	vec2 r=mat2(vec2(.79,.61),vec2(-.61,.79))*p;
 	vec3 g=mix(texture(grass,p/7.).rgb,texture(grass,r/6.).rgb,smoothstep(.3,.7,n2(p*.6)));

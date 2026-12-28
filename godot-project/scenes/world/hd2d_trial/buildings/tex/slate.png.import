@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://26n6lvnan0gh"
-path="res://.godot/imported/stone.png-92c0e82a326830840dfd728f177356b2.ctex"
+uid="uid://bm17djp0kkueq"
+path="res://.godot/imported/slate.png-dec5480400622352072856664bddb516.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/world/hd2d_trial/tex/stone.png"
-dest_files=["res://.godot/imported/stone.png-92c0e82a326830840dfd728f177356b2.ctex"]
+source_file="res://scenes/world/hd2d_trial/buildings/tex/slate.png"
+dest_files=["res://.godot/imported/slate.png-dec5480400622352072856664bddb516.ctex"]
 
 [params]
 

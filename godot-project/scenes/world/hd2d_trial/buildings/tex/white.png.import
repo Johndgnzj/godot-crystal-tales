@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt262osfpx7oe"
-path="res://.godot/imported/rock.png-5831560d2d902bda898c9d2d97d48366.ctex"
+uid="uid://bkphqbb8ktj03"
+path="res://.godot/imported/white.png-755f4ca69e132e178d251b97515c62c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/world/hd2d_trial/tex/rock.png"
-dest_files=["res://.godot/imported/rock.png-5831560d2d902bda898c9d2d97d48366.ctex"]
+source_file="res://scenes/world/hd2d_trial/buildings/tex/white.png"
+dest_files=["res://.godot/imported/white.png-755f4ca69e132e178d251b97515c62c6.ctex"]
 
 [params]
 
