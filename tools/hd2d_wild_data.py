@@ -173,10 +173,10 @@ def build(region, key, sid):
                 for i in range(2): put(f'cliff_{R.randrange(4)}', x + .25 + .5 * i + R.uniform(-.1, .1), z + R.uniform(.25, .75), R.random() * 6.28, 1.15, R.uniform(.8, 1.5) if k < 9 else R.uniform(1.1, 2.0), R.uniform(.92, 1.2))
             continue
         # 森林
-        s = R.uniform(.86, 1.2) * (.44 + .075 * k if k < 8 else 1.0)
+        s = R.uniform(.86, 1.2) * (.30 + .085 * k if k < 8 else 1.0)
         px, pz = x + R.uniform(.15, .85), z + R.uniform(.25, .85)
         if not free(px, pz, 2.0): continue
-        if k == 1 or R.random() > (.62 if d <= 3 else .42):
+        if k <= 3 or R.random() > (.62 if d <= 3 else .42):
             if d <= 3:
                 for _ in range(2 if k < 99 else 1): put(R.choice(('bush_0', 'bush_1', 'fern', 'fern', 'boulder_1')), x + R.random(), z + R.random(), 0, R.uniform(.7, 1.15), None, R.uniform(.7, 1.0))
             continue
@@ -214,6 +214,8 @@ def build(region, key, sid):
             if d == 0 and 1 <= x < N - 1 and 1 <= z < N and not walk(x, z - 1) and walk(x, z + 1) and all((x - a) ** 2 + (z - b) ** 2 > 52 for a, b in lit) and free(x + .5, z + .3, 1.6):
                 lit.append((x, z)); put('mine_lamp', x + .4, z + .3); solids.append([x + .28, z + .18, x + .52, z + .42]); lights.append([x + .75, 1.35, z + .45, 'lamp'])
     ext = [''.join(str(level[x, z]) for x in range(E0, E1)) for z in range(E0, E1)]
+    for m in S:                              # 草叢不穿過寶箱與採集物
+        if m[:4] in ('tuft', 'fern'): S[m] = [e for e in S[m] if all((e[0] - a) ** 2 + (e[2] - b) ** 2 > .49 for a, b in spots)]
     json.dump({'theme': 'cave' if sid in CAVE else theme, 'terrain': T, 'level': ext, 'solids': [dict(zip('xzXZ', s)) for s in solids], 'lights': lights, 'scatter': S},
               open(OUT / f'{sid}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(sid, theme, 'trees', sum(len(v) for m, v in S.items() if m[:3] in ('pin', 'oak')), 'items', sum(map(len, S.values())), 'lights', len(lights))
