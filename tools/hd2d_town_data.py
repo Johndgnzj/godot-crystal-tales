@@ -1,54 +1,16 @@
 """芳蕾鎮 HD-2D 試驗場景的資料產生器（需 Pillow）。
 
 用法：python3 tools/hd2d_town_data.py [world.json 輸出資料夾]
-讀 map-def.json 的藍圖與 props，產出場景用的 town_map.json 與 tex/ 的石、岩、木、側牆、麥、遮罩；
+讀 map-def.json 的藍圖與 props，產出場景用的 town_map.json 與 tex/mask.png；
+圍籬與石牆模型（buildings/fences.glb、stonework.glb）依 town_map.json 建模，改版面後要重建；
 有給資料夾時，另輸出 hd2d-world-builder 可檢查的 world.json／routes.json。
 """
-import json,random,math,sys
+import json,sys
 from pathlib import Path
-from PIL import Image,ImageDraw
+from PIL import Image
 R=str(Path(__file__).resolve().parent.parent)+'/';T=R+'godot-project/scenes/world/hd2d_trial/'
-random.seed(7)
 m=json.load(open(R+'assets-source/map/map-def.json'))['regions']['M1']['maps']['town'];G=m['terrain']
-# --- small procedural pixel swatches（草地、泥路、草簇、橡樹是核可素材，不由本檔產生）---
-def noise(im,a):
-    p=im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            c=p[x,y]
-            if len(c)==4 and c[3]==0: continue
-            n=random.randint(-a,a);p[x,y]=tuple(max(0,min(255,v+n)) for v in c[:3])+c[3:]
-def stones(w,h,out,base):
-    im=Image.new('RGB',(w,h),tuple(int(v*.45) for v in base));d=ImageDraw.Draw(im);y=0;row=0
-    while y<h:
-        x=-(row%2)*6
-        while x<w:
-            k=random.choice((10,12,14));s=random.uniform(.82,1.12);c=tuple(int(v*s) for v in base)
-            d.rectangle((x+1,y+1,x+k-1,y+7),fill=c);d.line((x+1,y+1,x+k-1,y+1),fill=tuple(min(255,int(v*1.22)) for v in c));x+=k
-        y+=8;row+=1
-    noise(im,6);im.save(T+'tex/'+out)
-stones(96,64,'stone.png',(150,140,124))
-im=Image.new('RGB',(32,96));d=ImageDraw.Draw(im)
-for x in range(32):
-    s=.72+.3*abs(math.sin(x*.55));d.line((x,0,x,96),fill=(int(118*s),int(110*s),int(128*s)))
-for i in range(14):
-    x,y=random.randrange(32),random.randrange(96);d.line((x,y,x+random.randint(3,9),y+1),fill=(66,60,76))
-noise(im,7);im.save(T+'tex/rock.png')
-im=Image.new('RGB',(32,32));d=ImageDraw.Draw(im)
-for y in range(32):
-    s=.8+.25*abs(math.sin(y*.8));d.line((0,y,32,y),fill=(int(128*s),int(82*s),int(38*s)))
-noise(im,8);im.save(T+'tex/wood.png')
-# timber side wall, 1 px = 1/32 m, top part covers the gable
-im=Image.new('RGB',(96,128),(205,184,142));noise(im,6);d=ImageDraw.Draw(im);W=(122,76,34);L=(156,102,50)
-def beam(p,w=6): d.line(p,fill=(74,44,20),width=w+2);d.line(p,fill=W,width=w);d.line([(x,y-1) for x,y in p],fill=L,width=1)
-for x in(3,48,92): beam([(x,0),(x,128)])
-beam([(0,62),(96,62)]);beam([(3,64),(48,104)],4);beam([(92,64),(48,104)],4);beam([(20,62),(48,20)],4);beam([(76,62),(48,20)],4)
-st=Image.open(T+'tex/stone.png').crop((0,0,96,24));im.paste(st,(0,104));im.save(T+'tex/side.png')
-im=Image.new('RGBA',(32,40));d=ImageDraw.Draw(im)
-for k in range(20):
-    x=random.randint(3,28);h=random.randint(20,34);c=random.choice(((198,158,52),(226,188,78),(164,126,40)))+(255,)
-    d.line((x,39,x+random.randint(-2,2),39-h),fill=c);d.line((x-1,39-h,x+1,45-h),fill=(238,208,110,255),width=2)
-im.save(T+'tex/wheat.png')
+# --- 地面遮罩 ---
 mask=Image.new('RGB',(40,40))
 for y in range(40):
     for x in range(40):
