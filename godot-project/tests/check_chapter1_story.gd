@@ -172,7 +172,7 @@ func _visit(key: String) -> void:
 	var view: Node = current_scene.get_node("View3D")
 	_expect(view.room != null and view.room.folk.size() == gs.party.size() + 1, "%s 的 3D 室內" % key)
 	var ui: Node = current_scene._interior
-	var done := ["leave", "trade", "rest"]      # 其餘指令逐一執行；完成一件後可能出現下一件
+	var done := ["leave", "trade", "rest", "board"]      # 其餘指令逐一執行；完成一件後可能出現下一件
 	while true:
 		var next: Array = ui._cmds.filter(func(c): return not c.cmd in done)
 		if next.is_empty(): break
