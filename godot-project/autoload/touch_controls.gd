@@ -218,7 +218,7 @@ func _process(delta: float) -> void:
 ## 「畫面上的東西直接點」）：
 ## - 搖桿：只在「能走路」時出現——世界地圖且沒有對話／過場、沒開選單商店室內、不在標題或戰鬥。
 ##   對話中特別重要：搖桿會吃掉左下角的觸控，留著就點不動那一塊來推進對話。
-## - `取消`：疊層 UI（選單／商店／室內）與戰鬥要（返回上一層／離開）。
+## - `取消`：疊層 UI（選單／商店／室內）要（返回上一層／離開）；戰鬥有自己的「返回」鈕。
 func _sync_context() -> void:
 	var cs := get_tree().current_scene
 	var path := "" if cs == null else cs.scene_file_path
@@ -232,7 +232,7 @@ func _sync_context() -> void:
 		if not want_stick:
 			_release_stick_state()
 		changed = true
-	var want_btn := overlay or in_battle
+	var want_btn := overlay
 	for b in _buttons:
 		if b["visible"] != want_btn:
 			b["visible"] = want_btn
