@@ -22,7 +22,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 
 - ⚠️ **野狼（wolf）為佔位圖**：GDevelop 商店與 LPC 皆無四足野狼素材，`assets/battle/Wolf_Idle.png` 由 grafxkid 洞熊單幀（`Bear_Idle.png`，CC0）於 build 時去飽和＋冷灰調重生（衍生自 CC0，故無授權限制）。外形仍是熊剪影、僅以冷灰色與棕熊區隔——**待日後補上正式四足狼精靈再替換**（gen-art 不適用像素小圖）。
 
-## HD-2D 試驗場景（`scenes/world/hd2d_trial/`）
+## 芳蕾鎮 3D 場景（`scenes/world/hd2d_trial/`）
 - `hd2d_light.gd` 取自、`ground.gdshader` 改自 hd2d-world-builder v0.4.0（https://github.com/Return7-T/hd2d-world-builder ，MIT，Copyright (c) 2026 Return7-T），授權全文見同目錄 `hd2d-world-builder-LICENSE.txt`。
 - `tex/{grass,path,tuft0,tuft1,tuft2,wheat}.png`、`trees/`、`buildings/`（2026-12-28）：草地、泥路、草簇、麥子貼圖，立體橡樹、松樹（各兩款），以及全鎮房屋、路燈、水井、草堆、稻草人、圍籬、石牆、礦坑口、岩柱模型。協作 Agent 以程式繪製貼圖（每公尺 64 像素）、以 Blender 程式建模；John 驗收後放入。未使用第三方素材。
 - `tex/mask.png`（地面分布遮罩）由 `tools/hd2d_town_data.py` 依地圖藍圖產生。

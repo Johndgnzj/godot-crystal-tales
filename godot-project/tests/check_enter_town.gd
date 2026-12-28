@@ -3,6 +3,8 @@ extends SceneTree
 ## headless：新遊戲 → 進 Town，把世界場景 _ready/_physics_process 的 runtime bug 逼出來。
 ##   /Applications/Godot.app/Contents/MacOS/Godot --headless --quit-after 300 -s res://tests/check_enter_town.gd --path .
 
+const STEP := 8.0   ## 通行搜尋的格距（像素）
+
 var _fail := 0
 
 
@@ -39,15 +41,51 @@ func _run() -> void:
 	if player != null:
 		var pos: Vector2 = player.global_position
 		_expect(pos != Vector2.ZERO, "玩家有被定位到出生點（pos=%s）" % pos)
-	# 手繪地圖沒有圖磚（Ground 是空層、畫面來自 Background 貼圖），改驗這兩樣：
-	var bg := town.get_node_or_null("Background") as Sprite2D
-	_expect(bg != null and bg.texture != null, "Background 有手繪底圖")
-	var col := town.get_node_or_null("CollisionPaint") as TileMapLayer
-	var walls: int = col.get_used_cells().size() if col != null else -1
-	_expect(walls > 0, "碰撞層已導出（CollisionPaint=%d 格）" % walls)
+	if player == null:
+		_finish(); return
+
+	# 芳蕾鎮的畫面與碰撞外形由 3D 場景提供
+	var view: Node = town.get_node_or_null("View3D")
+	_expect(view != null and view.cam != null and view.cam.current, "3D 畫面的鏡頭啟用中")
+	_expect(view != null and view.folk.size() == town.npc_list.size(), "鎮民全部出現在 3D 畫面")
+
+	# 由出生點走得到每扇門、每位鎮民、每個出入口與觸發點
+	var seen := _reachable(player)
+	for d in town.door_list:
+		_expect(_near(seen, d["entry_pos"], d["entry_radius"]), "走得到門口：%s" % d["label"])
+		_expect(_near(seen, d["outside_pos"], STEP), "門外可站立：%s" % d["label"])
+		# 對話優先於進屋，鎮民太靠近門口會進不去
+		_expect(town.npc_list.all(func(n): return (n["pos"] as Vector2).distance_to(d["entry_pos"]) > town.TALK_RADIUS + d["entry_radius"]), "門口沒有被鎮民擋住：%s" % d["label"])
+	for n in town.npc_list:
+		_expect(_near(seen, n["pos"], town.TALK_RADIUS - STEP), "可以對話：%s" % n["id"])
+	for k in town.spawns:
+		_expect(_near(seen, town.spawns[k], STEP), "出生點可通行：%s" % k)
+	for z in town.get_node("Zones").get_children():
+		var shape: CollisionShape2D = z.get_node("Shape")
+		var half: Vector2 = shape.shape.size / 2.0
+		_expect(seen.any(func(p): return ((p - shape.global_position) as Vector2).abs() < half), "走得進觸發區：%s" % z.name)
 
 	town.queue_free()
 	_finish()
+
+
+## 用玩家自己的碰撞形狀，由目前位置往四方搜尋能走到的所有點。
+func _reachable(player: CharacterBody2D) -> Array:
+	var seen := {player.global_position: true}
+	var queue: Array = [player.global_position]
+	while not queue.is_empty():
+		var at: Vector2 = queue.pop_back()
+		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var to: Vector2 = at + d * STEP
+			if seen.has(to) or player.test_move(Transform2D(0.0, at), d * STEP):
+				continue
+			seen[to] = true
+			queue.append(to)
+	return seen.keys()
+
+
+func _near(points: Array, to: Vector2, radius: float) -> bool:
+	return points.any(func(p): return (p as Vector2).distance_to(to) <= radius)
 
 
 func _finish() -> void:

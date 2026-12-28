@@ -1,4 +1,4 @@
-"""芳蕾鎮 HD-2D 試驗場景的資料產生器（需 Pillow）。
+"""芳蕾鎮 3D 場景的資料產生器（需 Pillow）。
 
 用法：python3 tools/hd2d_town_data.py [world.json 輸出資料夾]
 讀 map-def.json 的藍圖與 props，產出場景用的 town_map.json 與 tex/mask.png；
@@ -44,7 +44,7 @@ for p in m['props']:
         w=WIDTH[i]/32;dep=2.2 if 'cottage' in i else 2.8 if 'shrine' in i else 3.0
         q.update(z=z+fh-.05,w=w,depth=dep);solids.append(dict(kind='house',name=i,roof='gable',facing='S',x=round(q['x']-w/2,3),z=round(q['z']-dep,3),X=round(q['x']+w/2,3),Z=round(q['z'],3),y=0,top=4.2))
     elif 'lamp' in i:
-        q['y']=0; lights.append(dict(x=q['x'],z=q['z'],y=2.6))
+        q['y']=0; lights.append(dict(x=q['x'],z=q['z'],y=2.6)); solids.append(dict(kind='box',x=q['x']-.12,z=q['z']-.12,X=q['x']+.12,Z=q['z']+.12,y=0,top=2.6))
     elif 'tree' in i: solids.append(dict(kind='tree',x=q['x']-.3,z=q['z']-.3,X=q['x']+.3,Z=q['z']+.3,y=H if z<7 else 0,top=(H if z<7 else 0)+4.5,crown='conifer' if 'pine' in i else 'round',spread=2.4)) if z>=9 else None
     elif 'fence' in i:
         k=i.split('tile_')[1]
@@ -54,7 +54,6 @@ for p in m['props']:
     elif 'crop' not in i: solids.append(dict(kind='box',x=q['x']-.4,z=q['z']-.4,X=q['x']+.4,Z=q['z']+.2,y=0,top=1.4,tint='b0904a'))
     props.append(q)
 solids.sort(key=lambda s:(s['z'],s['x']))
-npc=dict(gray=(592,592),mira=(176,592),rossel=(656,496),hank=(528,720),martha=(720,720),warden=(752,304))
 spots=[['南側住家',18.2,29.5,0],['中央廣場',23.5,22.5,0],['旅店門前',14.2,22,0],['教會門前',28.2,16.8,0],['礦坑口',23.5,4,H],['東出口',38.5,18.8,0],['西出口',1,18,0],['南門',19,38.5,0]]
 OUT=sys.argv[1]+'/' if len(sys.argv)>1 else None
 cam=dict(pitch=35,distance=19,fov=26,lift=1.0,ahead=0)
@@ -63,4 +62,4 @@ r=[[[18.2,29.5,0],[23.5,29.5,0],[23.5,22.5,0],[23.5,9.2,0],[23.5,6.8,H],[23.5,4,
  [[23.5,22.5,0],[21.5,23.6,0],[19,23.6,0],[17,22.5,0],[14.2,22.5,0],[4.8,22.5,0],[4.8,18.2,0],[1,18,0]],[[18.2,29.5,0],[18.5,31,0],[18.5,35.5,0],[19,38.5,0]],[[23.5,19.5,0],[27.5,19.5,0],[27.6,16.8,0],[28.2,16.8,0]],
  [[14.2,22,0],[14.2,18,0,False]],[[23.5,4,H],[28,4,H,False]],[[1,18,0],[1,14,0,False]]]
 if OUT: json.dump(r,open(OUT+'routes.json','w'))
-json.dump(dict(floors=floors,solids=solids,lights=lights,props=props,spots=spots,terrain=G,npc={k:[v[0]/32,v[1]/32] for k,v in npc.items()}),open(T+'town_map.json','w'),ensure_ascii=False)
+json.dump(dict(floors=floors,solids=solids,lights=lights,props=props,spots=spots,terrain=G),open(T+'town_map.json','w'),ensure_ascii=False)

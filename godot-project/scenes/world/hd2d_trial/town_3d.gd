@@ -1,30 +1,30 @@
 extends Node3D
-## 芳蕾鎮 HD-2D 試驗場景（獨立場景，不接劇情／存檔／SceneRouter）。
-## 版面來自 town_map.json（由 map-def.json 的 40x40 藍圖與 props 轉出，1 格＝1 公尺）。
-## 操作：方向鍵或左下搖桿移動；T 切換白天／夜晚，F 開關景深，B 鳥瞰。
+## 芳蕾鎮的 3D 畫面：掛在 painted/town.tscn（WorldScene）底下，只負責畫面與碰撞外形。
+## 移動、對話、進屋、出入口、存讀檔仍由 WorldScene 以原本的 2D 像素座標運作，本節點每幀照著擺 3D 角色。
+## 座標換算：32 像素＝1 公尺，2D 的 y＝3D 的 z。版面來自 town_map.json（由 map-def.json 的 40x40 藍圖與 props 轉出）。
 
 const DIR := "res://scenes/world/hd2d_trial/"
 const LightRig := preload("res://scenes/world/hd2d_trial/hd2d_light.gd")
 const Hero := preload("res://scenes/world/hd2d_trial/hero.gd")
 const PropShader := preload("res://scenes/world/hd2d_trial/prop.gdshader")
+const PITCH := deg_to_rad(35.0)     ## 鏡頭俯角，人物圖也以同角度算出
 const PLATEAU := 1.2
-const RADIUS := 0.26
-const SPEED := 5.0
-const CELL := 0.125         ## 碰撞點陣解析度
+const TS := 32.0            ## 每公尺像素（同 WorldScene.TS）
+const GAP := 12             ## 隊員之間相隔的走路格數
 const PARTY := ["ludo", "marin", "alan"]
 
+@export var night := false       ## 夜晚燈光；目前遊戲沒有時間變化，固定白天
+
+@onready var world: WorldScene = get_parent()
+@onready var player: PlayerController = world.get_node("YSort/Player")
 var map: Dictionary
-var hero: Node3D
-var party: Array[Hero] = []
+var party := {}                  ## sprite 名 -> Hero
 var folk: Array[Hero] = []       ## 鎮民
 var trail: Array[Vector3] = []
 var cam: Camera3D
 var sun: DirectionalLight3D
 var rig := LightRig.new()
 var post: ShaderMaterial
-var night := false
-var overview := false
-var solid := PackedByteArray()
 var mats: Dictionary = {}
 var tex_cache: Dictionary = {}
 var rng := RandomNumberGenerator.new()
@@ -33,52 +33,36 @@ var rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	rng.seed = 11
 	map = JSON.parse_string(FileAccess.get_file_as_string(DIR + "town_map.json"))
-	_bake_solids()
+	_replace_2d()
 	_build_ground()
 	_build_cliffs()
 	_build_forest()
 	_build_props()
 	_build_people()
 	_build_view()
-	set_night(false)
-	_follow(0.0)
+	set_night(night)
 
 
-# --- 通行 ---------------------------------------------------------------
+# --- 與 2D 場景的銜接 -----------------------------------------------------
 
-func _bake_solids() -> void:
-	var n := int(40 / CELL)
-	solid.resize(n * n)
-	for s in map.solids:
-		for z in range(maxi(0, int(ceilf(s.z / CELL - .5))), mini(n, int(ceilf(s.Z / CELL - .5)))):
-			for x in range(maxi(0, int(ceilf(s.x / CELL - .5))), mini(n, int(ceilf(s.X / CELL - .5)))):
-				solid[z * n + x] = 1
+## 2D 圖只留給編輯器對位；碰撞改用 3D 房屋的外形。
+func _replace_2d() -> void:
+	for n in ["Background", "GroundProps", "YSort"]: world.get_node(n).hide()
+	for n in ["CollisionPaint", "CollisionDetail"]: world.get_node(n).collision_enabled = false
+	var body := StaticBody2D.new()
+	add_child(body)
+	var rects := [Rect2(-1, 0, 1, 40), Rect2(40, 0, 1, 40), Rect2(0, -1, 40, 1), Rect2(0, 40, 40, 1)]
+	for s in map.solids: rects.append(Rect2(s.x, s.z, s.X - s.x, s.Z - s.z))
+	for q: Rect2 in rects:
+		var shape := CollisionShape2D.new()
+		shape.shape = RectangleShape2D.new()
+		shape.shape.size = q.size * TS
+		shape.position = q.get_center() * TS
+		body.add_child(shape)
 
 
 func height_at(z: float) -> float:
 	return PLATEAU * clampf((9.0 - z) / 2.0, 0.0, 1.0)
-
-
-func can_stand(x: float, z: float) -> bool:
-	var n := int(40 / CELL)
-	for i in 8:
-		var a := i * PI / 4.0
-		var c := Vector2i(int(floorf((x + cos(a) * RADIUS) / CELL)), int(floorf((z + sin(a) * RADIUS) / CELL)))
-		if c.x < 0 or c.y < 0 or c.x >= n or c.y >= n or solid[c.y * n + c.x] == 1:
-			return false
-	return true
-
-
-func walk(d: Vector2) -> bool:
-	var p := hero.position
-	var steps := maxi(1, int(ceilf(d.length() / .08)))
-	for i in steps:
-		if can_stand(p.x + d.x / steps, p.z): p.x += d.x / steps
-		if can_stand(p.x, p.z + d.y / steps): p.z += d.y / steps
-	p.y = height_at(p.z)
-	var moved := hero.position.distance_to(p) > .001
-	hero.position = p
-	return moved
 
 
 # --- 材質與網格小工具 ----------------------------------------------------
@@ -282,7 +266,7 @@ func _build_props() -> void:
 			l.light_energy = 1.0
 			l.omni_range = 5.5
 			l.omni_attenuation = 1.2
-			l.add_to_group("trial_lamps")
+			l.add_to_group("town_lamps")
 			add_child(l)
 		elif "well" in id: _building("street_well_stone_a", at)
 		elif "haystack" in id: _building("haystack_small_a", at)
@@ -314,13 +298,12 @@ func _building(id: String, at: Vector3) -> void:
 # --- 角色 ---------------------------------------------------------------
 
 func _build_people() -> void:
-	var start := Vector3(map.spots[0][1], 0, map.spots[0][2])
-	for who in PARTY:
-		party.append(_model(who, start))
-	hero = party[0]
-	trail.append(start)
-	for who in map.npc:
-		folk.append(_model(who, Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1])))
+	for who in PARTY: party[who] = _model(who, Vector3.ZERO)
+	for n in world.npc_list: folk.append(_model(n.sprite, _ground(n.pos)))
+
+
+func _ground(px: Vector2) -> Vector3:
+	return Vector3(px.x / TS, height_at(px.y / TS), px.y / TS)
 
 
 func _model(who: String, at: Vector3) -> Hero:
@@ -339,12 +322,13 @@ func _build_view() -> void:
 	cam.near = 1.0
 	cam.far = 140
 	add_child(cam)
+	cam.rotation.x = -PITCH
 	cam.current = true
 	sun = DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-46, -40, 0)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	add_child(sun)
-	rig.attach(cam, sun, get_tree().get_nodes_in_group("trial_lamps"))
+	rig.attach(cam, sun, get_tree().get_nodes_in_group("town_lamps"))
 	var layer := CanvasLayer.new()
 	layer.layer = 0
 	add_child(layer)
@@ -355,19 +339,6 @@ func _build_view() -> void:
 	post.shader = load(DIR + "post.gdshader")
 	r.material = post
 	layer.add_child(r)
-	var ui := CanvasLayer.new()
-	add_child(ui)
-	var row := HBoxContainer.new()
-	row.position = Vector2(20, 16)
-	ui.add_child(row)
-	for item in [["白天／夜晚", func(): set_night(not night)], ["景深", toggle_blur], ["鳥瞰", func(): overview = not overview]]:
-		var b := Button.new()
-		b.text = item[0]
-		b.theme = load("res://resources/ui_theme.tres")
-		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(110, 48)
-		b.pressed.connect(item[1])
-		row.add_child(b)
 
 
 func set_night(on: bool) -> void:
@@ -378,61 +349,44 @@ func set_night(on: bool) -> void:
 	rig.env.tonemap_exposure = 1.0 if on else .72
 	for m in mats.values():
 		m.set_shader_parameter("glow", float(m.get_meta("glow")) * (1.6 if on else .12))
-	for h in party + folk: h.set_night(on)
-	for l in get_tree().get_nodes_in_group("trial_lamps"):
+	for h in party.values() + folk: h.set_night(on)
+	for l in get_tree().get_nodes_in_group("town_lamps"):
 		l.light_energy = 1.5 if on else 0.0
 		l.light_color = Color("ffe0b0")
 		l.visible = on
 
 
-func toggle_blur() -> void:
-	post.set_shader_parameter("strength", 0.0 if float(post.get_shader_parameter("strength") if post.get_shader_parameter("strength") != null else 1.0) > 0.0 else 1.0)
-
-
-func _follow(delta: float) -> void:
-	var focus := hero.position + Vector3(0, .9, 0)
-	var pitch := deg_to_rad(58.0 if overview else 35.0)
-	var dist := 62.0 if overview else 21.0
-	if overview: focus = Vector3(20, 0, 21)
-	else:
-		focus.x = clampf(focus.x, 6.5, 33.5)
-		focus.z = clampf(focus.z, 5.0, 36.0)
-	var goal := focus + Vector3(0, sin(pitch), cos(pitch)) * dist
+func _follow(hero: Vector3, delta: float) -> void:
+	var goal := Vector3(clampf(hero.x, 6.5, 33.5), hero.y + .9, clampf(hero.z, 5.0, 36.0)) + Vector3(0, sin(PITCH), cos(PITCH)) * 21.0
 	cam.position = goal if delta == 0.0 else cam.position.lerp(goal, 1.0 - exp(-9.0 * delta))
-	cam.rotation = Vector3(-pitch, 0, 0) if delta == 0.0 else Vector3(lerp_angle(cam.rotation.x, -pitch, 1.0 - exp(-9.0 * delta)), 0, 0)
-	rig.focus([hero.position], 1.5, overview, delta, 14.0)
-	for m in mats.values(): m.set_shader_parameter("hero", hero.position + Vector3(0, .7, 0))
-	var size := get_viewport().get_visible_rect().size
-	post.set_shader_parameter("sharp", 1.0 if overview else 0.0)
-	post.set_shader_parameter("focus", .5 if overview else clampf(cam.unproject_position(hero.position + Vector3(0, .7, 0)).y / size.y, .2, .8))
-
-
-func _unhandled_key_input(e: InputEvent) -> void:
-	if not e.is_pressed() or e.is_echo(): return
-	match (e as InputEventKey).physical_keycode:
-		KEY_T: set_night(not night)
-		KEY_F: toggle_blur()
-		KEY_B: overview = not overview
+	rig.focus([hero], 1.5, false, delta, 14.0)
+	var chest := hero + Vector3(0, .7, 0)
+	for m in mats.values(): m.set_shader_parameter("hero", chest)
+	post.set_shader_parameter("focus", clampf(cam.unproject_position(chest).y / get_viewport().get_visible_rect().size.y, .2, .8))
 
 
 func _physics_process(delta: float) -> void:
-	var d := Vector2(
-		float(InputBridge.is_action_held("move_right")) - float(InputBridge.is_action_held("move_left")),
-		float(InputBridge.is_action_held("move_down")) - float(InputBridge.is_action_held("move_up"))).normalized()
-	step(d, delta)
-
-
-func step(d: Vector2, delta: float) -> void:
-	var moved := d != Vector2.ZERO and walk(d * SPEED * delta)
-	party[0].pose(d if moved else Vector2.ZERO, delta)
+	var at := _ground(player.global_position)
+	# 進場、出屋等瞬間移動：全隊直接到位、面向鏡頭
+	var jumped := trail.is_empty() or trail[0].distance_to(at) > 1.0
+	if jumped:
+		trail.assign([at])
+		_follow(at, 0.0)
+	var moved := trail[0].distance_to(at) > .005
 	if moved:
-		trail.push_front(hero.position)
-		if trail.size() > 60: trail.pop_back()
-	for i in range(1, party.size()):
-		var a := party[i]
-		var t := trail[mini(i * 13, trail.size() - 1)]
-		var v := Vector2(t.x - a.position.x, t.z - a.position.z)
-		a.pose(v if moved and v.length() > .01 else Vector2.ZERO, delta)
-		a.position = t
+		trail.push_front(at)
+		if trail.size() > GAP * 3 + 1: trail.pop_back()
+	# 領頭是隊伍第一位（同 WorldScene._leader_sprite），劇情換隊伍時每幀跟著變
+	var line: Array = GameState.party.map(func(m): return m.get("sprite", "")).filter(func(w): return party.has(w))
+	for who in party:
+		var h: Hero = party[who]
+		var i := line.find(who)
+		h.visible = i >= 0
+		if i < 0: continue
+		var to := trail[mini(i * GAP, trail.size() - 1)]
+		var v := Vector2(to.x - h.position.x, to.z - h.position.z)
+		if jumped: h.yaw = 0.0
+		h.pose(v if moved and not jumped and v.length() > .005 else Vector2.ZERO, delta)
+		h.position = to
 	for h in folk: h.pose(Vector2.ZERO, delta)
-	_follow(delta)
+	_follow(at, delta)
