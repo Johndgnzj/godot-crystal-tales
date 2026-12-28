@@ -55,7 +55,8 @@ func setup(map: Map3D, key: String, owners: Array) -> void:
 	for m in view.mats.values():
 		m.set_shader_parameter("glow", m.get_meta("glow") * 2.0)
 		m.set_shader_parameter("hero", Vector3(0, DEPTH, 99))     # 室內沒有東西要淡出
-	for h in folk + view.party.values(): h.mat.set_shader_parameter("tint", .56)
+	for h in folk: h.mat.set_shader_parameter("tint", .48)
+	for h in view.party.values(): h.mat.set_shader_parameter("tint", .56)
 	# 隊伍站在屋主前方，面向屋主
 	var line: Array = GameState.party.map(func(p): return p.get("sprite", "")).filter(func(w): return view.party.has(w))
 	for i in line.size():
@@ -66,6 +67,7 @@ func setup(map: Map3D, key: String, owners: Array) -> void:
 	var size := get_viewport().get_visible_rect().size
 	view.cam.position = CENTER + Vector3(0, DEPTH, 0) + Vector3(0, sin(TILT), cos(TILT)) * maxf(13.4, 23.4 * size.y / size.x)
 	view.post.set_shader_parameter("focus", .5)
+	view.post.set_shader_parameter("vivid", .80)
 
 
 func tick(delta: float) -> void:
@@ -78,5 +80,6 @@ func tick(delta: float) -> void:
 ## 之後由呼叫端恢復地圖的光線與鏡頭。
 func close() -> void:
 	view.rig.env.fog_enabled = true
+	view.post.set_shader_parameter("vivid", 1.06)
 	for h in view.party.values(): h.mat.set_shader_parameter("tint", .66)
 	queue_free()
