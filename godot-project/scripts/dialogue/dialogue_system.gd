@@ -329,13 +329,15 @@ func _advance_cutscene() -> void:
 ## 對應 L1685-1706：once/setstep/party 一律先套用（不論後面有沒有 battle/transfer），
 ## 然後才依序檢查 battle → transfer（GDevelop 端兩者互斥，一個 cutscene 最多只會有其中一種，見資料）。
 func _finish_cutscene(cut: CutsceneEntry, cut_id: String) -> void:
-	if cut.once != "":
+	# 帶 battle 的過場，once 等打贏（或 scripted 撐過）才記，見 mark_battle_cuts_done()。
+	var once_now: bool = cut.once != "" and cut.battle == ""
+	if once_now:
 		GameState.flag_set(cut.once, 1)
 	if cut.setstep >= 0:
 		GameState.flag_set("ch1_step", cut.setstep)
 	if cut.party.size() > 0:
 		_apply_party(cut.party)
-	if cut.once != "" or cut.setstep >= 0 or cut.party.size() > 0:
+	if once_now or cut.setstep >= 0 or cut.party.size() > 0:
 		_try_save()
 
 	# 事件演出：帶 transfer 且最後一行是黑幕字卡（style="timecard"）時，先把遮罩瞬間補滿——
@@ -355,6 +357,18 @@ func _finish_cutscene(cut: CutsceneEntry, cut_id: String) -> void:
 		return
 
 	_drain_cut_queue()
+
+
+## 戰鬥以 win/story 收場時由 SceneRouter.battle_result() 呼叫：記下觸發該戰的過場已完成。
+## 戰敗或中途關遊戲不會走到這裡，過場可再次觸發，主線不會卡死。
+func mark_battle_cuts_done(encounter_id: String) -> void:
+	for cut: CutsceneEntry in _cuts.values():
+		if cut.battle == encounter_id and cut.once != "":
+			GameState.flag_set(cut.once, 1)
+
+
+func is_cutscene_done(cut_id: String) -> bool:
+	return _cuts.has(cut_id) and _cuts[cut_id].once != "" and GameState.flag_get(_cuts[cut_id].once) != 0
 
 
 # =========================================================================

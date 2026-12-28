@@ -1,6 +1,6 @@
 # 規格：衍生屬性與戰鬥公式
 
-- Spec 版本: v5.0
+- Spec 版本: v5.1
 - 對應 GDevelop 原始碼快照: `scripts/build_cq2.py`（WORLD 版 `derive()` L1326-1345；BATTLE 版 `derive()`
   L2641-2661 為同一份公式的重複實作——**已知技術債，DEV_開發指南.md L63 有提及「改公式要同步兩處」**）
 - 狀態: 定案（F-1~F-8 原始抄錄自現行程式碼、**F-9 已於 v4.2 移除**；**F-10/F-11 為 Godot 端刻意新增；v4.0 屬性系統擴充進一步刻意偏離 GDevelop，見版本紀錄**）
@@ -8,6 +8,8 @@
 
 ## 版本紀錄
 
+- **v5.1（2026-12-27）**：遭遇有 `win_cut` 的主線頭目戰（`necro`／`bear_rematch`）不可逃跑，比照既有
+  `ch1_boss` 與 scripted 戰鬥；逃掉會跳過主線推進。公式不變。
 - **v5.0（2026-07-28，經驗改查表；John 指示）**：**破壞性變動——F-2 升級所需經驗由公式改為 100 級
   經驗表** `godot-project/resources/content/exp_table.json`（`required_exp = round(100 × lv^1.7)` 產出，
   **之後以表內數值為準**，微調曲線直接改 JSON）。滿級 Lv100 的 `required_exp = 0`＝不再升級；
