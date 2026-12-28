@@ -28,7 +28,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - `tex/mask.png`（地面分布遮罩）由 `tools/hd2d_town_data.py` 依地圖藍圖產生。
 - `heroes/{ludo,marin,alan}{,_normal}.png`、`heroes/*_shadow.glb`（2026-12-28，主角模型 v0.8，圖面以場景鏡頭的 35 度俯角算出）：路德、瑪琳、亞倫的 8 方向像素圖、法線圖與投影用模型。協作 Agent 依三人既有核准立繪以 Blender 程式建模（貼圖部分取自立繪），再算成像素圖；John 驗收後放入。未使用第三方素材。鎮民 `heroes/{martha,gray,mira,rossel,hank,warden}*`（瑪莎、老葛雷、米拉、羅素、漢克、守衛，同日驗收）同一做法，依各自核准立繪建模；守衛沒有立繪，依既有世界 sprite 建模。
 - `heroes/{tina,dora,shea,barton,gid,don}{,_normal}.png`、`*_shadow.glb`（2026-12-29）：六位屋主（緹娜、朵拉、席雅、巴頓、吉德、唐恩），做法同上，依各自核准立繪建模。待 John 驗收。
-- 野外與礦坑（2026-12-29，待 John 驗收）：`tex/` 的 `{road,stonepath,forest,deep,mine,cave,…}` 地面與草簇、`trees/` 的灌木、枯木、老樹、`buildings/` 的岩壁、石柱、樹樁、倒木、營帳、祭壇、水晶、礦車、軌道、寶箱、鏡草、頭盔等，以及 `buildings/room_*.glb` 六間室內與 `tex/flame.png`。協作 Agent 以程式繪製貼圖、以 Blender 程式建模，未使用第三方素材。
+- 野外與礦坑（2026-12-29，待 John 驗收）：`tex/{cobble,gravel,forest,minefloor,fern,tuft3,tuft4,tuft5}.png` 地面與草叢、`trees/` 的灌木、枯木、老樹、`buildings/` 的岩壁、石柱、樹樁、倒木、營帳、祭壇、水晶、礦車、軌道、寶箱、鏡草、頭盔等，以及 `buildings/room_*.glb` 六間室內與 `tex/flame.png`。協作 Agent 以程式繪製貼圖、以 Blender 程式建模，未使用第三方素材。
 - `maps/*.json`（31 張地圖的地形高低、擺放、碰撞）由 `tools/hd2d_wild_data.py` 依 `assets-source/map/map-def.json` 的地格藍圖產生。
 
 ## 地形圖磚（LPC Terrain）
