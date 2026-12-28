@@ -121,6 +121,13 @@ func flag_inc(key: String, delta: int = 1) -> void:
 	flag_set(key, flag_get(key) + int(delta))
 
 
+## 給對白／委託的 when 條件比對用：背包數量也查得到（例 `wolf_fang>=2`），同名時旗標優先。
+func match_state() -> Dictionary:
+	var state := item_inv.duplicate()
+	state.merge(flags, true)
+	return state
+
+
 # =========================================================================
 # 背包操作（照搬 build_cq2.py invAll/invGet/invAdd/invUse 的介面收斂意圖，L1293-1296）
 # =========================================================================

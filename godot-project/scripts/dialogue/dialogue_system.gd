@@ -135,7 +135,7 @@ func open_npc_dialogue(npc_id: String) -> bool:
 	if is_busy():
 		return false
 	var entries: Array = _dlg.get(npc_id, [])
-	var flags: Dictionary = GameState.flags
+	var flags: Dictionary = GameState.match_state()
 	for entry in entries:
 		if FlagMatcher.matches(flags, entry.when):
 			_current_npc_id = npc_id
@@ -156,7 +156,7 @@ func open_owner_cmd(npc_id: String, cmd: String = "talk") -> bool:
 		return false
 	if cmd == "":
 		cmd = "talk"
-	var flags: Dictionary = GameState.flags
+	var flags: Dictionary = GameState.match_state()
 	for entry in _dlg.get(npc_id, []):
 		var ecmd: String = entry.cmd if entry.cmd != "" else "talk"
 		if ecmd != cmd:
@@ -176,7 +176,7 @@ func open_owner_cmd(npc_id: String, cmd: String = "talk") -> bool:
 ##   [交談] ＋ [功能(trade/quest/rest/pray，每種只一次、建表不檢查 when)] ＋ [符合 when 且未完成的一次性事件] ＋ [離開]
 ## 回傳 [{cmd, label, who?}]；`交談`/`離開` 無 who（interior.gd 用主人清單自行處理接力）。
 func get_interior_commands(owner_ids: Array) -> Array:
-	var flags: Dictionary = GameState.flags
+	var flags: Dictionary = GameState.match_state()
 	var cmds: Array = [{"cmd": "talk", "label": "交談"}]
 	var func_seen: Dictionary = {}
 	for oid in owner_ids:
