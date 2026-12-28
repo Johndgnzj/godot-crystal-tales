@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://st7dlvev2td8"
-path="res://.godot/imported/oak.png-ff72304662b58e9adaa401823987ecc2.ctex"
+uid="uid://b8avi6x0bjkkx"
+path="res://.godot/imported/pine.png-9427db7bf6df498c77faca5a36b1e26e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/world/hd2d_trial/tex/oak.png"
-dest_files=["res://.godot/imported/oak.png-ff72304662b58e9adaa401823987ecc2.ctex"]
+source_file="res://scenes/world/hd2d_trial/trees/pine.png"
+dest_files=["res://.godot/imported/pine.png-9427db7bf6df498c77faca5a36b1e26e.ctex"]
 
 [params]
 

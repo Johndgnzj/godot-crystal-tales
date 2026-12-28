@@ -259,11 +259,13 @@ func _build_cliffs() -> void:
 
 
 func _build_forest() -> void:
-	var pine := _region(WORLD + "nature/1x1/tree_pine_tall_a.png", Rect2i(), true)
-	var oak := _own("oak")
-	var xf := [[], []]; var tints := [[], []]
+	# 立體樹：0-1 松樹、2-3 橡樹。不可用負縮放翻轉，法線會反向變暗；橡樹葉叢朝鏡頭，只能小角度轉
+	var ids := ["pine_0", "pine_1", "oak_0", "oak_1"]
+	var xf := [[], [], [], []]; var tints := [[], [], [], []]
 	var add := func(kind: int, x: float, z: float, s: float):
-		xf[kind].append(Transform3D(Basis().scaled(Vector3(s * (1 if rng.randf() < .5 else -1), s, s)), Vector3(x, PLATEAU if z < 7.0 else 0.0, z)))
+		var turn := (rng.randf() - .5) * (TAU if kind == 0 else .8)
+		kind = kind * 2 + int(xf[kind * 2].size() > xf[kind * 2 + 1].size())
+		xf[kind].append(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * s), Vector3(x, PLATEAU if z < 7.0 else 0.0, z)))
 		var v := rng.randf_range(.72, 1.0)
 		tints[kind].append(Color(v * rng.randf_range(.94, 1.06), v, v * .96))
 	for z in range(-4, 46):
@@ -282,8 +284,10 @@ func _build_forest() -> void:
 			add.call(0 if rng.randf() < .66 else 1, x + rng.randf(), z + rng.randf_range(.3, .9), s)
 	for p in map.props:
 		if p.id.begins_with("tree"): add.call(0 if "pine" in p.id else 1, p.x, p.z, 1.0)
-	_scatter(_card(pine, 3.0, 5.4), _mat(pine, Color.WHITE, 0.0, .008), xf[0], tints[0])
-	_scatter(_card(oak, 4.3, 4.1), _mat(oak, Color.WHITE, 0.0, .008), xf[1], tints[1])
+	for i in ids.size():
+		var tree: Node = load(DIR + "trees/%s.glb" % ids[i]).instantiate()
+		_scatter(tree.get_child(0).mesh, _mat(_region(DIR + "trees/%s.png" % ids[i].get_slice("_", 0), Rect2i()), Color.WHITE, 0.0, .008), xf[i], tints[i])
+		tree.free()
 
 
 # --- 物件 ---------------------------------------------------------------

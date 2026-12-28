@@ -5,7 +5,7 @@ extends Node3D
 const DIR := "res://scenes/world/hd2d_trial/heroes/"
 const HeroShader := preload("res://scenes/world/hd2d_trial/hero.gdshader")
 const CELL := Vector2(128, 144)
-const FOOT := 14.0                  ## 腳底離格底的像素
+const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
 const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
