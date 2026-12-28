@@ -8,21 +8,25 @@ uniform float fade = 1.;
 uniform float sway = 0.;
 uniform float glow = 0.;
 varying vec3 vcol;
+varying float wz;
 void vertex(){
 	vec3 o=(MODEL_MATRIX*vec4(0.,0.,0.,1.)).xyz;
 	VERTEX.x+=sway*VERTEX.y*sin(TIME*1.3+o.x*.7+o.z*1.1);
 	vcol=COLOR.rgb;
+	wz=(MODEL_MATRIX*vec4(VERTEX,1.)).z;
 }
 void fragment(){
 	vec4 c=texture(tex,UV);
 	if(c.a<.5) discard;
 	if(!IN_SHADOW_PASS && fade>.5){
-		vec3 h=(VIEW_MATRIX*vec4(hero,1.)).xyz;
-		if(VERTEX.z>h.z+.9){
+		// 主角圖立在 hero.z+.62 的直立面（hero.gd 的 FORWARD）：地面位置比它靠近鏡頭才算擋住
+		float front=smoothstep(.62,1.1,wz-hero.z);
+		if(front>0.){
+			vec3 h=(VIEW_MATRIX*vec4(hero,1.)).xyz;
 			float k=distance(VERTEX.xy/-VERTEX.z,h.xy/-h.z)*(-h.z);
 			ivec2 f=ivec2(FRAGCOORD.xy)/2;
 			float dither=float((f.x*2+f.y*3)%4)/4.+.12;
-			if(dither>smoothstep(.7,1.9,k)) discard;
+			if(dither>smoothstep(.7,1.9,k)+1.-front) discard;
 		}
 	}
 	ALBEDO=c.rgb*tint.rgb*vcol;
