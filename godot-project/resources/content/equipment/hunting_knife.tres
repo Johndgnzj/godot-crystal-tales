@@ -15,3 +15,4 @@ stats = {
 "patk": 1.0
 }
 attr_type = "agi"
+icon = "res://assets/icons/hunting_knife.png"

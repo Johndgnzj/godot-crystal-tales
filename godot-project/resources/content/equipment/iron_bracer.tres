@@ -15,3 +15,4 @@ stats = {
 "pdef": 1.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/iron_bracer.png"

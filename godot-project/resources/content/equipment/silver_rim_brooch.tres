@@ -13,3 +13,4 @@ sell = 8
 stats = {
 "matk": 1.0
 }
+icon = "res://assets/icons/silver_rim_brooch.png"

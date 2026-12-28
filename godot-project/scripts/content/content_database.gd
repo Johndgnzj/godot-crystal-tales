@@ -19,5 +19,6 @@ extends Resource
 @export var encounters: Array[EncounterDef] = []
 @export var shops: Array[ShopDef] = []
 @export var chests: Array[ChestDef] = []
+@export var quests: Array[QuestDef] = []
 @export var derived: DerivedParams
 @export var pacing: PacingParams

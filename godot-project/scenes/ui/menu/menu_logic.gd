@@ -10,13 +10,15 @@ extends RefCounted
 ## 依賴（皆唯讀，除 cycle_eq 會就地 mutate 傳入的 member 與 GameState.eq_inv）：
 ## ContentDB / GameState / Derive。呼叫端需自行確保 ContentDB.is_loaded。
 
-const TABS := ["角色", "道具", "地圖", "稱號", "系統"]   # 重設後頂部 5 分頁（裝備併入角色子頁）
 const SLOTS := [["weapon", "武器"], ["armor", "防具"], ["boots", "靴子"], ["wrist", "護腕"], ["acc1", "飾品Ⅰ"], ["acc2", "飾品Ⅱ"]]
 const SLOTN := {"weapon": "武器", "armor": "防具", "boots": "靴子", "wrist": "護腕", "acc": "飾品"}
 const EQSTAT_N := {"patk": "物攻", "matk": "魔攻", "pdef": "物防", "mdef": "魔防", "dodge": "閃避", "crit": "會心", "hp": "生命", "mp": "法力",
 	"str": "力量", "agi": "敏捷", "int": "智力", "luck": "幸運", "spd": "行動", "acc": "命中", "critres": "抗爆", "critdmg": "爆傷"}   # v4.0 裝備可加主屬性/新戰鬥維度
 const CLS_NAME := {"explorer": "探索者", "veteran": "A級冒險者"}
-const LOC := {"Town": "芳蕾鎮", "Forest": "東之森", "Forest2": "東之森深處", "Mine": "礦山外圍", "Cave": "礦山洞穴"}
+const LOC := {"Town": "芳蕾鎮",
+	"EFA": "東之森・入口", "EFB": "東之森・岔路", "EFC": "東之森・南林", "EFD": "東之森・南林深處", "EFE": "東之森・林間十字路",
+	"EFF": "東之森・廢棄營地", "EFG": "東之森・熊徑", "EFH": "東之森・深林", "EFI": "東之森・老樹",
+	"NMA": "北方礦山・山口", "NMB": "北方礦山・外圍", "NMC": "北方礦山・東坑道", "NMD": "北方礦山・西坑道", "NME": "北方礦山・會合處", "NMF": "北方礦山・採礦場"}
 const SORD := {"weapon": 0, "armor": 1, "boots": 2, "wrist": 3, "acc": 4}
 const DIFFK := [["patk", "物攻"], ["matk", "魔攻"], ["pdef", "物防"], ["mdef", "魔防"], ["dodgeV", "閃避"], ["critV", "會心"], ["accV", "命中"], ["critresV", "抗爆"], ["critdmg", "爆傷"], ["maxhp", "HP上限"], ["maxmp", "MP上限"]]
 
@@ -133,7 +135,8 @@ static func cycle_eq(m: Dictionary, slot: String) -> bool:
 
 
 ## 把某件裝備裝到某成員（對應 _tab_equip who 模式的 Enter 分支）：卸下原件回背包、扣袋內一件。
-static func equip_to(m: Dictionary, item_id: String) -> void:
+## slot 留空＝飾品自動找空格。
+static func equip_to(m: Dictionary, item_id: String, slot: String = "") -> void:
 	var it: EquipmentDef = ContentDB.get_equipment(item_id)
 	if it == null:
 		return
@@ -141,7 +144,8 @@ static func equip_to(m: Dictionary, item_id: String) -> void:
 	if not inv.has(item_id):
 		return
 	Derive.derive(m)
-	var slot := acc_slot_for(m, it)
+	if slot == "":
+		slot = acc_slot_for(m, it)
 	inv.erase(item_id)
 	var cur: Variant = m.get("eq", {}).get(slot, null)
 	if cur != null and String(cur) != "":
@@ -164,12 +168,13 @@ static func unequip(m: Dictionary, slot: String) -> void:
 
 
 ## 模擬把 item 裝到 m 後、相對現況的屬性差異字串陣列（對應 _tab_equip who 模式 DIFFK 差異）。
-static func equip_diff(m: Dictionary, item_id: String) -> Array:
+static func equip_diff(m: Dictionary, item_id: String, slot: String = "") -> Array:
 	var it: EquipmentDef = ContentDB.get_equipment(item_id)
 	if it == null:
 		return []
 	Derive.derive(m)
-	var slot := acc_slot_for(m, it)
+	if slot == "":
+		slot = acc_slot_for(m, it)
 	var sim: Dictionary = m.duplicate(true)
 	if not sim.has("eq"):
 		sim["eq"] = {}

@@ -13,3 +13,4 @@ sell = 6
 stats = {
 "dodge": 1.0
 }
+icon = "res://assets/icons/rabbit_foot_charm.png"

@@ -14,3 +14,4 @@ stats = {
 "crit": 2.0,
 "dodge": 2.0
 }
+icon = "res://assets/icons/lucky_coin.png"

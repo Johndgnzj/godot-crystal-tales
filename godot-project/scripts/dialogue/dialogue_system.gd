@@ -469,8 +469,7 @@ func _run_action(action: String) -> void:
 			_heal_all()
 		"register":
 			GameState.flag_set("reg", 1)
-			if not GameState.eq_inv.has("adventurer_boots"):
-				GameState.eq_inv.append("adventurer_boots")   # 登錄贈冒險者靴（小節4）
+			QuestLog.grant("main_4")   # 登錄贈冒險者靴與登錄證（小節4）
 		"ch1_take":
 			GameState.flag_set("ch1", 1)
 		"ch1_reward":
@@ -514,12 +513,13 @@ func _run_action(action: String) -> void:
 				GameState.eq_inv.append("focus_earring")
 		"mira_reward":
 			GameState.flag_set("mira2", 2)
-			GameState.inv_add("potion", 3)
+			GameState.inv_add("mirror_herb", -3)
+			QuestLog.grant("g_herb")
 			_fq_done("fq_herb")   # F 級委託①採藥完成
 		"relic_turnin":
 			GameState.flag_set("relic", 2)
-			GameState.gold += 100
 			GameState.inv_add("miner_helmet", -1)
+			QuestLog.grant("s_relic")
 		"s5_start":
 			GameState.flag_set("ch1_step", 10)
 		"gid_brew":
@@ -536,7 +536,7 @@ func _run_action(action: String) -> void:
 			if GameState.flag_get("fq_wolf") == 0 and int(GameState.inv_get("wolf_fang")) >= 2:
 				GameState.inv_add("wolf_fang", -2)
 				GameState.flag_set("fq_wolf", 1)   # 兼作室內選單 done 旗標
-				GameState.gold += 120
+				QuestLog.grant("g_wolf")
 				_fq_inc()
 		"rumor_dora", "rumor_don", "rumor_barton":
 			# F 級委託③鎮上耳語：找 3 位鎮民打聽礦山傳聞，湊齊 rumor==3 即完成。
@@ -567,6 +567,7 @@ func _collect_rumor(which: String) -> void:
 	var r: int = GameState.flag_get("rumor") + 1
 	GameState.flag_set("rumor", r)
 	if r >= 3:
+		QuestLog.grant("g_rumor")
 		_fq_done("fq_rumor")
 
 

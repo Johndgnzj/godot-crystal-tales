@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "往東之森深處走，找出魔物"
+hint = "從鎮東口進森林，沿著路往東；到了岔路多的林地，再往更深處走。"
+done_when = "ch1_step>=2"
+targets = PackedStringArray("EFG")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "撐過巨熊的攻擊"
+hint = "打不贏就撐住。"
+done_when = "ch1_step>=3"
+targets = PackedStringArray("EFG")
+
+[resource]
+script = ExtResource("1")
+id = "main_1"
+title = "勇者的日常？"
+kind = "main"
+summary = "告示板上寫著「東之森有魔物」。帶點戰果回來，緹娜姐就不能再拿「沒經驗」堵人了。"
+start_when = "always"
+done_when = "ch1_step>=3"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])

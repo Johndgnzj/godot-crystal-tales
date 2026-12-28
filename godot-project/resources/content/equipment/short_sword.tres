@@ -14,3 +14,4 @@ stats = {
 "patk": 2.0
 }
 attr_type = "str"
+icon = "res://assets/icons/short_sword.png"

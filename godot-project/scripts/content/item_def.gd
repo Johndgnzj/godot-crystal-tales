@@ -10,7 +10,9 @@ extends Resource
 @export var power: float = 0.0
 @export var cure: String = ""           ## 狀態異常種類（僅 kind=="cure" 用到，目前狀態異常系統未上線）
 @export var count: int = 0              ## 目前僅 potion 有填，語意待 MOD 任務確認（起始持有數？）
-@export var effect: String = ""
+@export var effect: String = ""         ## 用途（能做什麼、交給誰）
+@export var desc: String = ""           ## 風味說明
+@export var source: String = ""         ## 取得方式；留空＝由掉落與商店資料自動列出（見 ItemInfo.sources）
 @export var buy: int = 0
 @export var sell: int = 0
 @export var icon: String = ""           ## res:// 圖示路徑；留空＝美術尚未產出，UI 端 fallback 用 cat 預設圖示
@@ -29,6 +31,8 @@ static func from_dict(d: Dictionary) -> ItemDef:
 	result.cure = d.get("cure", "")
 	result.count = int(d.get("count", 0))
 	result.effect = d.get("effect", "")
+	result.desc = d.get("desc", "")
+	result.source = d.get("source", "")
 	result.buy = int(d.get("buy", 0))
 	result.sell = int(d.get("sell", 0))
 	result.icon = d.get("icon", "")
