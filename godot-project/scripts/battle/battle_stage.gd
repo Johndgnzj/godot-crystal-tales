@@ -24,7 +24,7 @@ const THEMES := {
 	"mine": ["gravel", "minefloor", "overcast", .80, .48, .84, "3a3f4a", .70, "ffdcb0"],
 	"cave": ["gravel", "minefloor", "cavern", 1.0, .40, .92, "1b1f2b", .68, "cdc8ff"],
 }
-const LAMPS := {"lamp": ["ffb56a", 2.4, 7.5], "fire": ["ff9a4a", 2.4, 6.0], "blue": ["58b4ff", 2.0, 5.5], "dark": ["b070ff", 2.6, 7.0], "dim": ["b090ff", 1.1, 6.0]}
+const LAMPS := {"lamp": ["ffb56a", 2.4, 7.5], "fire": ["ff9a4a", 2.4, 6.0], "blue": ["58b4ff", 2.0, 5.5], "dark": ["b070ff", 2.6, 7.0], "dim": ["b090ff", 1.1, 6.0], "ember": ["ffc48a", 1.3, 7.0]}
 
 var units: Array[BattleUnit] = []
 var cam := Camera3D.new()
@@ -266,7 +266,7 @@ func _dress(name_: String, enc: String) -> void:
 			for x in [-6.4, 6.3]: _prop("crystal_dark" if dark else "crystal_blue", x, .9)
 			_light("dark" if dark else "blue", -3.4, 1.4, -2.2)
 			_light("dark" if dark else "blue", 3.0, 1.4, -2.2)
-			_light("lamp", 3.4, 2.2, 2.4)
+			_light("ember", 3.4, 2.2, 2.4)
 			_light("dim" if dark else "blue", -2.6, 2.4, 2.2)
 			if enc == "necro":
 				_prop("dark_altar", -.4, -3.3, 1.0, 0)
@@ -463,7 +463,7 @@ func hit(b: BattleUnit, kind: String, crit := false) -> void:
 		"magic", "dark":
 			var c := Color("b070ff") if kind == "dark" else Color("70b8ff")
 			card(b.position + Vector3(0, 1.75, 0), 3, Vector2(1.7, 3.4), c, .55)
-			card(at, 2, Vector2(2.8, 2.8), c, .42)
+			card(at, 2, Vector2(2.1, 2.1), c, .42)
 			burst(at, c.lightened(.3), 26, 3.4, -1.0, .7)
 			flash_light(at, c, 5.0, .55)
 		"heal":
@@ -503,8 +503,13 @@ func act(b: BattleUnit, name_: String, targets: Array, melee: bool) -> Array:
 	var rate := 1.0
 	if not melee or targets.is_empty():
 		b.play(name_, rate)
-		look(b.position + Vector3(0, .5, 0), 1.10)
+		var mid := b.home
+		for t in targets: mid += (t.home - b.home) * .5 / targets.size()      # 出手的人和目標都留在畫面內
+		look(mid + Vector3(0, .6, 0), 1.05)
 		_aura(b, name_)
+		var back := create_tween()
+		back.tween_interval(b.length(name_, rate))
+		back.tween_callback(func(): look(null))
 		return [b.contact(name_, rate), b.length(name_, rate) + .1]
 	var goal := Vector3.ZERO
 	for t in targets: goal += t.home / targets.size()
