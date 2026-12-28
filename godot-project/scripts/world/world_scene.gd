@@ -133,6 +133,9 @@ func _ready() -> void:
 	DialogueSystem.cutscene_ended.connect(_on_cutscene_ended_refresh_leader)
 	_wire_approach_battle()
 	_play_enter_cutscenes()
+	# 進場自動存檔（specs/SAVE_SCHEMA.md「存檔時機」）。過場播放中不存：旗標要等過場結束才寫入，那時會自己存。
+	if get_tree().current_scene == self and not DialogueSystem.is_busy():
+		SaveManager.save_game()
 	AudioManager.play_bgm(bgm)   # CFG.bgm；空字串＝維持現況（見 AudioManager.play_bgm）
 	if _missing_textures > 0:
 		push_warning(
@@ -594,6 +597,11 @@ func _setup_ui() -> void:
 		var shop: Node = load("res://scenes/ui/shop.tscn").instantiate()
 		shop.name = "ShopRuntime"
 		add_child(shop)
+
+
+## SaveManager 零參數存檔時取用。室內時玩家已被 _enter_building() 移到門外，直接用當下座標即可。
+func get_save_location() -> Dictionary:
+	return {"scene": scene_id, "x": _player.global_position.x, "y": _player.global_position.y}
 
 
 func _apply_entry_state() -> void:
