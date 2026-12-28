@@ -22,7 +22,7 @@ const THEMES := {
 	"depths": ["forest", "path", "forest", 1.0, .62, .76, "4f7d84", .72, "cfe0dc"],
 	"road": ["grass", "path", "coast", 1.0, .74, .72, "a6dcec", .66, "fff0d2"],
 	"mine": ["gravel", "minefloor", "overcast", .80, .48, .84, "3a3f4a", .70, "ffdcb0"],
-	"cave": ["gravel", "minefloor", "cavern", 1.0, .40, .92, "1b1f2b", .78, "cdc8ff"],
+	"cave": ["gravel", "minefloor", "cavern", 1.0, .40, .92, "1b1f2b", .68, "cdc8ff"],
 }
 const LAMPS := {"lamp": ["ffb56a", 2.4, 7.5], "fire": ["ff9a4a", 2.4, 6.0], "blue": ["58b4ff", 2.0, 5.5], "dark": ["b070ff", 2.6, 7.0], "dim": ["b090ff", 1.1, 6.0]}
 

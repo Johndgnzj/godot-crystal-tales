@@ -8,6 +8,7 @@ const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
 const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
+const BIG := {"goblin_chief": [35.0, .80]}   ## 體型大的魔物：自己的 [FOOT, FORWARD]
 
 var mat := ShaderMaterial.new()
 var model: Node3D
@@ -32,11 +33,12 @@ func setup(who: String) -> void:
 	var quad := QuadMesh.new()
 	var stretch := 1.0 / cos(PITCH)
 	quad.size = Vector2(cell.x, cell.y * stretch) * PX
+	var fit: Array = BIG.get(who, [FOOT, FORWARD])
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3(0, (cell.y / 2.0 - FOOT) * PX * stretch + FORWARD * tan(PITCH), FORWARD)
+	mi.position = Vector3(0, (cell.y / 2.0 - fit[0]) * PX * stretch + fit[1] * tan(PITCH), fit[1])
 	add_child(mi)
 	pose(Vector2.ZERO, 0.0)
 
