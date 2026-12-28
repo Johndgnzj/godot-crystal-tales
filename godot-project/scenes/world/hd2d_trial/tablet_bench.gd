@@ -3,6 +3,13 @@ extends Node
 ## xcrun devicectl device process launch --console --device <id> <bundle> -- --bench
 
 const DIRS := {"up": Vector2.UP, "right": Vector2.RIGHT, "down": Vector2.DOWN, "left": Vector2.LEFT}
+const SPOTS := {   ## 名稱 -> [位置, 走動方向]
+	"north wall": [Vector2(23.5, 10.5), Vector2.DOWN],
+	"mine cliffs": [Vector2(23.5, 6.0), Vector2.UP],
+	"east forest": [Vector2(38.0, 18.8), Vector2.LEFT],
+	"west forest": [Vector2(1.5, 18.0), Vector2.RIGHT],
+	"south wall": [Vector2(19.0, 38.0), Vector2.UP],
+}
 var town: Node3D
 var times: PackedFloat32Array = []
 var hops: PackedFloat32Array = []   ## 主角每一格畫面的位移（公分）
@@ -53,12 +60,28 @@ func _run() -> void:
 		town.hero.position = Vector3(23.5, 0, 24.0)
 		for k in ["up", "right", "down", "left"]:
 			await _segment("%s %s" % ["night" if night else "day", k], DIRS[k])
-	town.overview = true
-	await _segment("night overview", Vector2.ZERO)
-	await get_tree().create_timer(1.0).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("user://bench.png")
+		for spot in SPOTS:
+			var p: Vector2 = SPOTS[spot][0]
+			town.hero.position = Vector3(p.x, town.height_at(p.y), p.y)
+			await get_tree().create_timer(.7).timeout
+			await _segment("%s %s" % ["night" if night else "day", spot], SPOTS[spot][1])
+			if not night: await _shot(spot)
+		town.overview = true
+		await get_tree().create_timer(.7).timeout
+		await _segment("%s overview" % ["night" if night else "day"], Vector2.ZERO)
+		# 60Hz 上限看不出餘裕：把像素量加到 2.25 倍再量一次
+		get_viewport().scaling_3d_scale = 1.5
+		await _segment("  overview x2.25", Vector2.ZERO)
+		town.overview = false
+		await get_tree().create_timer(.7).timeout
+		await _segment("  plaza x2.25", Vector2.ZERO)
+		get_viewport().scaling_3d_scale = 1.0
 	_log("BENCH DONE")
+
+
+func _shot(title: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg("user://bench_%s.jpg" % title.replace(" ", "_"))
 
 
 func _segment(title: String, d: Vector2) -> void:
