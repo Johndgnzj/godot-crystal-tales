@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="5_ol222"]
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_16.tres" id="6_3r6y4"]
 [ext_resource type="Texture2D" path="res://assets/props/world/nature/1x1/tree_m5_road_a.png" id="8_cbdcv"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ol222"]
 size = Vector2(44, 256)
@@ -31,10 +32,14 @@ ground_tiles = PackedInt32Array()
 blk_rows = PackedStringArray()
 enc_rows = PackedStringArray()
 spawns = {
-"from_b": Vector2(1160, 640),
+"from_M1": Vector2(624, 120),
+"from_b": Vector2(1160, 448),
 "from_d": Vector2(640, 1160),
 "start": Vector2(640, 740)
 }
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=404597611]
 texture = ExtResource("2_dkwnf")
@@ -65,7 +70,8 @@ tile_set = ExtResource("6_3r6y4")
 [node name="east" type="Area2D" parent="Zones" unique_id=1482640111]
 position = Vector2(1258, 432)
 script = ExtResource("4_4psrt")
-enabled = false
+to_scene = "NFRB"
+spawn_id = "from_a"
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/east" unique_id=2004388941]
 shape = SubResource("RectangleShape2D_ol222")
@@ -81,7 +87,8 @@ shape = SubResource("RectangleShape2D_cbdcv")
 [node name="new" type="Area2D" parent="Zones" unique_id=979993319]
 position = Vector2(624, 22)
 script = ExtResource("4_4psrt")
-enabled = false
+to_scene = "Town"
+spawn_id = "fromRoad"
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/new" unique_id=889802127]
 shape = SubResource("RectangleShape2D_3r6y4")

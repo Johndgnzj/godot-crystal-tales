@@ -4,7 +4,6 @@ extends Node3D
 
 const DIR := "res://scenes/world/hd2d_trial/heroes/"
 const HeroShader := preload("res://scenes/world/hd2d_trial/hero.gdshader")
-const CELL := Vector2(128, 144)
 const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
@@ -26,16 +25,18 @@ func setup(who: String) -> void:
 	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
 	anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	mat.shader = HeroShader
-	mat.set_shader_parameter("tex", load(DIR + who + ".png"))
+	var tex: Texture2D = load(DIR + who + ".png")
+	var cell := tex.get_size() / Vector2(12, 8)
+	mat.set_shader_parameter("tex", tex)
 	mat.set_shader_parameter("nrm", load(DIR + who + "_normal.png"))
 	var quad := QuadMesh.new()
 	var stretch := 1.0 / cos(PITCH)
-	quad.size = Vector2(CELL.x, CELL.y * stretch) * PX
+	quad.size = Vector2(cell.x, cell.y * stretch) * PX
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3(0, (CELL.y / 2.0 - FOOT) * PX * stretch + FORWARD * tan(PITCH), FORWARD)
+	mi.position = Vector3(0, (cell.y / 2.0 - FOOT) * PX * stretch + FORWARD * tan(PITCH), FORWARD)
 	add_child(mi)
 	pose(Vector2.ZERO, 0.0)
 
