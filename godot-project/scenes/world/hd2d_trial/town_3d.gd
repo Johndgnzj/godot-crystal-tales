@@ -7,11 +7,12 @@ const DIR := "res://scenes/world/hd2d_trial/"
 const CHAR := "res://assets/char/"
 const WORLD := "res://assets/props/world/"
 const LightRig := preload("res://scenes/world/hd2d_trial/hd2d_light.gd")
+const Hero := preload("res://scenes/world/hd2d_trial/hero.gd")
 const PropShader := preload("res://scenes/world/hd2d_trial/prop.gdshader")
 const PLATEAU := 1.2
 const RADIUS := 0.26
 const SPEED := 5.0
-const PX := 0.0285          ## 角色每像素公尺
+const PX := 0.0285          ## 鎮民每像素公尺
 const CELL := 0.125         ## 碰撞點陣解析度
 const PARTY := ["ludo", "marin", "alan"]
 ## 素材裁切座標（以去掉透明邊後的圖為準）：wall=[x0,x1,屋簷y,底y]
@@ -28,9 +29,8 @@ const HOUSES := {
 
 var map: Dictionary
 var hero: Node3D
-var party: Array[AnimatedSprite3D] = []
+var party: Array[Hero] = []
 var trail: Array[Vector3] = []
-var facing := "Down"
 var cam: Camera3D
 var sun: DirectionalLight3D
 var rig := LightRig.new()
@@ -499,21 +499,15 @@ func _person(who: String, at: Vector3) -> AnimatedSprite3D:
 func _build_people() -> void:
 	var start := Vector3(map.spots[0][1], 0, map.spots[0][2])
 	for who in PARTY:
-		party.append(_person(who, start))
+		var h := Hero.new()
+		h.setup(who)
+		h.position = start
+		add_child(h)
+		party.append(h)
 	hero = party[0]
 	trail.append(start)
 	for who in map.npc:
 		_person(who, Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1]))
-
-
-func _anim(a: AnimatedSprite3D, state: String, dir: String) -> void:
-	if a.animation != state + dir: a.play(state + dir)
-
-
-func _dir_name(d: Vector2, old: String) -> String:
-	if d.length() < .01: return old
-	if absf(d.x) >= absf(d.y): return "Right" if d.x > 0 else "Left"
-	return "Down" if d.y > 0 else "Up"
 
 
 # --- 鏡頭、光線 -----------------------------------------------------------
@@ -563,6 +557,7 @@ func set_night(on: bool) -> void:
 	rig.env.tonemap_exposure = 1.0 if on else .72
 	for m in mats.values():
 		m.set_shader_parameter("glow", float(m.get_meta("glow")) * (1.6 if on else .12))
+	for h in party: h.set_night(on)
 	for l in get_tree().get_nodes_in_group("trial_lamps"):
 		l.light_energy = 1.5 if on else 0.0
 		l.light_color = Color("ffe0b0")
@@ -608,8 +603,7 @@ func _physics_process(delta: float) -> void:
 
 func step(d: Vector2, delta: float) -> void:
 	var moved := d != Vector2.ZERO and walk(d * SPEED * delta)
-	facing = _dir_name(d, facing)
-	_anim(hero, "Walk" if moved else "Idle", facing)
+	party[0].pose(d if moved else Vector2.ZERO, delta)
 	if moved:
 		trail.push_front(hero.position)
 		if trail.size() > 60: trail.pop_back()
@@ -617,7 +611,6 @@ func step(d: Vector2, delta: float) -> void:
 		var a := party[i]
 		var t := trail[mini(i * 13, trail.size() - 1)]
 		var v := Vector2(t.x - a.position.x, t.z - a.position.z)
-		var dir := _dir_name(v, a.animation.trim_prefix("Walk").trim_prefix("Idle"))
-		_anim(a, "Walk" if moved and v.length() > .01 else "Idle", dir)
+		a.pose(v if moved and v.length() > .01 else Vector2.ZERO, delta)
 		a.position = t
 	_follow(delta)

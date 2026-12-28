@@ -1,0 +1,61 @@
+extends Node3D
+## 主角（模型 v0.8）：8 方向像素圖受場景光，影子由看不見的 3D 模型投出。
+## 圖格 12 欄（0-3 站立、4-11 走路）× 8 列（由正面起每 45 度一列）。
+
+const DIR := "res://scenes/world/hd2d_trial/heroes/"
+const HeroShader := preload("res://scenes/world/hd2d_trial/hero.gdshader")
+const CELL := Vector2(128, 144)
+const FOOT := 14.0                  ## 腳底離格底的像素
+const PX := 1.0 / 86.0              ## 每像素公尺
+const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
+const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
+
+var mat := ShaderMaterial.new()
+var model: Node3D
+var anim: AnimationPlayer
+var yaw := 0.0
+var clock := 0.0
+var state := "Idle"
+
+
+func setup(who: String) -> void:
+	model = load(DIR + who + "_shadow.glb").instantiate()
+	add_child(model)
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
+	anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	mat.shader = HeroShader
+	mat.set_shader_parameter("tex", load(DIR + who + ".png"))
+	mat.set_shader_parameter("nrm", load(DIR + who + "_normal.png"))
+	var quad := QuadMesh.new()
+	var stretch := 1.0 / cos(PITCH)
+	quad.size = Vector2(CELL.x, CELL.y * stretch) * PX
+	var mi := MeshInstance3D.new()
+	mi.mesh = quad
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = Vector3(0, (CELL.y / 2.0 - FOOT) * PX * stretch + FORWARD * tan(PITCH), FORWARD)
+	add_child(mi)
+	pose(Vector2.ZERO, 0.0)
+
+
+func set_night(on: bool) -> void:
+	mat.set_shader_parameter("tint", .74 if on else .66)
+	mat.set_shader_parameter("fill", .11 if on else .10)
+
+
+## v：這一格的移動方向；零向量＝站著，保持原本面向。
+func pose(v: Vector2, delta: float) -> void:
+	var next := "Idle" if v == Vector2.ZERO else "Walk"
+	clock = clock + delta * (1.35 if next == "Walk" else 1.0) if next == state else 0.0
+	state = next
+	if state == "Walk": yaw = lerp_angle(yaw, atan2(v.x, v.y), 1.0 - exp(-16.0 * delta))
+	model.rotation.y = yaw
+	anim.play(state)
+	var length := anim.current_animation_length
+	var t := fmod(clock, length)
+	anim.seek(t, true)
+	var first := 0 if state == "Idle" else 4
+	var count := 4 if state == "Idle" else 8
+	mat.set_shader_parameter("cell", Vector2(first + mini(int(t / length * count), count - 1), posmod(roundi(yaw / (PI / 4.0)), 8)))

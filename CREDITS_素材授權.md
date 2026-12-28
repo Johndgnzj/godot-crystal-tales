@@ -25,6 +25,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 ## HD-2D 試驗場景（`scenes/world/hd2d_trial/`）
 - `hd2d_light.gd` 取自、`ground.gdshader` 改自 hd2d-world-builder v0.4.0（https://github.com/Return7-T/hd2d-world-builder ，MIT，Copyright (c) 2026 Return7-T），授權全文見同目錄 `hd2d-world-builder-LICENSE.txt`。
 - `tex/grass.png`、`tex/path.png` 裁自本專案 `assets/map/floret/floret_town.png`；`tex/` 其餘貼圖由 `tools/hd2d_town_data.py` 程式繪製。試驗用，尚待新素材取代。
+- `heroes/{ludo,marin,alan}{,_normal}.png`、`heroes/*_shadow.glb`（2026-12-28，主角模型 v0.8）：路德、瑪琳、亞倫的 8 方向像素圖、法線圖與投影用模型。協作 Agent 依三人既有核准立繪以 Blender 程式建模（貼圖部分取自立繪），再算成像素圖；John 驗收後放入。未使用第三方素材。試驗場景專用，正式地圖仍用 `assets/char/`。
 
 ## 地形圖磚（LPC Terrain）
 - 來源：OpenGameArt「LPC Tile Atlas」（terrain_atlas.png），已存於 `tools/lpc-terrain/`
