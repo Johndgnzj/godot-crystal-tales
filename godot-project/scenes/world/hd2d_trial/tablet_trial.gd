@@ -11,6 +11,15 @@ var frames: Array[Vector2] = []     ## x=時間點, y=該格毫秒
 var clock := 0.0
 var refresh := 0.0
 var scale_i := 0
+var theme: Theme = load("res://resources/ui_theme.tres")   ## 留住參照，快取才不會重載回原字型
+var last_pos := Vector3.INF
+var stalls := FileAccess.open("user://stalls.txt", FileAccess.WRITE)
+
+
+## 新版 iPadOS 的 PingFang 檔案格式 Godot 讀不出字形（整行空白），試跑版先改用系統的 Hiragino。
+func _init() -> void:
+	if OS.get_name() == "iOS":
+		(theme.default_font as SystemFont).font_names = PackedStringArray(["Hiragino Sans"])
 
 
 func _ready() -> void:
@@ -18,7 +27,7 @@ func _ready() -> void:
 	ui.layer = 30
 	add_child(ui)
 	var box := VBoxContainer.new()
-	box.theme = load("res://resources/ui_theme.tres")
+	box.theme = theme
 	box.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, 16)
 	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	ui.add_child(box)
@@ -37,6 +46,10 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(90, 48)
 		b.pressed.connect(item[1])
 		row.add_child(b)
+	if "--bench" in OS.get_cmdline_args() or "--bench" in OS.get_cmdline_user_args():
+		var bench := preload("res://scenes/world/hd2d_trial/tablet_bench.gd").new()
+		bench.town = town
+		add_child(bench)
 
 
 func _toggle_shadow() -> void:
@@ -61,6 +74,18 @@ func _post_layer() -> CanvasLayer:
 	return null
 
 
+## 搖桿推著、角色卻沒動：記到 user://stalls.txt，之後從 iPad 取回，分辨是輸入斷掉還是撞到東西。
+func _physics_process(_delta: float) -> void:
+	var stick: Vector2 = TouchControls._stick_vec
+	var p: Vector3 = town.hero.position
+	if stick.length() > 0.05 and p.is_equal_approx(last_pos):
+		var held := []
+		for a in TouchControls._held: if TouchControls._held[a]: held.append(a)
+		stalls.store_line("%d stick=(%.2f,%.2f) held=%s pos=(%.2f,%.2f)" % [Time.get_ticks_msec(), stick.x, stick.y, held, p.x, p.z])
+		stalls.flush()
+	last_pos = p
+
+
 func _process(delta: float) -> void:
 	clock += delta
 	frames.append(Vector2(clock, delta * 1000.0))
@@ -70,7 +95,7 @@ func _process(delta: float) -> void:
 	refresh = 0.5
 	var worst := 0.0
 	for f in frames: worst = maxf(worst, f.y)
-	var px: Vector2 = Vector2(get_viewport().get_texture().get_size()) * SCALES[scale_i]
+	var px: Vector2 = get_viewport().get_visible_rect().size * get_window().get_final_transform().get_scale() * SCALES[scale_i]
 	label.text = "FPS %d　最慢一格 %d ms\n%s　影子%s　後製%s\n3D %d×%d　繪製 %d" % [
 		Engine.get_frames_per_second(), roundi(worst),
 		"夜晚" if town.night else "白天",

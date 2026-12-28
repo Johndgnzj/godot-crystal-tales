@@ -58,6 +58,14 @@ func _run() -> void:
 	_ck("斜推右下：move_right + move_down 同時 held",
 		Input.is_action_pressed("move_right") and Input.is_action_pressed("move_down"))
 
+	# 輕推繞一圈：任何角度都要有方向（iPad 實測轉向頓挫的回歸測試）
+	var gaps := 0
+	for a in range(0, 360, 3):
+		_drag(stick + Vector2.from_angle(deg_to_rad(a)) * 32.0)
+		if not ["move_up", "move_down", "move_left", "move_right"].any(func(k): return Input.is_action_pressed(k)): gaps += 1
+	_ck("輕推繞一圈：沒有無方向的空檔", gaps == 0)
+	_drag(stick + Vector2(60, 60))
+
 	# 地圖情境（headless 無 current_scene，等同「不是游標式 UI」）：右下不該有按鈕，只有搖桿
 	_ck("地圖情境：右下不顯示按鈕", not tc._buttons[0]["visible"])
 
