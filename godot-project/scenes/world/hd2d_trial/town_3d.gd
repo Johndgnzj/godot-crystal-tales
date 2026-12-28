@@ -15,6 +15,7 @@ const SPEED := 5.0
 const PX := 0.0285          ## 鎮民每像素公尺
 const CELL := 0.125         ## 碰撞點陣解析度
 const PARTY := ["ludo", "marin", "alan"]
+const FOLK := ["martha"]
 ## 素材裁切座標（以去掉透明邊後的圖為準）：wall=[x0,x1,屋簷y,底y]
 ## gables=[中心x,半寬,簷y,尖y,底y,前凸公尺]；底y 等於屋簷表示門廊，與牆面相接。
 const HOUSES := {
@@ -30,6 +31,7 @@ const HOUSES := {
 var map: Dictionary
 var hero: Node3D
 var party: Array[Hero] = []
+var folk: Array[Hero] = []       ## 已換成新模型的鎮民
 var trail: Array[Vector3] = []
 var cam: Camera3D
 var sun: DirectionalLight3D
@@ -499,15 +501,21 @@ func _person(who: String, at: Vector3) -> AnimatedSprite3D:
 func _build_people() -> void:
 	var start := Vector3(map.spots[0][1], 0, map.spots[0][2])
 	for who in PARTY:
-		var h := Hero.new()
-		h.setup(who)
-		h.position = start
-		add_child(h)
-		party.append(h)
+		party.append(_model(who, start))
 	hero = party[0]
 	trail.append(start)
 	for who in map.npc:
-		_person(who, Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1]))
+		var at := Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1])
+		if who in FOLK: folk.append(_model(who, at))
+		else: _person(who, at)
+
+
+func _model(who: String, at: Vector3) -> Hero:
+	var h := Hero.new()
+	h.setup(who)
+	h.position = at
+	add_child(h)
+	return h
 
 
 # --- 鏡頭、光線 -----------------------------------------------------------
@@ -557,7 +565,7 @@ func set_night(on: bool) -> void:
 	rig.env.tonemap_exposure = 1.0 if on else .72
 	for m in mats.values():
 		m.set_shader_parameter("glow", float(m.get_meta("glow")) * (1.6 if on else .12))
-	for h in party: h.set_night(on)
+	for h in party + folk: h.set_night(on)
 	for l in get_tree().get_nodes_in_group("trial_lamps"):
 		l.light_energy = 1.5 if on else 0.0
 		l.light_color = Color("ffe0b0")
@@ -613,4 +621,5 @@ func step(d: Vector2, delta: float) -> void:
 		var v := Vector2(t.x - a.position.x, t.z - a.position.z)
 		a.pose(v if moved and v.length() > .01 else Vector2.ZERO, delta)
 		a.position = t
+	for h in folk: h.pose(Vector2.ZERO, delta)
 	_follow(delta)
