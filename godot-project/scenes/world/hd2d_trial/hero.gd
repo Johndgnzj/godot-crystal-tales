@@ -8,7 +8,7 @@ const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
 const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
-const BIG := {"goblin_chief": [35.0, .80]}   ## 體型大的魔物：自己的 [FOOT, FORWARD]
+const BIG := {"goblin_chief": [35.0, .80], "bear": [39.0, .85]}   ## 體型大的魔物：自己的 [FOOT, FORWARD]
 
 var mat := ShaderMaterial.new()
 var model: Node3D
