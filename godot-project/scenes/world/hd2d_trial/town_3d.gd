@@ -4,7 +4,6 @@ extends Node3D
 ## 操作：方向鍵或左下搖桿移動；T 切換白天／夜晚，F 開關景深，B 鳥瞰。
 
 const DIR := "res://scenes/world/hd2d_trial/"
-const CHAR := "res://assets/char/"
 const WORLD := "res://assets/props/world/"
 const LightRig := preload("res://scenes/world/hd2d_trial/hd2d_light.gd")
 const Hero := preload("res://scenes/world/hd2d_trial/hero.gd")
@@ -12,10 +11,8 @@ const PropShader := preload("res://scenes/world/hd2d_trial/prop.gdshader")
 const PLATEAU := 1.2
 const RADIUS := 0.26
 const SPEED := 5.0
-const PX := 0.0285          ## 鎮民每像素公尺
 const CELL := 0.125         ## 碰撞點陣解析度
 const PARTY := ["ludo", "marin", "alan"]
-const FOLK := ["martha"]
 ## 素材裁切座標（以去掉透明邊後的圖為準）：wall=[x0,x1,屋簷y,底y]
 ## gables=[中心x,半寬,簷y,尖y,底y,前凸公尺]；底y 等於屋簷表示門廊，與牆面相接。
 const HOUSES := {
@@ -31,7 +28,7 @@ const HOUSES := {
 var map: Dictionary
 var hero: Node3D
 var party: Array[Hero] = []
-var folk: Array[Hero] = []       ## 已換成新模型的鎮民
+var folk: Array[Hero] = []       ## 鎮民
 var trail: Array[Vector3] = []
 var cam: Camera3D
 var sun: DirectionalLight3D
@@ -467,37 +464,6 @@ func _house(id: String, p: Dictionary) -> void:
 
 # --- 角色 ---------------------------------------------------------------
 
-func _frames(who: String) -> SpriteFrames:
-	var sf := SpriteFrames.new()
-	for dn in ["Down", "Left", "Right", "Up"]:
-		var idle := "%s%s_%s_0.png" % [CHAR, who, dn]
-		if not ResourceLoader.exists(idle): continue
-		sf.add_animation("Idle" + dn)
-		sf.add_frame("Idle" + dn, load(idle))
-		sf.add_animation("Walk" + dn)
-		sf.set_animation_speed("Walk" + dn, 8.75)
-		for i in range(1, 9):
-			var f := "%s%s_%s_%d.png" % [CHAR, who, dn, i]
-			if ResourceLoader.exists(f): sf.add_frame("Walk" + dn, load(f))
-	return sf
-
-
-func _person(who: String, at: Vector3) -> AnimatedSprite3D:
-	var a := AnimatedSprite3D.new()
-	a.sprite_frames = _frames(who)
-	var h: float = a.sprite_frames.get_frame_texture("IdleDown", 0).get_height()
-	a.pixel_size = PX * 64.0 / h if h > 64.0 else PX
-	a.offset = Vector2(0, h / 2.0 - h * 4.0 / 64.0)
-	a.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	a.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	a.shaded = true
-	a.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	a.position = at
-	a.play("IdleDown")
-	add_child(a)
-	return a
-
-
 func _build_people() -> void:
 	var start := Vector3(map.spots[0][1], 0, map.spots[0][2])
 	for who in PARTY:
@@ -505,9 +471,7 @@ func _build_people() -> void:
 	hero = party[0]
 	trail.append(start)
 	for who in map.npc:
-		var at := Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1])
-		if who in FOLK: folk.append(_model(who, at))
-		else: _person(who, at)
+		folk.append(_model(who, Vector3(map.npc[who][0], height_at(map.npc[who][1]), map.npc[who][1])))
 
 
 func _model(who: String, at: Vector3) -> Hero:
