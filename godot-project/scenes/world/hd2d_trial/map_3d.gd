@@ -8,6 +8,7 @@ const DIR := "res://scenes/world/hd2d_trial/"
 const LightRig := preload("res://scenes/world/hd2d_trial/hd2d_light.gd")
 const Hero := preload("res://scenes/world/hd2d_trial/hero.gd")
 const PropShader := preload("res://scenes/world/hd2d_trial/prop.gdshader")
+const Room := preload("res://scenes/world/hd2d_trial/room_3d.gd")
 const PITCH := deg_to_rad(35.0)     ## 鏡頭俯角，人物圖也以同角度算出
 const TS := 32.0                    ## 每公尺像素（同 WorldScene.TS）
 const GAP := 12                     ## 隊員之間相隔的走路格數
@@ -23,6 +24,7 @@ var folk: Array[Hero] = []       ## 鎮民
 var mirrors := []                ## [2D 節點, 3D 節點]：顯示與否跟著 2D 節點（採集點、事件魔物）
 var chests := []               ## [寶箱 id, 關著的模型, 打開的模型]
 var trail: Array[Vector3] = []
+var room: Node3D               ## 進屋時的 3D 室內
 var cam: Camera3D
 var sun: DirectionalLight3D
 var rig := LightRig.new()
@@ -180,7 +182,7 @@ func _building(id: String, at: Vector3) -> Node3D:
 	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D"):
 		var kind := String(m.name).get_slice("__", 0)
 		m.material_override = _mat(_load_tex(DIR + "buildings/tex/%s.png" % kind), Color.WHITE, .3 if kind == "lit" else 0.0)
-		if kind == "crystal": m.material_override.set_shader_parameter("self_lit", 1.0)
+		if kind in ["crystal", "flame"]: m.material_override.set_shader_parameter("self_lit", 1.0)
 	return root
 
 
@@ -260,7 +262,26 @@ func _follow(hero: Vector3, delta: float) -> void:
 	post.set_shader_parameter("focus", clampf(cam.unproject_position(chest).y / get_viewport().get_visible_rect().size.y, .2, .8))
 
 
+## 進屋、出屋（interior.gd 呼叫）。沒有這間的 3D 室內時回傳 false，沿用原本的室內圖。
+func open_room(key: String, owners: Array) -> bool:
+	if not Room.ROOMS.has(key): return false
+	room = Room.new()
+	room.setup(self, key, owners)
+	return true
+
+
+func close_room() -> void:
+	if room == null: return
+	room.close()
+	room = null
+	trail.clear()
+	_set_mood()
+
+
 func _physics_process(delta: float) -> void:
+	if room:
+		room.tick(delta)
+		return
 	var at := _ground(player.global_position)
 	# 進場、出屋等瞬間移動：全隊直接到位、面向鏡頭
 	var jumped := trail.is_empty() or trail[0].distance_to(at) > 1.0
