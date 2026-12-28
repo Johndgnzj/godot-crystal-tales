@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" path="res://assets/props/world/street/1x1/street_well_stone_a.png" id="wp23"]
 [ext_resource type="Texture2D" path="res://assets/props/world/nature/1x1/tree_oak_round_a.png" id="wp24"]
 [ext_resource type="Texture2D" path="res://assets/props/world/nature/1x1/tree_pine_tall_a.png" id="wp25"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/town_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lbyqd"]
 size = Vector2(64, 68)
@@ -63,8 +64,8 @@ ground_tiles = PackedInt32Array()
 blk_rows = PackedStringArray()
 enc_rows = PackedStringArray()
 spawns = {
-"fromForest": Vector2(1200, 608),
-"fromMine": Vector2(752, 144),
+"fromForest": Vector2(1192, 608),
+"fromMine": Vector2(752, 216),
 "home": Vector2(583, 943),
 "shrine": Vector2(912, 528),
 "start": Vector2(583, 943)
@@ -105,7 +106,7 @@ npc_list = [{
 }, {
 "face": "Down",
 "id": "rossel",
-"pos": Vector2(656, 496),
+"pos": Vector2(692, 508),
 "shadow_width": 31,
 "sprite": "rossel",
 "x": 20,
@@ -113,7 +114,7 @@ npc_list = [{
 }, {
 "face": "Down",
 "id": "hank",
-"pos": Vector2(528, 720),
+"pos": Vector2(552, 744),
 "shadow_width": 28,
 "sprite": "hank",
 "x": 16,
@@ -136,54 +137,63 @@ npc_list = [{
 "y": 9
 }]
 door_list = [{
-"entry_pos": Vector2(393, 1142),
+"entry_pos": Vector2(384, 1150),
+"entry_radius": 16.0,
 "key": "guild",
 "label": "公會",
-"outside_pos": Vector2(393, 1190),
+"outside_pos": Vector2(384, 1198),
 "owners": ["tina"],
 "tx": 12,
 "ty": 35
 }, {
-"entry_pos": Vector2(454, 662),
+"entry_pos": Vector2(476, 670),
+"entry_radius": 16.0,
 "key": "inn",
 "label": "旅店",
-"outside_pos": Vector2(454, 710),
+"outside_pos": Vector2(476, 718),
 "owners": ["dora"],
 "tx": 14,
 "ty": 20
 }, {
-"entry_pos": Vector2(902, 493),
+"entry_pos": Vector2(912, 510),
+"entry_radius": 16.0,
 "key": "shrine",
 "label": "教會",
-"outside_pos": Vector2(902, 541),
+"outside_pos": Vector2(912, 558),
 "owners": ["shea"],
 "tx": 28,
 "ty": 15
 }, {
-"entry_pos": Vector2(619, 432),
+"entry_pos": Vector2(614, 446),
+"entry_radius": 16.0,
 "key": "mayor",
 "label": "鎮長宅",
-"outside_pos": Vector2(619, 480),
+"outside_pos": Vector2(614, 494),
 "owners": ["barton"],
 "tx": 19,
 "ty": 13
 }, {
-"entry_pos": Vector2(437, 917),
+"entry_pos": Vector2(415, 926),
+"entry_radius": 16.0,
 "key": "shop",
 "label": "道具店",
-"outside_pos": Vector2(437, 965),
+"outside_pos": Vector2(415, 974),
 "owners": ["gid"],
 "tx": 13,
 "ty": 28
 }, {
-"entry_pos": Vector2(934, 916),
+"entry_pos": Vector2(938, 926),
+"entry_radius": 16.0,
 "key": "smithy",
 "label": "鐵匠鋪",
-"outside_pos": Vector2(934, 964),
+"outside_pos": Vector2(938, 974),
 "owners": ["don"],
 "tx": 29,
 "ty": 28
 }]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=360660604]
 texture = ExtResource("2_uviv3")
