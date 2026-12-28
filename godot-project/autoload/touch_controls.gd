@@ -21,8 +21,8 @@ extends CanvasLayer
 const STICK_R := 92.0          # 基座半徑（1280×720 base 座標，canvas_items 會等比縮放到實際視窗）
 const KNOB_R := 40.0
 const STICK_GRAB := 1.6        # 命中判定放寬倍率（手指不用精準壓在基座上）
-const DEAD := 0.32             # 死區（相對半徑）
-const AXIS := 0.38             # 分量門檻 → 該方向的 move_* 視為按下（八方向由兩軸組合而成）
+const DEAD := 0.2              # 死區（相對半徑）
+const AXIS := 0.3827           # sin(22.5°)：以方向（不看力道）切成八等分，輕推斜向才不會落在「沒有方向」的空檔
 const UI_REPEAT_DELAY := 0.40  # 長按後開始重複的等待
 const UI_REPEAT_RATE := 0.16
 
@@ -159,10 +159,11 @@ func _update_stick(pos: Vector2) -> void:
 	_stick_vec = ((pos - _stick_center) / STICK_R).limit_length(1.0)
 	var v := _stick_vec
 	var dead := v.length() < DEAD
-	_set_held(MOVE_ACTIONS["left"], not dead and v.x < -AXIS)
-	_set_held(MOVE_ACTIONS["right"], not dead and v.x > AXIS)
-	_set_held(MOVE_ACTIONS["up"], not dead and v.y < -AXIS)
-	_set_held(MOVE_ACTIONS["down"], not dead and v.y > AXIS)
+	var n := v.normalized()
+	_set_held(MOVE_ACTIONS["left"], not dead and n.x < -AXIS)
+	_set_held(MOVE_ACTIONS["right"], not dead and n.x > AXIS)
+	_set_held(MOVE_ACTIONS["up"], not dead and n.y < -AXIS)
+	_set_held(MOVE_ACTIONS["down"], not dead and n.y > AXIS)
 	var dir := ""
 	if not dead:
 		if absf(v.x) > absf(v.y):
