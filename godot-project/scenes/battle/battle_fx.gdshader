@@ -35,8 +35,9 @@ void fragment() {
 	} else if (kind == 3) {
 		float w = mix(.2, .85, sin(min(1., t * 1.6) * 1.57)) * (1. - smoothstep(.6, 1., t) * .8);
 		float n = hash(vec2(cell.x, floor(cell.y / 6. - t * 14.)));
-		a = step(abs(p.x), w) * (.35 + .5 * step(.55, n)) * smoothstep(-1., .4, p.y) * (1. - smoothstep(.65, 1., t));
-		core = step(abs(p.x), w * .25) * smoothstep(-.6, .8, p.y) * (1. - smoothstep(.6, 1., t)) * .7;
+		float edge = 1. - smoothstep(0., w, abs(p.x)), ends = smoothstep(-1., -.5, p.y) * (1. - smoothstep(.45, 1., p.y)) * (1. - smoothstep(.55, 1., t));
+		a = (.18 + .40 * step(.62, n)) * edge * ends;
+		core = step(abs(p.x), w * .14) * ends * .35;
 	} else {
 		float k = 1. - t, s = min(abs(p.x), abs(p.y));
 		a = step(s * 7. + max(abs(p.x), abs(p.y)), k) ; core = step(s * 14. + max(abs(p.x), abs(p.y)) * 1.3, k);
