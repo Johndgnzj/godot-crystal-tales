@@ -17,6 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="水晶傳說 Tale of Crystal"
 config/description="GDevelop → Godot 遷移專案（見 ../CLAUDE.md）。CORE-1 骨架，玩法內容待 CORE/MOD 任務展開。"
 run/main_scene="res://scenes/title/title.tscn"
+run/main_scene.tablet_trial="res://scenes/world/hd2d_trial/tablet_trial.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -98,3 +99,4 @@ renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 2d/snap/snap_2d_transforms_to_pixel=true
 2d/snap/snap_2d_vertices_to_pixel=true
+textures/vram_compression/import_etc2_astc=true
