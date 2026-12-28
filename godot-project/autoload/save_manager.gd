@@ -35,14 +35,13 @@ extends Node
 ##   不傳參數**（`save_mgr.save_game()`）——對話系統觸發的存檔（劇情推進/獎勵發放後）不知道也不需要知道
 ##   玩家世界座標，跟 GDevelop 版一樣。`scripts/world/pickup_zone.gd`（MOD-B）的 TODO 註解也是寫
 ##   `SaveManager.save_game()` 零參數呼叫。
-##   當 `scene_name` 省略（維持預設空字串）時，`save_game()` **不覆蓋**存檔物件裡的 `scene`
+##   當 `scene_name` 省略時，先問目前場景的 `get_save_location()`（世界場景才有，2026-12-27 補上）取得
+##   場景名與玩家座標；目前不在世界場景（戰鬥／標題）才 **不覆蓋**存檔物件裡的 `scene`
 ##   欄位——沿用目前已存在的存檔檔案裡的舊值；`x`/`y` 省略（維持 `NO_COORD = -1.0`）時同理沿用舊值。
-##   換句話說，零參數呼叫只更新 `flags/party/eqInv/itemInv/gold/chests/auto` 這幾個資料欄位，不動
-##   `scene/x/y`。如果目前根本沒有既有存檔（例如整個遊戲流程第一次存檔就剛好是對話觸發，還沒有任何
+##   換句話說，不在世界場景時，零參數呼叫只更新 `flags/party/eqInv/itemInv/gold/chests/auto` 這幾個
+##   資料欄位，不動 `scene/x/y`。如果目前根本沒有既有存檔（例如整個遊戲流程第一次存檔就剛好是對話觸發，還沒有任何
 ##   世界場景呼叫過帶座標版本），退回哨兵值 `scene=""`、`x=y=NO_COORD`，`load_game()` 之後靠
 ##   `SceneRouter.should_use_return_position()` 的 `return_x >= 0` 檢查會自然判定「沒有可用座標」。
-##   **世界場景控制器（MOD-C/MOD-H）進場/傳送時應該呼叫帶明確 `scene_name`/`x`/`y` 的版本**，讓上述
-##   fallback 只在對話/撿取觸發的存檔情境下才會被用到（此時通常前一次帶座標的存檔已經寫過該欄位）。
 ##
 ## =========================================================================
 ## load_game() 與 SceneRouter 的 resume 交握方式
@@ -101,6 +100,8 @@ const VALID_RESUME_SCENES := [
 	"Town",
 	"NMA", "NMB", "NMC", "NMD", "NME", "NMF",
 	"EFA", "EFB", "EFC", "EFD", "EFE", "EFF", "EFG", "EFH", "EFI",
+	"EFDA", "EFDB", "EFDC", "EFDD", "EFDE", "EFDF", "EFDG",
+	"EFDH", "EFDI", "EFDJ", "EFDK", "EFDL", "EFDM", "EFDN",
 ]
 const DEFAULT_RESUME_SCENE := "Town"
 
@@ -128,6 +129,13 @@ func save_game(scene_name: String = "", x: float = NO_COORD, y: float = NO_COORD
 ## 指到該槽——之後的自動存檔就接著寫這一槽。回傳實際寫入的槽號，失敗回傳 0。
 func save_to_slot(slot: int, scene_name: String = "", x: float = NO_COORD, y: float = NO_COORD) -> int:
 	var target := slot if slot > 0 else next_free_slot()
+	if scene_name == "":
+		var world := get_tree().current_scene
+		if world != null and world.has_method("get_save_location"):
+			var loc: Dictionary = world.get_save_location()
+			scene_name = loc["scene"]
+			x = loc["x"]
+			y = loc["y"]
 	# scene/x/y 的沿用來源：優先目標槽的舊內容；目標是空的新槽（選單「新增存檔」）時退而讀這一局
 	# 正在用的槽，否則零參數存進新槽會把場景/座標寫成哨兵值、讀檔時退回 Town。
 	var prev: Variant = _read_raw(target)

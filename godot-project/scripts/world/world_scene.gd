@@ -133,6 +133,9 @@ func _ready() -> void:
 	DialogueSystem.cutscene_ended.connect(_on_cutscene_ended_refresh_leader)
 	_wire_approach_battle()
 	_play_enter_cutscenes()
+	# 進場自動存檔（specs/SAVE_SCHEMA.md「存檔時機」）。過場播放中不存：旗標要等過場結束才寫入，那時會自己存。
+	if get_tree().current_scene == self and not DialogueSystem.is_busy():
+		SaveManager.save_game()
 	AudioManager.play_bgm(bgm)   # CFG.bgm；空字串＝維持現況（見 AudioManager.play_bgm）
 	if _missing_textures > 0:
 		push_warning(
@@ -596,6 +599,11 @@ func _setup_ui() -> void:
 		add_child(shop)
 
 
+## SaveManager 零參數存檔時取用。室內時玩家已被 _enter_building() 移到門外，直接用當下座標即可。
+func get_save_location() -> Dictionary:
+	return {"scene": scene_id, "x": _player.global_position.x, "y": _player.global_position.y}
+
+
 func _apply_entry_state() -> void:
 	var res: String = GameState.result
 	if SceneRouter.should_use_return_position():
@@ -629,6 +637,8 @@ func _play_enter_cutscenes() -> void:
 		var ok_step: bool = (not c.has("step")) or GameState.flag_get("ch1_step") == int(c["step"])
 		if ok_step:
 			DialogueSystem.play_cutscene(str(c["cut"]))
+	if _approach_battle_pending():
+		_on_approach_cut_ended(String(approach_battle["cut"]))
 
 
 ## 對應 healAll()（build_cq2.py L1375）＋ dialogue_system.gd `_heal_all()` 的同款已知限制：
@@ -695,8 +705,19 @@ func _wire_approach_battle() -> void:
 		var actor := get_node_or_null(actor_name)
 		if actor != null:
 			var once := String(approach_battle.get("once", ""))
-			actor.visible = once == "" or GameState.flag_get(once) == 0
+			actor.visible = once == "" or GameState.flag_get(once) == 0 or _approach_battle_pending()
 	DialogueSystem.cutscene_ended.connect(_on_approach_cut_ended)
+
+
+## 獨白已播完、但定點戰還沒打完（中途關遊戲再讀檔）→ 進場時要直接補打。
+func _approach_battle_pending() -> bool:
+	if approach_battle.is_empty() or DialogueSystem.is_busy():
+		return false
+	var enc: EncounterDef = ContentDB.get_encounter(String(approach_battle.get("encounter", "")))
+	return (
+		enc != null and DialogueSystem.is_cutscene_done(String(approach_battle.get("cut", "")))
+		and not DialogueSystem.is_cutscene_done(enc.story_cut)
+	)
 
 
 ## approach_battle 的觸發過場（獨白）播完 → 鎖輸入 → 自動走向定點 → 抵達即開定點戰。

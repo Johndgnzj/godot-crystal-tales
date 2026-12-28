@@ -155,6 +155,8 @@ func start_battle(
 ##      `GameState.result` 之後呼叫 `DialogueSystem.play_cutscene()` 的邏輯（見 D-3）。
 func battle_result(result: String) -> void:
 	GameState.result = result
+	if (result == "win" or result == "story") and GameState.encounter != "":
+		DialogueSystem.mark_battle_cuts_done(GameState.encounter)
 	if result == "lose":
 		GameState.return_scene = LOSE_RESPAWN_SCENE
 		GameState.spawn = LOSE_RESPAWN_SPAWN_ID

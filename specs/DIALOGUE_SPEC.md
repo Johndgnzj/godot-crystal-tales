@@ -1,11 +1,14 @@
 # 規格：對話／過場／觸發／撿取資料格式
 
-- Spec 版本: v3.2
+- Spec 版本: v3.3
 - 對應 GDevelop 原始碼快照: `reference/gdevelop/build_cq2.py`（2026-07 快照）L941-1015（DLG）、
   L1016-1036（CUTS）、L1302-1306（matchWhen）、L1564-1566（openOwnerCmd）、L1575-1582（buildIntCmds）、
   L1859-1864（室外 NPC 對話）；其餘段落（劇情佇列/出口/觸發區/pickups）行號仍對應 v1.1 舊快照，待全面校對
 - 狀態: 定案
 - 用途: MOD-A（對話/劇情）、MOD-B（撿取/觸發）實作依據
+- v3.3 變更記錄（2026-12-27）：帶 `battle` 的過場，`once` 改為**該場戰鬥以 win/story 收場時**才寫入
+  （`SceneRouter.battle_result()` → `DialogueSystem.mark_battle_cuts_done()`），戰敗或中途關遊戲可重新觸發，
+  避免主線卡死。`approach_battle` 的獨白播完但戰鬥未打完時，再次進場直接補打。
 - v3.1 變更記錄（2026-07-20，第一章 Phase 3 地基）：Godot 端線性主線旗標由 `step` 更名為 `ch1_step`
   （John Phase 0 的 D1 定案）。**本檔凡述 GDevelop `flags.step` 之處**（CUTS `setstep` 寫入、trigger `step`/
   `minStep`、exit `minStep` 的比較對象），**Godot 實作一律對應 `flags.ch1_step`**；`CutsceneEntry.setstep`
@@ -120,7 +123,7 @@ CUTS = {
   （語意上也不合理——不會播完過場同時「開戰」又「切場景」）。
 - 播放機制：觸發時 `st.queue.push(cut_id)`，世界場景每幀從 `queue` 頭部取出播放（`st.cut`/`st.cutIdx`
   維護目前播放到第幾句）。播放完畢後（L1685-1706）依序處理：
-  1. 若有 `once`：寫 `flags[once]=1`。
+  1. 若有 `once`：寫 `flags[once]=1`（Godot：同時有 `battle` 時延到戰鬥 win/story 才寫，見 v3.3）。
   2. 若有 `setstep`：寫 `flags.ch1_step = setstep`（Godot；GDevelop 原為 `flags.step`，見 v3.1）。
   3. 若有 `party`：依陣列 id 順序重建隊伍——原本在隊上的成員保留其存檔資料（等級/裝備/hp...），新成員
      呼叫 `mkMember(id)`（即 GDevelop 端的樣板建立＋`derive()`）建立。
