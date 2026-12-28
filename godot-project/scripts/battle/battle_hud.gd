@@ -68,6 +68,15 @@ func setup(machine: Node) -> void:
 	target_mark = Arrow.new()
 	target_mark.modulate = Color(2.2, 1.7, .7)
 	add_child(target_mark)
+	# 開場由黑淡入，同時鏡頭往前推（battle_stage.gd 的 zoom）
+	var veil := ColorRect.new()
+	veil.color = Color.BLACK
+	veil.size = size
+	veil.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(veil)
+	var t := create_tween()
+	t.tween_property(veil, "modulate:a", 0.0, .5)
+	t.tween_callback(veil.queue_free)
 
 
 # --- 零件 ----------------------------------------------------------------

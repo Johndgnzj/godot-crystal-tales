@@ -8,7 +8,7 @@ const UnitShader := preload("res://scenes/battle/battle_unit.gdshader")
 const PX := 1.0 / 86.0
 const PITCH := deg_to_rad(25.0)
 const FORWARD := 0.55              ## 往鏡頭前移，腳尖才不會插進地面、也不被自己的影子蓋到
-const CONTACT := 0.57              ## 攻擊、技能動作打中目標的時間點（佔整段比例）
+const CONTACT := {"hero": 0.57, "foe": 0.65}   ## 攻擊、技能動作打中目標的時間點（佔整段比例）
 
 var data: Dictionary               ## 狀態機裡的單位資料
 var home := Vector3.ZERO
@@ -98,7 +98,7 @@ func play(name_: String, rate := 1.0, then := "idle") -> void:
 
 ## 這個動作從開始到打中要幾秒。
 func contact(name_: String, rate := 1.0) -> float:
-	return length(name_, rate) * CONTACT
+	return length(name_, rate) * CONTACT[data.side]
 
 
 func length(name_: String, rate := 1.0) -> float:
