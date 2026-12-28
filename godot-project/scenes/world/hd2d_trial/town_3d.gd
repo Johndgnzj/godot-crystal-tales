@@ -22,7 +22,6 @@ const HOUSES := {
 	"building_shop_floret_a": {"wall": [2, 150, 56, 120], "sy": 1.3, "roof": [5, 24, 110, 28], "gables": [], "chimney": 130, "awning": [48, 60, 137, 77]},
 	"building_smithy_floret_a": {"wall": [2, 165, 82, 143], "sy": 1.3, "roof": [55, 25, 70, 53], "gables": [[36, 13, 58, 44, 70, 0]], "chimney": 140},
 	"building_guild_floret_a": {"wall": [0, 195, 72, 123], "sy": 1.55, "roof": [55, 25, 70, 53], "src": "building_smithy_floret_a", "gables": [[97, 32, 77, 46, 82, .4], [39, 12, 54, 42, 64, 0], [155, 12, 54, 42, 64, 0]], "chimney": 14},
-	"building_inn_floret_a": {"wall": [20, 174, 72, 139], "sy": 1.3, "roof": [55, 25, 70, 53], "src": "building_smithy_floret_a", "gables": [[46, 16, 65, 50, 72, .12], [93, 31, 79, 53, 80, .3], [142, 13, 55, 46, 65, 0]], "chimney": 155, "awning": [125, 98, 165, 113]},
 }
 
 var map: Dictionary
@@ -261,7 +260,7 @@ func _build_cliffs() -> void:
 
 func _build_forest() -> void:
 	var pine := _region(WORLD + "nature/1x1/tree_pine_tall_a.png", Rect2i(), true)
-	var oak := _region(WORLD + "nature/1x1/tree_oak_round_a.png", Rect2i(), true)
+	var oak := _own("oak")
 	var xf := [[], []]; var tints := [[], []]
 	var add := func(kind: int, x: float, z: float, s: float):
 		xf[kind].append(Transform3D(Basis().scaled(Vector3(s * (1 if rng.randf() < .5 else -1), s, s)), Vector3(x, PLATEAU if z < 7.0 else 0.0, z)))
@@ -295,8 +294,8 @@ func _build_props() -> void:
 	var soil := []
 	for p in map.props:
 		var id: String = p.id
-		if HOUSES.has(id):
-			_house(id, p)
+		if ResourceLoader.exists(DIR + "buildings/%s.glb" % id): _building(id, p)
+		elif HOUSES.has(id): _house(id, p)
 		elif "lamp" in id:
 			_sprite_prop("street/1x1/street_lamp_iron_a", p, 2.9, .55)
 			var l := OmniLight3D.new()
@@ -352,6 +351,15 @@ func _fence(out: Array, kind: String, x: float, z: float) -> void:
 			var lo := Vector2(minf(c.x, e.x), minf(c.y, e.y)); var hi := Vector2(maxf(c.x, e.x), maxf(c.y, e.y))
 			var t := Vector2(.035, .035)
 			out.append_array(_box_polys(Vector3(lo.x - t.x, y - .06, lo.y - t.y), Vector3(hi.x + t.x, y + .06, hi.y + t.y), 1.0))
+
+
+## 新模型：每個網格以材質命名，貼圖在 buildings/tex/，明暗與色差在頂點色。
+func _building(id: String, p: Dictionary) -> void:
+	var root: Node3D = load(DIR + "buildings/%s.glb" % id).instantiate()
+	root.position = Vector3(p.x, 0, p.z)
+	add_child(root)
+	for m: MeshInstance3D in root.find_children("*", "MeshInstance3D"):
+		m.material_override = _mat(_region(DIR + "buildings/tex/%s.png" % m.name, Rect2i()), Color.WHITE, .3 if m.name == "lit" else 0.0)
 
 
 func _house(id: String, p: Dictionary) -> void:

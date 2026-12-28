@@ -1,25 +1,16 @@
 """芳蕾鎮 HD-2D 試驗場景的資料產生器（需 Pillow）。
 
 用法：python3 tools/hd2d_town_data.py [world.json 輸出資料夾]
-讀 map-def.json 的藍圖與 props，產出場景用的 town_map.json 與 tex/*.png；
+讀 map-def.json 的藍圖與 props，產出場景用的 town_map.json 與 tex/ 的石、岩、木、側牆、麥、遮罩；
 有給資料夾時，另輸出 hd2d-world-builder 可檢查的 world.json／routes.json。
 """
 import json,random,math,sys
 from pathlib import Path
-from PIL import Image,ImageDraw,ImageFilter
+from PIL import Image,ImageDraw
 R=str(Path(__file__).resolve().parent.parent)+'/';T=R+'godot-project/scenes/world/hd2d_trial/'
 random.seed(7)
 m=json.load(open(R+'assets-source/map/map-def.json'))['regions']['M1']['maps']['town'];G=m['terrain']
-# --- textures cut from the approved painting, plus small procedural pixel swatches ---
-src=Image.open(R+'godot-project/assets/map/floret/floret_town.png').convert('RGB')
-def tile(box,out):
-    a=src.crop(box);w,h=a.size;b=Image.new('RGB',(w,h))
-    for x in(0,1):
-        for y in(0,1): b.paste(a,(x*w-w//2,y*h-h//2))
-    k=Image.new('L',(w,h),0);ImageDraw.Draw(k).ellipse((w*.12,h*.12,w*.88,h*.88),fill=255)
-    k=k.filter(ImageFilter.GaussianBlur(w*.07));Image.composite(a,b,k).save(T+'tex/'+out)
-tile((830,300,1060,500),'grass.png')
-tile((680,660,840,820),'path.png')
+# --- small procedural pixel swatches（草地、泥路、草簇、橡樹是核可素材，不由本檔產生）---
 def noise(im,a):
     p=im.load()
     for y in range(im.height):
@@ -53,14 +44,6 @@ def beam(p,w=6): d.line(p,fill=(74,44,20),width=w+2);d.line(p,fill=W,width=w);d.
 for x in(3,48,92): beam([(x,0),(x,128)])
 beam([(0,62),(96,62)]);beam([(3,64),(48,104)],4);beam([(92,64),(48,104)],4);beam([(20,62),(48,20)],4);beam([(76,62),(48,20)],4)
 st=Image.open(T+'tex/stone.png').crop((0,0,96,24));im.paste(st,(0,104));im.save(T+'tex/side.png')
-# grass / flower clumps
-for i,(cs,fl) in enumerate([(((96,140,30),(130,172,44),(70,108,24)),None),(((84,126,34),(150,182,60),(62,98,24)),(244,226,120)),(((90,132,34),(126,166,50),(64,100,26)),(236,240,246))]):
-    im=Image.new('RGBA',(32,24));d=ImageDraw.Draw(im)
-    for k in range(22):
-        x=random.randint(5,27);h=random.randint(5,15);d.line((x,23,x+random.randint(-4,4),23-h),fill=random.choice(cs)+(255,))
-    if fl:
-        for k in range(5): x,y=random.randint(5,26),random.randint(5,13);d.rectangle((x,y,x+1,y+1),fill=fl+(255,))
-    im.save(T+f'tex/tuft{i}.png')
 im=Image.new('RGBA',(32,40));d=ImageDraw.Draw(im)
 for k in range(20):
     x=random.randint(3,28);h=random.randint(20,34);c=random.choice(((198,158,52),(226,188,78),(164,126,40)))+(255,)
