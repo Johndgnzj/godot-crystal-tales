@@ -160,15 +160,16 @@ func _ensure_prompt_ui() -> void:
 		prompt.add_theme_font_size_override("font_size", 22)
 		prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hud.add_child(prompt)
-	# 觸控（TASKS/21 階段 2）：互動提示改成可點按鈕——手機上不必按鍵，直接點「交談／開啟寶箱／調查」。
-	# 舊 tile 場景的 Prompt 是 .tscn 內建的，這顆按鈕一律由程式補，兩者位置重疊、依模式只顯示一個。
+	# 觸控（TASKS/21 階段 2）：互動提示改成可點按鈕——手機上不必按鍵，直接點右下角的「對話」（人物）或「調查」（道具、寶箱、場景）。
+	# 舊 tile 場景的 Prompt 是 .tscn 內建的，這顆按鈕一律由程式補，依模式只顯示一個。
 	if hud.get_node_or_null("PromptBtn") == null:
 		var btn := Button.new()
 		btn.name = "PromptBtn"
 		btn.visible = false
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.theme = load("res://resources/ui_theme.tres")   # CJK 字型，否則按鈕文字是豆腐
-		btn.add_theme_font_size_override("font_size", 24)
+		btn.add_theme_font_size_override("font_size", 26)
+		TouchControls.style_action_button(btn)
 		btn.pressed.connect(_try_interact)
 		hud.add_child(btn)
 
@@ -604,6 +605,12 @@ func get_save_location() -> Dictionary:
 	return {"scene": scene_id, "x": _player.global_position.x, "y": _player.global_position.y}
 
 
+## 選單的手動存檔可不可用：會隨機遇敵的地圖（迷宮）不行。自動存檔不受此限，否則 App 被系統關掉時，
+## 離開城鎮後的進度會全部消失。
+func can_manual_save() -> bool:
+	return enc_group == ""
+
+
 func _apply_entry_state() -> void:
 	var res: String = GameState.result
 	if SceneRouter.should_use_return_position():
@@ -771,10 +778,8 @@ func _update_interactions(delta: float) -> void:
 	if _prompt_timer <= 0.0:
 		var hint := ""
 		if near_npc != "":
-			hint = "交談"
-		elif not near_chest.is_empty():
-			hint = "開啟寶箱"
-		elif near_pickup != null:
+			hint = "對話"
+		elif not near_chest.is_empty() or near_pickup != null:
 			hint = "調查"
 		_set_prompt_hint(hint)
 
@@ -799,7 +804,7 @@ func _do_interact(near_npc: String, near_chest: Dictionary, near_pickup: PickupZ
 	return false
 
 
-## 互動提示的兩種樣子：鍵盤＝「空白鍵：調查」文字列；觸控＝同位置的可點按鈕（去掉按鍵名）。
+## 互動提示的兩種樣子：鍵盤＝「空白鍵：調查」文字列；觸控＝右下角的可點按鈕（去掉按鍵名）。
 func _set_prompt_hint(action_text: String) -> void:
 	var touch: bool = TouchControls.is_active()
 	$HUD/Prompt.text = "" if touch or action_text == "" else "空白鍵：" + action_text
@@ -809,11 +814,8 @@ func _set_prompt_hint(action_text: String) -> void:
 	var btn := $HUD.get_node_or_null("PromptBtn") as Button
 	if btn == null:
 		return
-	if btn.text != action_text:
-		btn.text = action_text
-		btn.custom_minimum_size = Vector2(160, 52)   # 觸控目標尺寸（階段 3 會全面盤一次）
-		btn.reset_size()
-		btn.position = Vector2(640.0 - btn.size.x * 0.5, 486.0)
+	btn.text = action_text
+	btn.position = TouchControls.action_center() - btn.size * 0.5
 	btn.visible = true
 
 
