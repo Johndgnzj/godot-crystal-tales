@@ -76,6 +76,7 @@ var end_state: String = ""
 var win_drops: Array = []    ## 本場掉落的 ItemDef（結算畫面顯示圖示用）
 
 const SFX_LEAD := 0.2        ## 攻擊音效從起音到最響約 0.2 秒，提前這麼久播，聲音才會落在打中的瞬間
+const PUNCH_LEAD := 0.05     ## 敵人的 att_monster_punch.mp3 一開始就最響，幾乎不用提前
 ## 我方技能的打擊畫面；沒列到的依屬性給魔法或重擊
 const SKILL_FX := {"power_strike": "heavy", "whirl": "slash_all", "flash": "heavy", "swift_stab": "gale"}
 ## 敵人普攻的打擊畫面；沒列到的用 blunt
@@ -112,7 +113,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _pending_hits.is_empty():
 		_hit_in -= delta
-		if _hit_in <= SFX_LEAD:
+		if _hit_in <= (PUNCH_LEAD if "att_monster_punch.mp3" in _sounds else SFX_LEAD):
 			for f in _sounds: AudioManager.sfx(f)
 			_sounds = []
 		if _hit_in <= 0.0: _apply_pending_hits()
@@ -671,7 +672,6 @@ func _apply_pending_hits() -> void:
 				power = 2
 				if t["side"] == "foe": AudioManager.sfx("enemy_down.mp3")
 	if hurt:
-		AudioManager.sfx("hurt.wav")
 		stage.impact(_performer, power)
 
 
