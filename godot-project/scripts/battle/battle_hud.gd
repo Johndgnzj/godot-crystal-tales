@@ -243,8 +243,8 @@ func _face(u: Dictionary) -> Dictionary:
 	var body: BattleUnit = b.stage.unit(u)
 	var tex: Texture2D = body.mat.get_shader_parameter("tex")
 	var full := tex.get_size()
-	var side: float = clampf(body.top / BattleUnit.PX * .62, 40, 130)
-	var at := Vector2(body.meta.foot[0] - side * .42, body.meta.foot[1] - body.top / BattleUnit.PX - side * .06)
+	var side: float = clampf(body.meta.top * .62, 40, 130)
+	var at := Vector2(body.meta.foot[0] - side * .42, body.meta.foot[1] - body.meta.top - side * .06)
 	return {"tex": tex, "uv": Rect2(at / full, Vector2.ONE * side / full)}
 
 

@@ -30,6 +30,16 @@ func _tap(c: Control) -> void:
 		await _frames(2)
 
 
+func _key(k: Key) -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k
+		e.physical_keycode = k
+		e.pressed = down
+		Input.parse_input_event(e)
+		await _frames(2)
+
+
 func _until(states: Array, limit := 1500) -> bool:
 	for i in limit:
 		if b.state in states: return true
@@ -109,6 +119,26 @@ func run() -> void:
 	_ck("沒有頭目時不顯示頭目血條", not hud.boss_box.visible)
 	for c in hud.cards: _ck("狀態列在畫面內：" + c.unit.name, c.node.position.x >= 440 and c.node.position.x + c.node.size.x <= 1280)
 	for c in hud.cmds: _ck("指令夠大", c.size.x >= 88 and c.size.y >= 88)
+
+	# 只用鍵盤走一輪，最後敗北
+	await _key(KEY_RIGHT)
+	await _key(KEY_ENTER)
+	_ck("鍵盤：技能清單", b.state == "skill" and hud.list_box.visible)
+	await _key(KEY_ESCAPE)
+	_ck("鍵盤：返回指令", b.state == "menu")
+	await _key(KEY_LEFT)
+	await _key(KEY_ENTER)
+	_ck("鍵盤：選目標", b.state == "target")
+	await _key(KEY_RIGHT)
+	await _key(KEY_ENTER)
+	_ck("鍵盤：出招", b.state == "anim")
+	await _until(["menu"])
+	for h in b.heroes:
+		h.hp = 0
+		h.alive = false
+	b._check_end()
+	await _frames(20)
+	_ck("敗北畫面有回鎮按鈕", b.state == "lose" and hud.result.visible and hud.result.get_child_count() > 2)
 	await _close()
 	print("[battle_ui] fails=", fails)
 	quit(1 if fails else 0)
