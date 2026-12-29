@@ -83,6 +83,10 @@ position = Vector2(1184, 647)
 script = ExtResource("4_lxkhu")
 to_scene = "EFDA"
 spawn_id = "from_EFG"
+has_min_step = true
+min_step = 9
+deny_msg = "（林子深處傳來低沉的鼓聲。一個人，還是別往裡面走。）"
+push_offset = Vector2(-24, 0)
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/east" unique_id=1381093264]
 position = Vector2(6, -3)

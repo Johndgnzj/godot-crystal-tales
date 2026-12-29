@@ -9,7 +9,7 @@
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_16.tres" id="7_pth16"]
 [ext_resource type="TileSet" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
 [ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
-[ext_resource type="Script" path="res://scripts/world/boss_mark.gd" id="9_bm"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="9_bm"]
 [ext_resource type="Script" path="res://scripts/world/gated_sprite.gd" id="10_gs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0syt"]
@@ -73,10 +73,8 @@ shape = SubResource("RectangleShape2D_d0syt")
 [node name="BossChief" type="Area2D" parent="Zones"]
 position = Vector2(880, 560)
 script = ExtResource("9_bm")
-show_when = "efd_boss==0"
-encounter_id = "eforest3_boss"
-return_scene_id = "EFDM"
-return_offset = Vector2(-96, 0)
+cut_id = "efd_chief_pre"
+cut_once_flag = "efd_boss"
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/BossChief"]
 shape = SubResource("CircleShape2D_boss")
