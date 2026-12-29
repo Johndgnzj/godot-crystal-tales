@@ -32,12 +32,15 @@ class Char:
         O=np.clip(cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC),0,255); a=O[...,3:]/255; s.A=a[...,0]; s.col=np.where(a>.02,np.clip(O[...,:3]/np.maximum(a,.02),0,255),0)
         s.G=s.col*a+CY*(1-a); s.C={}; s.L=OrderedDict()
     def load(s,name,box,move=True):
-        """讀 Codex 底圖，用 box 內（兩張都沒改的地方）對齊位移。"""
+        """讀 Codex 底圖，用 box 內（兩張都沒改的地方）對齊位移；底圖長寬比不同時 move="affine"。"""
         c=cv2.imread(f"{REPO}/assets-source/role/npc/{s.id}/live/codex/{name}.png").astype(np.float32); x0,y0,x1,y1=box; w=np.eye(2,3,dtype=np.float32)
         if c.shape[:2]!=(H,W): c=cv2.resize(c,(W,H),interpolation=cv2.INTER_CUBIC)
         g=lambda i: cv2.cvtColor(np.clip(i,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32)[y0:y1,x0:x1]
-        try: _,w=cv2.findTransformECC(g(s.G),g(c),w,cv2.MOTION_TRANSLATION,(3,200,1e-6),None,5)
+        try:
+            _,w=cv2.findTransformECC(g(s.G),g(c),w,cv2.MOTION_TRANSLATION,(3,200,1e-6),None,5)
+            if move=="affine": _,w=cv2.findTransformECC(g(s.G),g(c),w,cv2.MOTION_AFFINE,(3,300,1e-6),None,5)
         except cv2.error: print("ECC 失敗",name)
+        w[:,2]+=np.float32([x0,y0])-w[:,:2]@np.float32([x0,y0])
         if move: c=cv2.warpAffine(c,w,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
         print(name,w.round(3).tolist(),"差",np.abs(c-s.G)[y0:y1,x0:x1].mean().round(1)); s.C[name]=c; return c
     def match(s,c,known,sig=30):
