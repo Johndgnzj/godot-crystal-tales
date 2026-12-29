@@ -7,12 +7,13 @@ script = ExtResource("1_script")
 id = "necro"
 display_name = "死靈術士"
 sprite = "necro"
-hp = 100.0
-atk = 13.0
-def_stat = 6.0
-spd = 9.0
+hp = 900.0
+atk = 30.0
+def_stat = 10.0
+spd = 10.0
 exp = 40
 gold = 35
+big = true
 battle_scale = 1.65
 healer = true
 drops = [{
@@ -21,5 +22,14 @@ drops = [{
 }, {
 "id": "mana_herb",
 "rate": 1.5
+}]
+foe_skills = [{
+"mult": 1.7,
+"name": "黑晶穿刺",
+"target": "one"
+}, {
+"mult": 1.0,
+"name": "亡者哀嚎",
+"target": "all"
 }]
 description = "遊走在生死之間的術士。他驅使黑水晶之力，將無法安息的礦工喚為傀儡——鎮民咒他褻瀆亡者，卻無人知道，他這麼做只為換取一線治好垂危妹妹的可能。戰場上他總是先癒合同伴的傷，再冷眼看你倒下。"
