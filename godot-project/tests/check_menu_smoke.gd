@@ -1,10 +1,10 @@
 extends SceneTree
 
-## headless 冒煙：選單/HUD 場景實例化 ＋ 五分頁（含角色 4 子頁）結構化建節點不崩。
+## headless 冒煙：選單/HUD 場景實例化 ＋ 六分頁（含角色 4 子頁）結構化建節點不崩。
 ##   /Applications/Godot.app/Contents/MacOS/Godot --headless -s res://tests/check_menu_smoke.gd --path .
 ##
 ## 角色選單重設後，選單改為「框架＋分頁路由」的 Control 節點樹（非舊的文字列渲染器），故本測試改驗新架構：
-## new_game() → 開選單 → is_open() → 逐一切 5 分頁確認有建出內容節點 → 切角色 4 子頁確認組建不崩。
+## new_game() → 開選單 → is_open() → 逐一切 6 分頁確認有建出內容節點 → 切角色 4 子頁確認組建不崩。
 ## headless 沒有輸入事件，直接呼叫 menu_root._set_tab / page._on_subtab_pressed + page_refresh 驗「組建階段」
 ## （Derive.derive／ContentDB 查表／PixelUI 建節點）不丟 runtime error。視覺正確性仍須編輯器目視。
 
@@ -47,8 +47,8 @@ func _run() -> void:
 	_expect(menu.is_open(), "選單開啟 is_open()=true")
 	await process_frame
 
-	# 逐一過 5 分頁：切換後應顯示且有建出內容節點
-	var tab_names := ["角色", "道具", "地圖", "稱號", "系統"]
+	# 逐一過 6 分頁：切換後應顯示且有建出內容節點
+	var tab_names := ["角色", "道具", "任務", "地圖", "稱號", "系統"]
 	for i in tab_names.size():
 		menu._set_tab(i)
 		await process_frame
@@ -89,7 +89,7 @@ func _run() -> void:
 	# 稱號佩戴：使 t_rookie（req ch1_step>=8，見 titles_data.gd 2026-08-19 全表重新對映）為已取得後
 	# 佩戴，驗寫入 eqTitle。ALL 依解鎖先後排列，index 0 即 t_rookie。
 	gs.flag_set("ch1_step", 8)
-	var tp: Node = menu._pages[3]
+	var tp: Node = menu._pages[tab_names.find("稱號")]
 	tp._equip(0)
 	_expect(String(gs.flags.get("eqTitle", "")) == "t_rookie", "稱號佩戴寫入 eqTitle")
 

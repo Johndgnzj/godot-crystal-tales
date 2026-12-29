@@ -17,3 +17,4 @@ stats = {
 "str": 1.0
 }
 attr_type = "str"
+icon = "res://assets/icons/hank_blade.png"

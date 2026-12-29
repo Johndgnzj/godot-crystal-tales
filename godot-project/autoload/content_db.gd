@@ -24,6 +24,7 @@ var _enemies: Dictionary = {}         # id -> EnemyDef
 var _encounters: Dictionary = {}      # map_id -> EncounterDef
 var _shops: Dictionary = {}           # id -> ShopDef
 var _chests: Dictionary = {}          # id -> ChestDef
+var _quests: Dictionary = {}          # id -> QuestDef
 var _derived: DerivedParams
 var _pacing: PacingParams
 
@@ -65,6 +66,9 @@ func _load() -> void:
 	_chests.clear()
 	for c in db.chests:
 		_chests[c.id] = c
+	_quests.clear()
+	for q in db.quests:
+		_quests[q.id] = q
 	_derived = db.derived
 	_pacing = db.pacing
 
@@ -123,3 +127,11 @@ func get_chest(id: String) -> ChestDef:
 
 func get_all_chests() -> Array:
 	return _chests.values()
+
+func get_quest(id: String) -> QuestDef:
+	return _quests.get(id)
+
+func get_all_quests() -> Array[QuestDef]:
+	var out: Array[QuestDef] = []
+	out.assign(_quests.values())
+	return out

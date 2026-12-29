@@ -15,3 +15,4 @@ stats = {
 "hp": 15.0,
 "luck": 8.0
 }
+icon = "res://assets/icons/martha_ring.png"

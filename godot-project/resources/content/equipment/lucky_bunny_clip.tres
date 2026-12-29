@@ -15,3 +15,4 @@ stats = {
 "dodge": 2.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/lucky_bunny_clip.png"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/item_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "mirror_herb"
+display_name = "鏡草"
+cat = "key"
+rarity = "key"
+effect = "委託「採藥・鏡草」的藥草，採滿 3 株交給村口的米拉。"
+desc = "葉背像鏡子一樣泛著銀光，總愛躲在白花叢裡。"
+source = "東之森的白花叢與大樹下"
+icon = "res://assets/icons/mirror_herb.png"

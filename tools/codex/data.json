@@ -2073,7 +2073,7 @@
         "buy": 15,
         "sell": 4,
         "start": null,
-        "effect": "解除單體的中毒狀態（狀態異常系統上線後生效）。",
+        "effect": "解除單體的中毒狀態。",
         "rarity": "common",
         "baseDrop": 0.0
       },
@@ -2084,7 +2084,7 @@
         "buy": 100,
         "sell": 30,
         "start": null,
-        "effect": "復活一名戰鬥不能的同伴，並回復其 50% HP。",
+        "effect": "讓倒下的同伴重新站起，並回復 50% HP。",
         "rarity": "rare",
         "baseDrop": 0.0
       },
@@ -2095,7 +2095,7 @@
         "buy": 120,
         "sell": 36,
         "start": null,
-        "effect": "於野外休息點使用，全隊回復全部 HP／MP。",
+        "effect": "紮營休息，全隊 HP／MP 全滿。戰鬥外使用。",
         "rarity": "uncommon",
         "baseDrop": 0.0
       },
@@ -2106,7 +2106,7 @@
         "buy": 6,
         "sell": 2,
         "start": null,
-        "effect": "掠翅鳥的輕盈羽毛，煉金與販售的常見素材。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "common",
         "baseDrop": 0.2
       },
@@ -2117,7 +2117,7 @@
         "buy": 6,
         "sell": 2,
         "start": null,
-        "effect": "綠黏史萊姆的黏液，煉金基礎素材。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "common",
         "baseDrop": 0.2
       },
@@ -2128,7 +2128,7 @@
         "buy": 10,
         "sell": 3,
         "start": null,
-        "effect": "巨牙蟲的堅硬外殼，可磨成護具塗層。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "common",
         "baseDrop": 0.2
       },
@@ -2139,7 +2139,7 @@
         "buy": 12,
         "sell": 4,
         "start": null,
-        "effect": "哥布林的獠牙，冒險者最常變賣的素材。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "common",
         "baseDrop": 0.2
       },
@@ -2150,7 +2150,7 @@
         "buy": 15,
         "sell": 5,
         "start": null,
-        "effect": "骷髏礦工遺留的骨片，帶著礦坑的塵味。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "common",
         "baseDrop": 0.2
       },
@@ -2161,7 +2161,7 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "「討伐取證」委託的證物，湊 ×2 交給公會的緹娜。",
+        "effect": "委託「討伐取證」的證物，湊滿 2 枚交給公會的緹娜。",
         "rarity": "key",
         "baseDrop": 0.12
       },
@@ -2172,7 +2172,7 @@
         "buy": 25,
         "sell": 8,
         "start": null,
-        "effect": "未精煉的鐵礦，鐵匠鋪收購，可鍛造武具。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "uncommon",
         "baseDrop": 0.12
       },
@@ -2183,7 +2183,7 @@
         "buy": 30,
         "sell": 10,
         "start": null,
-        "effect": "洞熊的厚實毛皮，是製甲的好材料。",
+        "effect": "可賣給商店換取金幣。",
         "rarity": "uncommon",
         "baseDrop": 0.12
       },
@@ -2194,7 +2194,7 @@
         "buy": 60,
         "sell": 20,
         "start": null,
-        "effect": "蘊含魔力的水晶碎片，稀有；似乎與礦山異變有關。",
+        "effect": "可賣給商店換取金幣，價格不錯。",
         "rarity": "rare",
         "baseDrop": 0.05
       },
@@ -2205,7 +2205,7 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "冒險者公會核發的身分證明（F 級）。序章於緹娜處登錄後取得。",
+        "effect": "F 級冒險者的身分證明。",
         "rarity": "key",
         "baseDrop": 0.0
       },
@@ -2216,7 +2216,7 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "「礦工的遺物」委託道具，需交還委託人（老葛雷）。",
+        "effect": "遺物，交還給水井旁的老葛雷。",
         "rarity": "key",
         "baseDrop": 0.0
       },
@@ -2227,7 +2227,7 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "蓋婭女神在路德身上留下的記號（劇情物品，不可販售）。",
+        "effect": "不可販售。",
         "rarity": "key",
         "baseDrop": 0.0
       },
@@ -2238,7 +2238,7 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "東之森老樹蜂巢裡的蜂蜜，入口像吞了一團火。吉德調酒的關鍵材料。（第一章小節5）",
+        "effect": "委託品，交給道具店的吉德。",
         "rarity": "key",
         "baseDrop": 0.0
       },
@@ -2249,9 +2249,20 @@
         "buy": null,
         "sell": null,
         "start": null,
-        "effect": "吉德用烈火蜂蜜調出的烈酒，一口下肚，站崗的看守就忘了自己在站崗。（第一章小節5）",
+        "effect": "委託品，送給礦山入口的守衛。",
         "rarity": "key",
         "baseDrop": 0.0
+      },
+      {
+        "id": "mirror_herb",
+        "name": "鏡草",
+        "cat": "key",
+        "buy": null,
+        "sell": null,
+        "start": null,
+        "effect": "委託「採藥・鏡草」的藥草，採滿 3 株交給村口的米拉。",
+        "rarity": "key",
+        "baseDrop": 0
       }
     ],
     "enemies": [
@@ -3208,8 +3219,6 @@
           "potion",
           "hi_potion",
           "mana_herb",
-          "antidote",
-          "revive_feather",
           "tent",
           "lucky_coin",
           "agate_charm",
@@ -4011,6 +4020,133 @@
             "type": "item"
           }
         ]
+      },
+      {
+        "id": "ef_a_1",
+        "map": "EFA",
+        "tx": null,
+        "ty": null,
+        "tier": "common",
+        "loot": [
+          {
+            "type": "item",
+            "id": "potion",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "ef_c_1",
+        "map": "EFC",
+        "tx": null,
+        "ty": null,
+        "tier": "common",
+        "loot": [
+          {
+            "type": "item",
+            "id": "mana_herb",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "ef_f_1",
+        "map": "EFF",
+        "tx": null,
+        "ty": null,
+        "tier": "hidden",
+        "loot": [
+          {
+            "type": "eq",
+            "id": "vital_ring"
+          }
+        ]
+      },
+      {
+        "id": "ef_h_1",
+        "map": "EFH",
+        "tx": null,
+        "ty": null,
+        "tier": "common",
+        "loot": [
+          {
+            "type": "item",
+            "id": "hi_potion",
+            "count": 1
+          },
+          {
+            "type": "gold",
+            "amount": 60
+          }
+        ]
+      },
+      {
+        "id": "nm_a_1",
+        "map": "NMA",
+        "tx": null,
+        "ty": null,
+        "tier": "common",
+        "loot": [
+          {
+            "type": "gold",
+            "amount": 40
+          },
+          {
+            "type": "item",
+            "id": "potion",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "nm_c_1",
+        "map": "NMC",
+        "tx": null,
+        "ty": null,
+        "tier": "rare",
+        "loot": [
+          {
+            "type": "eq",
+            "id": "silver_boots"
+          }
+        ]
+      },
+      {
+        "id": "nm_d_1",
+        "map": "NMD",
+        "tx": null,
+        "ty": null,
+        "tier": "common",
+        "loot": [
+          {
+            "type": "gold",
+            "amount": 150
+          },
+          {
+            "type": "item",
+            "id": "hi_potion",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "nm_e_1",
+        "map": "NME",
+        "tx": null,
+        "ty": null,
+        "tier": "hidden",
+        "loot": [
+          {
+            "type": "item",
+            "id": "mana_herb",
+            "count": 2
+          },
+          {
+            "type": "item",
+            "id": "crystal_shard",
+            "count": 2
+          }
+        ]
       }
     ]
   },
@@ -4412,6 +4548,20 @@
         }
       ],
       "gray": [
+        {
+          "when": "relic==1",
+          "speaker": "老葛雷",
+          "lines": [
+            "這頂頭盔……是阿吉的！你們在裡頭找到的？",
+            "（老葛雷的手抖個不停）……謝謝你們，把他的東西帶了回來。",
+            "這是我僅有的一點謝禮，別嫌少。",
+            "（獲得 100 金幣）"
+          ],
+          "action": "relic_turnin",
+          "cmd": "talk",
+          "label": null,
+          "done": null
+        },
         {
           "when": "ch1_step>=12",
           "speaker": "老葛雷",

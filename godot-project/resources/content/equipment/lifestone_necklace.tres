@@ -14,3 +14,4 @@ stats = {
 "hp": 15.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/lifestone_necklace.png"

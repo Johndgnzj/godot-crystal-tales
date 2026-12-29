@@ -122,7 +122,7 @@ func _input_equip(m: Dictionary) -> String:
 			_dirty = true
 		else:
 			AudioManager.sfx("return.mp3")   # 無可換候選
-	return "↑↓ 選部位　Enter 循環換裝(含卸下)　滑鼠可點候選　←→ 切子頁　Esc 返回"
+	return "↑↓ 選部位　Enter 循環換裝(含卸下)　←→ 切子頁　Esc 返回"
 
 
 func _input_skill(m: Dictionary) -> String:
@@ -178,11 +178,11 @@ func _on_member(delta: int) -> void:
 	_dirty = true
 
 
-func _on_equip_item(item_id: String) -> void:
+func _on_equip_item(item_id: String, slot: String) -> void:
 	var ps := _get_party()
 	if _member >= ps.size():
 		return
-	MenuLogic.equip_to(ps[_member], item_id)
+	MenuLogic.equip_to(ps[_member], item_id, slot)
 	AudioManager.sfx("learn.mp3")   # 對應 build_cq2.py L2144：換裝
 	_dirty = true
 
@@ -434,12 +434,7 @@ func _build_right(m: Dictionary) -> Control:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
 	for i in SUBTABS.size():
-		var b := PixelUI.button(SUBTABS[i], PixelUI.GOLD if (_level == 1 and i == _subtab) else PixelUI.SUBTLE, 17)
-		if _level == 1 and i == _subtab:
-			var sb := PixelUI.selected_style(true)
-			b.add_theme_stylebox_override("normal", sb)
-			b.add_theme_stylebox_override("hover", sb)
-		b.pressed.connect(_on_subtab_pressed.bind(i))
+		var b := PixelUI.tab_button(SUBTABS[i], i == _subtab, _on_subtab_pressed.bind(i))
 		bar.add_child(b)
 		_subtab_btns.append(b)
 	col.add_child(bar)
@@ -674,113 +669,101 @@ func _build_equip(box: VBoxContainer, m: Dictionary) -> void:
 	wrap.add_theme_constant_override("separation", 14)
 	wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-	# 左：slot 清單
+	# 左：六個部位，點了就選
 	var left := VBoxContainer.new()
-	left.custom_minimum_size = Vector2(230, 0)
+	left.custom_minimum_size = Vector2(256, 0)
 	left.add_theme_constant_override("separation", 7)
-	var eqd: Dictionary = m.get("eq", {})
 	for i in MenuLogic.SLOTS.size():
-		var slot := String(MenuLogic.SLOTS[i][0])
-		var label_ := String(MenuLogic.SLOTS[i][1])
-		var eid: Variant = eqd.get(slot, "")
-		var ename := "— 未裝備"
-		if eid != null and String(eid) != "":
-			var ed: EquipmentDef = ContentDB.get_equipment(String(eid))
-			if ed != null:
-				ename = ed.display_name
-		left.add_child(_slot_row(slot, label_, ename, _level == 1 and _subtab == ST_EQUIP and _cursor == i))
+		left.add_child(_slot_row(m, i))
 	wrap.add_child(left)
 
-	# 右：選定 slot 詳情 ＋ 可更換候選
+	# 右：選定部位詳情 ＋ 可更換候選
 	var sel_slot := String(MenuLogic.SLOTS[_cursor][0]) if _cursor < MenuLogic.SLOTS.size() else "weapon"
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 10)
 	right.add_child(_equip_detail(m, sel_slot))
-	right.add_child(PixelUI.label("可更換（%s）" % MenuLogic.slot_label(sel_slot), 15, PixelUI.GOLD))
+	right.add_child(PixelUI.label("可更換（%s）" % MenuLogic.slot_label(sel_slot), 17, PixelUI.GOLD))
 	var cands := MenuLogic.bag_for_slot(MenuLogic.slot_type(sel_slot))
 	if cands.is_empty():
-		right.add_child(PixelUI.label("（背包沒有可換的%s）" % MenuLogic.slot_label(sel_slot), 14, PixelUI.DIM))
+		right.add_child(PixelUI.label("背包裡沒有可換的%s。" % MenuLogic.slot_label(sel_slot), 16, PixelUI.DIM))
 	for c in cands:
-		right.add_child(_candidate_row(m, c))
+		right.add_child(_candidate_row(m, sel_slot, c))
 	wrap.add_child(right)
 	box.add_child(wrap)
 
 
-func _slot_row(slot: String, label_: String, ename: String, focused: bool) -> Control:
-	var p := PanelContainer.new()
-	var st := PixelUI.selected_style(true) if focused else PixelUI.panel_style(Color(0.078, 0.086, 0.149, 0.6), 2, PixelUI.OUTLINE)
-	p.add_theme_stylebox_override("panel", st)
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 8)
-	p.add_child(h)
-	h.add_child(PixelUI.slot_icon(MenuLogic.slot_type(slot), 30))
+func _slot_row(m: Dictionary, i: int) -> Control:
+	var slot := String(MenuLogic.SLOTS[i][0])
+	var ed := _equipped(m, slot)
+	var r := PixelUI.row(_on_slot.bind(i), _cursor == i, 60)
+	r[1].add_child(PixelUI.item_icon(ed, 46, MenuLogic.slot_type(slot)))
 	var v := VBoxContainer.new()
-	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_child(PixelUI.label(label_, 12, PixelUI.SUBTLE, 2))
-	v.add_child(PixelUI.label(ename, 16, PixelUI.WHITE if ename != "— 未裝備" else PixelUI.DIM, 3))
-	h.add_child(v)
-	return p
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 0)
+	v.add_child(PixelUI.label(String(MenuLogic.SLOTS[i][1]), 13, PixelUI.SUBTLE, 2))
+	v.add_child(PixelUI.label(ed.display_name if ed != null else "未裝備", 17, PixelUI.WHITE if ed != null else PixelUI.DIM, 3))
+	r[1].add_child(v)
+	return r[0]
+
+
+func _equipped(m: Dictionary, slot: String) -> EquipmentDef:
+	var id: Variant = m.get("eq", {}).get(slot, "")
+	return ContentDB.get_equipment(String(id)) if id != null and String(id) != "" else null
+
+
+func _on_slot(i: int) -> void:
+	_level = 1
+	_cursor = i
+	_dirty = true
 
 
 func _equip_detail(m: Dictionary, slot: String) -> Control:
 	var p := PixelUI.panel(PixelUI.PANEL_BG2, 2)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	p.add_child(h)
+	var ed := _equipped(m, slot)
+	h.add_child(PixelUI.item_icon(ed, 88, MenuLogic.slot_type(slot)))
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	p.add_child(v)
-	var eqd: Dictionary = m.get("eq", {})
-	var eid: Variant = eqd.get(slot, "")
-	if eid == null or String(eid) == "":
-		v.add_child(PixelUI.label("%s：未裝備" % MenuLogic.slot_label(slot), 20, PixelUI.DIM))
-		v.add_child(PixelUI.label("選下方候選裝上。", 14, PixelUI.SUBTLE))
-		return p
-	var ed: EquipmentDef = ContentDB.get_equipment(String(eid))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 5)
+	h.add_child(v)
 	if ed == null:
-		v.add_child(PixelUI.label("（裝備資料缺失）", 16, PixelUI.BAD))
+		v.add_child(PixelUI.label("%s：未裝備" % MenuLogic.slot_label(slot), 21, PixelUI.DIM))
+		v.add_child(PixelUI.label("點下方的裝備就能換上。", 16, PixelUI.SUBTLE))
 		return p
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 9)
-	head.add_child(PixelUI.label(ed.display_name, 22, PixelUI.GOLD, 4))
-	head.add_child(PixelUI.chip(String(MenuLogic.SLOTN.get(ed.slot, ed.slot)), PixelUI.SUBTLE))
-	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; head.add_child(sp)
-	var off := PixelUI.button("卸下", PixelUI.BAD, 15)
+	head.add_child(PixelUI.label(ed.display_name, 23, ItemInfo.rarity_color(ed).lightened(0.35), 4))
+	head.add_child(PixelUI.spacer())
+	var off := PixelUI.button("卸下", PixelUI.BAD, 17)
+	off.custom_minimum_size = Vector2(84, 46)
 	off.pressed.connect(_on_unequip.bind(slot))
 	head.add_child(off)
 	v.add_child(head)
-	if ed.desc != "":
-		var d := PixelUI.label(ed.desc, 14, PixelUI.SUBTLE, 2)
-		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		v.add_child(d)
 	var dd := MenuLogic.eq_desc(ed)
-	v.add_child(PixelUI.label("屬性：" + (dd if dd != "" else "（無加成）"), 15, PixelUI.CYAN, 3))
+	v.add_child(PixelUI.para(dd if dd != "" else "無屬性加成", 16, PixelUI.CYAN))
+	if ed.desc != "":
+		v.add_child(PixelUI.para(ed.desc, 15))
 	return p
 
 
-func _candidate_row(m: Dictionary, c: Dictionary) -> Control:
-	var b := Button.new()
-	b.focus_mode = Control.FOCUS_NONE
-	var st := PixelUI.panel_style(Color(0.078, 0.086, 0.149, 0.7), 2, PixelUI.OUTLINE)
-	b.add_theme_stylebox_override("normal", st)
-	var hov := PixelUI.panel_style(Color(0.137, 0.149, 0.235, 0.8), 2, PixelUI.SEL)
-	b.add_theme_stylebox_override("hover", hov)
-	b.add_theme_stylebox_override("pressed", hov)
-	b.pressed.connect(_on_equip_item.bind(String(c["id"])))
-	var h := HBoxContainer.new()
-	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.anchor_right = 1.0
-	h.add_theme_constant_override("separation", 10)
-	b.add_child(h)
+func _candidate_row(m: Dictionary, slot: String, c: Dictionary) -> Control:
 	var ed: EquipmentDef = c["def"]
-	var xn := (" ×%d" % int(c["count"])) if int(c["count"]) > 1 else ""
-	var nm := PixelUI.label(ed.display_name + xn, 15, PixelUI.WHITE, 3)
-	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(nm)
-	for d in MenuLogic.equip_diff(m, String(c["id"])):
-		var arrow := " ▲" if d["up"] else " ▼"
-		h.add_child(PixelUI.label("%s %s→%s%s" % [d["name"], d["from"], d["to"], arrow], 13, PixelUI.GOOD if d["up"] else PixelUI.BAD, 2))
-	# 讓按鈕高度合理
-	b.custom_minimum_size = Vector2(0, 34)
-	return b
+	var difs := MenuLogic.equip_diff(m, ed.id, slot)
+	var r := PixelUI.row(_on_equip_item.bind(ed.id, slot), false, 60 if difs.size() <= 4 else 84)
+	r[1].add_child(PixelUI.item_icon(ed, 46))
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 0)
+	r[1].add_child(v)
+	v.add_child(PixelUI.label(ed.display_name + (" ×%d" % int(c["count"]) if int(c["count"]) > 1 else ""), 17))
+	v.add_child(PixelUI.diff_line(difs))
+	return r[0]
 
 
 # ---- 技能 ----

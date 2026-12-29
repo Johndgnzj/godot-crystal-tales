@@ -16,3 +16,4 @@ stats = {
 }
 rarity = "uncommon"
 attr_type = "int"
+icon = "res://assets/icons/crystal_focus.png"

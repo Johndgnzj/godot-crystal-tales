@@ -15,3 +15,4 @@ stats = {
 "mp": 3.0
 }
 attr_type = "int"
+icon = "res://assets/icons/cloth_soft_shoes.png"

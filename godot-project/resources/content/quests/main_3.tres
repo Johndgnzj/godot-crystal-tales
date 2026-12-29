@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "偷偷跟去北方礦山"
+hint = "從鎮北口出去就是礦山。"
+done_when = "ch1_step>=6"
+targets = PackedStringArray("NMA")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "跟著亞倫走進礦坑深處"
+hint = "沿坑道一直往裡走。看不懂的別碰，逃掉的別追。"
+done_when = "ch1_step>=7"
+targets = PackedStringArray("NMF")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+text = "回鎮上向公會回報"
+hint = "完成大哥的委託。"
+done_when = "ch1_step>=8"
+targets = PackedStringArray("Town")
+
+[resource]
+script = ExtResource("1")
+id = "main_3"
+title = "礦山的那一天"
+kind = "main"
+summary = "二十年前封閉的礦坑，最近夜裡傳出怪聲。亞倫接下了調查的委託。"
+start_when = "ch1_step>=5"
+done_when = "ch1_step>=8"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])

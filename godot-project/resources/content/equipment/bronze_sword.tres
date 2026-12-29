@@ -14,3 +14,4 @@ stats = {
 "patk": 4.0
 }
 attr_type = "str"
+icon = "res://assets/icons/bronze_sword.png"

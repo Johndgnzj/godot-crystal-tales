@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "向旅店的朵拉打聽"
+hint = "進旅店後選「打聽礦山」。"
+done_when = "rumor_dora>=1"
+targets = PackedStringArray("Town/@dora")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "向鐵匠鋪的唐恩打聽"
+hint = "進鐵匠鋪後選「打聽礦山」。"
+done_when = "rumor_don>=1"
+targets = PackedStringArray("Town/@don")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+text = "向鎮長巴頓打聽"
+hint = "進鎮長家後選「交談」。"
+done_when = "rumor_barton>=1"
+targets = PackedStringArray("Town/@barton")
+
+[resource]
+script = ExtResource("1")
+id = "g_rumor"
+title = "打聽消息"
+kind = "guild"
+giver = "緹娜"
+summary = "礦山到底出了什麼事？鎮上的人多少聽說過一點。"
+start_when = "reg>=1"
+done_when = "fq_rumor>=1"
+parallel = true
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])
+reward_gold = 50
+reward_items = {"hi_potion": 1}
