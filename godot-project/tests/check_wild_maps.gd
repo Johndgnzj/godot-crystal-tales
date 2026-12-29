@@ -46,7 +46,7 @@ func _check(id: String) -> void:
 		if seen.is_empty(): seen = _reachable(player, at)
 		elif not seen.keys().any(func(p): return (p as Vector2).distance_to(at) < STEP): bad.append("落點 %s 與其他落點不相通" % k)
 	for g in goals:
-		if not seen.keys().any(func(p): return ((p - goals[g][0]) as Vector2).abs() <= goals[g][1]): bad.append("走不到 %s" % g)
+		if not seen.keys().any(func(p): return Rect2(goals[g][0], Vector2.ZERO).grow_individual(goals[g][1].x, goals[g][1].y, goals[g][1].x, goals[g][1].y).has_point(p)): bad.append("走不到 %s" % g)
 	_fail += bad.size()
 	print("  [%s] %s（%d 項目標）%s" % ["OK" if bad.is_empty() else "FAIL", id, goals.size(), "、".join(bad)])
 	map.free()

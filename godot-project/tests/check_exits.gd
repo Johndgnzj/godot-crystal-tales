@@ -1,6 +1,7 @@
 extends SceneTree
 ## 逐一核對每個出入口：從該圖的每個落點，用方向鍵實際走進每個出口（途中避開其他出口與門），
 ## 確認到對的地圖、站在對的落點、按住方向鍵不會又被傳走，且兩邊出口互相對應；另查有條件的出口與室內的門。
+## 寶箱與撿取物也逐一走過去按互動鍵，確認真的拿得到。
 ##   godot --headless --fixed-fps 60 --path godot-project -s res://tests/check_exits.gd [-- Town EFA …]
 ## 隨機遭遇與過場關閉。只用自己新增的存檔槽，結束時刪除。
 
@@ -10,6 +11,7 @@ const OPEN := 99      ## 所有有條件的出口都開放的進度
 var _fail := 0
 var _walks := 0
 var _exits := 0
+var _taken := []
 var gs: Node
 var ds: Node
 var sr: Node
@@ -32,7 +34,7 @@ func _run() -> void:
 	if ids.is_empty(): ids = sr.SCENE_PATHS.keys().filter(func(k): return sr.SCENE_PATHS[k].contains("/world/") and k != "CALA")
 	for id in ids: await _check(id)
 	root.get_node("SaveManager").delete_save()
-	print("=== EXITS %s ===（%d 個出口，走了 %d 趟）" % ["OK" if _fail == 0 else "FAIL %d" % _fail, _exits, _walks])
+	print("=== EXITS %s ===（%d 個出口，走了 %d 趟；拿到 %d 個寶箱與撿取物：%s）" % ["OK" if _fail == 0 else "FAIL %d" % _fail, _exits, _walks, _taken.size(), "、".join(_taken)])
 	quit(0 if _fail == 0 else 1)
 
 
@@ -73,6 +75,44 @@ func _check(id: String) -> void:
 			for i in 20: await physics_frame
 			_expect(off < 16.0 and stay and _here(to), "%s 由 %s 走 %s 到 %s.%s（落點差 %.0f，按著 %s 一秒後在 %s）" % [id, s, n, to, at, off, keys, current_scene.scene_id])
 	for d in current_scene.door_list.duplicate(true) if id == "Town" else []: await _door(id, d)
+	await _enter(id, "start")
+	for c in current_scene.chest_list.duplicate(): await _take(id, c.id, func(): return current_scene._find_near_chest().get("id") == c.id, func(): return gs.chest_is_opened(c.id))
+	await _enter(id, "start")
+	for z in _zones_all().filter(func(z): return z.has_method("investigate")).map(func(z): return z.name):
+		await _take(id, z, func(): return current_scene._find_near_pickup() == _zone(z), func(): return not _zone(z).visible)
+
+
+## 由起點走到摸得到的最近位置，按互動鍵，確認拿到了。
+func _take(id: String, what: String, near: Callable, got: Callable) -> void:
+	await _enter(id, "start")
+	var p := _player()
+	var from := p.global_position
+	var prev: Dictionary = _search(from).seen
+	var path := []
+	for at in prev:      # 由近到遠
+		var ok := true      # 走路停下來會差幾像素，四周也要摸得到
+		for d in [Vector2(-6, -6), Vector2(6, -6), Vector2(-6, 6), Vector2(6, 6)]:
+			p.global_position = at + d
+			ok = ok and near.call()
+		if ok: path = [at]; break
+	p.global_position = from
+	if path.is_empty():
+		_expect(false, "%s 走不到 %s" % [id, what])
+		return
+	while path[0] != from: path.push_front(prev[path[0]])
+	await _follow(path, func(): return _player().global_position.distance_to(path[-1]) < 5.0)
+	_hold([])
+	Input.action_press("ui_accept")
+	for i in 4: await process_frame
+	Input.action_release("ui_accept")
+	for i in 4: await process_frame
+	var done: bool = _here(id) and got.call()
+	_expect(done, "%s 走過去拿到 %s" % [id, what])
+	if done: _taken.append(what)
+	for i in 600:
+		if not ds.is_busy(): break
+		ds.advance()
+		await process_frame
 
 
 ## 兩邊互相對應：對面有出口回來，兩端的落點都緊鄰自己那一側的出口。
@@ -125,6 +165,7 @@ func _door(id: String, d: Dictionary) -> void:
 func _enter(id: String, spawn: String) -> void:
 	_hold([])
 	gs.flags["ch1_step"] = OPEN
+	gs.flags["mira2"] = 1      # 鏡草委託進行中，鏡草才會出現
 	gs.result = ""
 	sr.go_to(id, spawn)
 	await process_frame
@@ -146,8 +187,12 @@ func _player() -> CharacterBody2D:
 	return current_scene.get_node("YSort/Player")
 
 
+func _zones_all() -> Array:
+	return current_scene.get_node("Zones").get_children()
+
+
 func _zones() -> Array:
-	return current_scene.get_node("Zones").get_children().filter(func(z): return "to_scene" in z)
+	return _zones_all().filter(func(z): return "to_scene" in z)
 
 
 func _zone(n: String) -> Node:

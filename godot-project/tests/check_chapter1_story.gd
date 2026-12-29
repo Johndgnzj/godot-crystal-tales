@@ -144,7 +144,7 @@ func _path(player: CharacterBody2D, goal: Vector2, half: Vector2) -> Array:
 			if prev.has(to) or player.test_move(Transform2D(0.0, at), d * STEP): continue
 			prev[to] = at
 			queue.append(to)
-	if not (best - goal).abs() <= half: return []
+	if not Rect2(goal - half, half * 2.0).has_point(best): return []
 	var path := [best]
 	while path[0] != from: path.push_front(prev[path[0]])
 	return path

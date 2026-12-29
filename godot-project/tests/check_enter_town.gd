@@ -63,7 +63,7 @@ func _run() -> void:
 	for z in town.get_node("Zones").get_children():
 		var shape: CollisionShape2D = z.get_node("Shape")
 		var half: Vector2 = shape.shape.size / 2.0
-		_expect(seen.any(func(p): return ((p - shape.global_position) as Vector2).abs() < half), "走得進觸發區：%s" % z.name)
+		_expect(seen.any(func(p): return Rect2(shape.global_position - half, half * 2.0).has_point(p)), "走得進觸發區：%s" % z.name)
 
 	town.queue_free()
 	_finish()
