@@ -16,3 +16,4 @@ stats = {
 "pdef": 3.0
 }
 rarity = "rare"
+icon = "res://assets/icons/guardian_pendant.png"

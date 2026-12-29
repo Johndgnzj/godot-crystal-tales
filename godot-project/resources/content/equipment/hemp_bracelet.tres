@@ -13,3 +13,4 @@ sell = 5
 stats = {
 "hp": 5.0
 }
+icon = "res://assets/icons/hemp_bracelet.png"

@@ -13,3 +13,4 @@ sell = 7
 stats = {
 "crit": 1.0
 }
+icon = "res://assets/icons/polished_stone_ring.png"

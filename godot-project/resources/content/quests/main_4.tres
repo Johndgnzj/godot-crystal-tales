@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "和瑪琳談談"
+hint = "她在找你。"
+done_when = "ch1_step>=9"
+targets = PackedStringArray("Town/TriggerJoin")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "到冒險者公會找緹娜登錄"
+hint = "進公會後選「委託」。"
+done_when = "reg>=1"
+targets = PackedStringArray("Town/@tina")
+
+[resource]
+script = ExtResource("1")
+id = "main_4"
+title = "不是一個人"
+kind = "main"
+summary = "總部的支援沒有來。要查清楚礦山發生了什麼，就得自己成為真正的冒險者。"
+start_when = "ch1_step>=8"
+done_when = "reg>=1"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])
+reward_items = {"guild_card": 1}
+reward_equipment = PackedStringArray("adventurer_boots")

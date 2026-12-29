@@ -14,3 +14,4 @@ stats = {
 "crit": 3.0,
 "dodge": 1.0
 }
+icon = "res://assets/icons/hunter_bracer.png"

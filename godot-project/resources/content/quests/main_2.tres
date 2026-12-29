@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "和爸爸漢克說說話"
+hint = "漢克就在路德家附近。"
+done_when = "gotSword==1"
+optional = true
+targets = PackedStringArray("Town/@hank")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "和媽媽瑪莎說說話"
+hint = "瑪莎就在路德家附近。"
+done_when = "gotRing==1"
+optional = true
+targets = PackedStringArray("Town/@martha")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+text = "去吉德的道具店看看"
+hint = "新客有見面禮。"
+done_when = "gotPotion==1"
+optional = true
+targets = PackedStringArray("Town/@gid")
+
+[sub_resource type="Resource" id="s4"]
+script = ExtResource("2")
+text = "跟上往鎮北走的亞倫"
+hint = "準備好了就往鎮北走。拿到的裝備要先在「角色→裝備」換上。"
+done_when = "ch1_step>=5"
+targets = PackedStringArray("Town/TriggerFollow")
+
+[resource]
+script = ExtResource("1")
+id = "main_2"
+title = "不甘心的少年"
+kind = "main"
+summary = "輸給了熊，也看清了自己差多遠。家人嘴上唸著，手上卻在幫忙打點行裝。"
+start_when = "ch1_step>=3"
+done_when = "ch1_step>=5"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4")])

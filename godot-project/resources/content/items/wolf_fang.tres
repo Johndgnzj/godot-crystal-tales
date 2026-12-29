@@ -10,4 +10,6 @@ rarity = "key"
 base_drop_rate = 0.12
 display_name = "狼牙"
 cat = "key"
-effect = "「討伐取證」委託的證物，湊 ×2 交給公會的緹娜。"
+effect = "委託「討伐取證」的證物，湊滿 2 枚交給公會的緹娜。"
+desc = "成年野狼的犬齒，又長又彎，用繩子一穿就是獵人的勳章。"
+source = "東之森深處的野狼身上取得"

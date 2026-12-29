@@ -13,3 +13,4 @@ sell = 7
 stats = {
 "mdef": 1.0
 }
+icon = "res://assets/icons/shell_necklace.png"

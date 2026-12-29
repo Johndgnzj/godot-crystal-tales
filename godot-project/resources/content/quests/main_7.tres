@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "深入礦山最裡面的採礦場"
+hint = "路上把補給用足，深處有強敵。"
+done_when = "ch1_step>=13"
+targets = PackedStringArray("NMF")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "回到芳蕾鎮"
+done_when = "c_s6_report>=1"
+targets = PackedStringArray("Town")
+
+[resource]
+script = ExtResource("1")
+id = "main_7"
+title = "被汙染的真相"
+kind = "main"
+summary = "路通了。失蹤的礦工、亞倫的下落，答案都在礦坑深處。"
+start_when = "ch1_step>=12"
+done_when = "c_s6_report>=1"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])

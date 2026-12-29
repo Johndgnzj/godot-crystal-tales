@@ -32,7 +32,7 @@
 |---|---|
 | [design/屬性戰鬥設計.md](design/屬性戰鬥設計.md) | 四主屬性(str/agi/int/**luck**)→衍生戰鬥數值→三段式攻擊的設計與係數表（對應 BATTLE_FORMULAS v4.0）|
 | [design/武器/](design/武器/杖/description.md) | **各武器類型的部件說明與立繪比例**，一類一目錄（`刀`／`劍`／`錘`／`杖`），每個目錄 `description.md`＋參考圖。部件名稱一律用實物術語；含「角色立繪可完整呈現／戰鬥立繪只強調哪幾項」與長度佔身高比例；`杖`另含莉莉角色＋武器介紹圖 |
-| [design/道具武器設計.md](design/道具武器設計.md) | 道具與武器的**設計原則**（稀有度/8 階曲線；equipment_def.gd / validate_content.py 以此為 schema spec）＋**§三＝道具/裝備圖示規格單一來源**（手繪水彩 64px、路徑、構圖、不可畫進圖裡的東西）。**數值不在此**——以 `equipment/*.tres`＋codex 設定檢視為準 |
+| [design/道具武器設計.md](design/道具武器設計.md) | 道具與武器的**設計原則**（稀有度/8 階曲線；equipment_def.gd / validate_content.py 以此為 schema spec）＋**§三＝道具/裝備圖示規格單一來源**（3D 建模轉像素 128px、路徑、構圖、不可畫進圖裡的東西）。**數值不在此**——以 `equipment/*.tres`＋codex 設定檢視為準 |
 | [design/魔物圖鑑.md](design/魔物圖鑑.md) | 全魔物**總覽**：數值/特性/掉落/出沒地/圖鑑描述＋各地圖遭遇表對照（彙整自 `enemies/*.tres`＋`encounters/*.tres`）|
 | [design/角色立繪規格.md](design/角色立繪規格.md) | 對話/介紹用**高品質立繪**長怎樣（a 頭像／b 半身／c 全身＋敵人設定集/懸賞立繪）|
 | [design/戰鬥畫面規格.md](design/戰鬥畫面規格.md) | **〔主〕3D 戰鬥畫面**：舞台與地貌、鏡頭、單位動作圖格式、操作介面（2026-12-29 起） |

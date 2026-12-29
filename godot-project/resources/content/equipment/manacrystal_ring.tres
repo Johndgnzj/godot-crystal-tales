@@ -14,3 +14,4 @@ stats = {
 "mp": 15.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/manacrystal_ring.png"
