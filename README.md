@@ -15,7 +15,7 @@
 | `CLAUDE.md` | 給開發者/AI agent：目錄結構、Godot 技術選型、程式碼規範、協作總則、權威來源、**文件同步規則** |
 | `docs/` | **文件中樞**：`design/` 長什麼樣、`pipeline/` 怎麼產生、`story/` 世界觀（敘事聖經）、`todo/` 後續優化議題。總索引見 `docs/README.md` |
 | `docs/pipeline/設計員指南.md` | **給遊戲設計員（不需寫程式）**：怎麼加/改角色·道具·武器數值、美術、地圖 |
-| `docs/design/戰鬥畫面規格.md` | 3D 戰鬥畫面：舞台、鏡頭、單位動作圖格式、操作介面 |
+| `docs/design/戰鬥畫面規格.md` | 3D 戰鬥畫面：舞台、鏡頭、單位動作圖格式、介面版型與操作 |
 | `docs/design/戰鬥背景規格.md` ／ `docs/pipeline/戰鬥背景流程.md` | 戰鬥背景的構圖規格與產圖流程；含下方 2/3 可站立地面、腳底承托與驗收清單 |
 | `docs/pipeline/world_object_art/遮擋物件資產架構.md` | 滿版地圖的透明高物件資產架構：`YSort` 遮擋、類型→footprint 歸檔、terrain 單一碰撞真相 |
 | `TASKS/` | 可執行任務清單，核心 CORE-* ＋ 模組 MOD-* |
@@ -28,7 +28,7 @@
 | `reference/gdevelop/` | 原 GDevelop 專案的凍結快照（`build_cq2.py`、`CONTENT.json`、`DEV_開發指南.md`），唯讀 |
 | `MIGRATION_OVERVIEW.md` | 可複用 vs 需重寫的盤點總表 |
 | `godot-project/` | Godot 專案本體（`autoload/` 全域單例、`scenes/` 場景、`scripts/` 模組、`resources/content/` 資料 .tres、`resources/shaders/` 畫面效果 shader、`assets/` 美術、`tests/` 測試）|
-| `tools/` | 開發輔助工具（非遊戲程式）。`map_editor/`：地圖連通維護＋**40×40 地格藍圖** paint 工具（真相＝`assets-source/map/map-def.json`；詞彙＝`terrain_palette.json`），啟動 `python3 tools/map_editor/serve.py`；`hd2d_town_data.py`／`hd2d_wild_data.py`：由地格藍圖產生 3D 地圖資料；`scene_props_sync.py`：把 Godot 編輯器手調過的高物件位置反向寫回 `map-def.json`（`python3 tools/scene_props_sync.py <場景名>` 先預覽、加 `--write` 寫回）；`blueprint_from_image.py`：從已定稿的手繪成圖**逆推** 40×40 藍圖（藍圖機制之前產的圖用），`--full-bleed` 另做滿版化、`--write` 才寫回 map-def；`hd2d_town_data.py`：由 `map-def.json` 產生芳蕾鎮 3D 場景（`scenes/world/hd2d_trial/`）的版面資料；`role_slicer/`：上傳一張全身圖 → 去螢光底＋框頭像(a)/半身(b) → 匯出 `face_/portrait_/menuart_` 到 `assets-source/role/<id>/` 暫存，啟動 `python3 tools/role_slicer/serve.py` |
+| `tools/` | 開發輔助工具（非遊戲程式）。`map_editor/`：地圖連通維護＋**40×40 地格藍圖** paint 工具（真相＝`assets-source/map/map-def.json`；詞彙＝`terrain_palette.json`），啟動 `python3 tools/map_editor/serve.py`；`hd2d_town_data.py`／`hd2d_wild_data.py`：由地格藍圖產生 3D 地圖資料；`scene_props_sync.py`：把 Godot 編輯器手調過的高物件位置反向寫回 `map-def.json`（`python3 tools/scene_props_sync.py <場景名>` 先預覽、加 `--write` 寫回）；`blueprint_from_image.py`：從已定稿的手繪成圖**逆推** 40×40 藍圖（藍圖機制之前產的圖用），`--full-bleed` 另做滿版化、`--write` 才寫回 map-def；`hd2d_town_data.py`：由 `map-def.json` 產生芳蕾鎮 3D 場景（`scenes/world/hd2d_trial/`）的版面資料；`living_portrait/`：把對話立繪拆成會動的圖層（流程見 `docs/pipeline/對話立繪分層流程.md`）；`role_slicer/`：上傳一張全身圖 → 去螢光底＋框頭像(a)/半身(b) → 匯出 `face_/portrait_/menuart_` 到 `assets-source/role/<id>/` 暫存，啟動 `python3 tools/role_slicer/serve.py` |
 
 ## 怎麼開始
 
