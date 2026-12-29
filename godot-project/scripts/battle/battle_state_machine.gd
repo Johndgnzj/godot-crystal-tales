@@ -73,7 +73,8 @@ var story_end: bool = false
 var win_msg: String = ""
 var end_state: String = ""
 
-var win_drops: Array = []    ## 本場掉落的 ItemDef（結算畫面顯示圖示用）
+var win_exp := 0
+var win_note := ""           ## 劇情戰的結語
 
 const SFX_LEAD := 0.2        ## 攻擊音效從起音到最響約 0.2 秒，提前這麼久播，聲音才會落在打中的瞬間
 ## 我方技能的打擊畫面；沒列到的依屬性給魔法或重擊
@@ -879,7 +880,6 @@ func _settle_win() -> void:
 		GameState.inv_add(did, drop_count[did])
 		var item_def: ItemDef = ContentDB.get_item(did)
 		var dnm := item_def.display_name if item_def != null else did
-		if item_def != null: win_drops.append(item_def)
 		drop_names.append(dnm + (" ×" + str(drop_count[did]) if drop_count[did] > 1 else ""))
 	var drop_msg := ""
 	if not drop_names.is_empty():
@@ -896,15 +896,19 @@ func _settle_win() -> void:
 	if enc == "ch2_bear":
 		GameState.flag_set("ch2", 2)
 		GameState.eq_inv.append("swift_boots")
+		win_note = "崩塌的礦道鬆動了……"
 		drop_msg += "\n擊退了狂暴洞熊！獲得『疾風靴』！崩塌的礦道鬆動了……"
 	if enc == "bear_rematch":
 		GameState.inv_add("fire_honey", 1)
 		GameState.flag_set("got_honey", 1)
+		win_note = "這次，我沒有逃。"
 		drop_msg += "\n這次，我沒有逃。老樹上的『烈火蜂蜜』到手了！"
 	if enc == "necro":
 		GameState.flag_set("marin_curse", 1)
+		win_note = "瑪琳的手腕，浮現出一圈黑色咒印。"
 		drop_msg += "\n擊退了死靈術士……但瑪琳的手腕，浮現出一圈黑色咒印。"
 
+	win_exp = each
 	win_msg = ("每人獲得 " if members.size() > 1 else "獲得 ") + str(each) + " 經驗值 · " + str(gold) + " 金幣" + drop_msg
 	if not gain.is_empty():
 		win_msg += "\n" + "\n".join(PackedStringArray(gain))

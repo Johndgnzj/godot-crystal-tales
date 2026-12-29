@@ -40,13 +40,16 @@ var _talk_queue: Array = []         # 交談接力剩餘主人（talkRest）
 var _rows: Array[Button] = []        # 指令按鈕，導覽時只更新外框
 var _img_rect := Rect2()            # 室內大圖實際顯示矩形（供立繪錨定）
 var _accept_release_needed := false
-var _in_3d := false                 # 有 3D 室內時不用室內圖與立繪（屋主站在場景裡）
+var _in_3d := false                 # 有 3D 室內時不用室內圖
+var _live: LivingPortrait            # 有拆圖層的角色改用會動的立繪
 
 
 func _ready() -> void:
 	add_to_group("cq_interior")
 	_root.visible = false
 	DialogueSystem.dialogue_ended.connect(_on_dialogue_ended)
+	DialogueSystem.dialogue_line_changed.connect(func(who: String, text: String) -> void:
+		if _live and PortraitMap.portrait_id(who) in _owner_ids: _live.talk(text))
 
 
 func is_open() -> bool:
@@ -66,7 +69,8 @@ func open(door: Dictionary) -> void:
 	_in_3d = view != null and view.open_room(str(door.get("key", "")), _owner_ids)
 	$Root/Backdrop.visible = not _in_3d
 	_bg.visible = not _in_3d
-	if not _in_3d: _load_bg(str(door.get("key", "")))
+	if _in_3d: _img_rect = Rect2(Vector2.ZERO, _view_size())
+	else: _load_bg(str(door.get("key", "")))
 	_set_portrait(_owner_ids[0] if _owner_ids.size() > 0 else "")
 	_rebuild_menu()
 	_active = true
@@ -178,7 +182,10 @@ func _load_bg(key: String) -> void:
 
 ## 主人立繪：高＝室內圖高×0.82，等比換寬，錨室內框右下（build_cq2.py setIntArt L1569-1573）。
 func _set_portrait(id: String) -> void:
-	if id == "" or _in_3d:
+	if _live:
+		_live.queue_free()
+		_live = null
+	if id == "":
 		_portrait.visible = false
 		return
 	var path := "%s/portrait_%s.png" % [PORTRAIT_DIR, id]
@@ -198,7 +205,12 @@ func _set_portrait(id: String) -> void:
 		_img_rect.position.y + _img_rect.size.y - ph
 	)
 	_portrait.size = Vector2(pw, ph)
-	_portrait.visible = true
+	_live = LivingPortrait.make(id)
+	_portrait.visible = _live == null
+	if _live:
+		_portrait.add_sibling(_live)
+		_live.position = _portrait.position
+		_live.size = _portrait.size
 
 
 func _rebuild_menu() -> void:
