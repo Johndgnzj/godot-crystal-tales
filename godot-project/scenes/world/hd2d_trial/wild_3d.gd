@@ -7,13 +7,14 @@ const TILE := 12.0              ## 植被分區邊長：鏡頭外的整區不畫
 ## 主題：草地貼圖、路面貼圖、燈光範本、環境光、日光、曝光、霧色、角色明暗、日光色、隊伍提燈亮度
 const THEMES := {
 	"forest": ["forest", "cobble", "forest", .95, .80, .74, "8fae8c", .62, "ffe9c0", 0.0],
-	"depths": ["forest", "path", "forest", .98, .50, .66, "4f7d84", .56, "9fd0e6", 0.0],
+	"depths": ["forest", "path", "forest", 1.10, .62, .74, "5d8c8c", .60, "c4e0e2", .9],
 	"road": ["grass", "path", "coast", 1.0, .74, .72, "a6dcec", .66, "fff0d2", 0.0],
 	"mine": ["gravel", "minefloor", "overcast", .74, .46, .80, "4b5361", .60, "ffdcb0", .5],
 	"cave": ["gravel", "minefloor", "cavern", .95, .22, .84, "20242f", .58, "9fb4ff", 1.7],
 }
 const LAMPS := {"lamp": ["ffb56a", 2.2, 6.5], "fire": ["ff9a4a", 2.4, 6.0], "blue": ["58b4ff", 1.7, 4.5], "dark": ["b070ff", 2.2, 6.0]}
 const CARDS := {"tuft0": Vector2(.8, .6), "tuft1": Vector2(.8, .6), "tuft2": Vector2(.8, .6), "tuft3": Vector2(.85, .62), "tuft4": Vector2(.85, .62), "tuft5": Vector2(.85, .62), "fern": Vector2(1.2, .87)}
+const FLAT := ["rail", "mine_planks", "ritual"]     ## 貼地的東西，走過時不淡出
 
 var theme: Array
 var lantern: OmniLight3D       ## 礦坑裡隊伍提的燈
@@ -52,6 +53,7 @@ func _build_ground() -> void:
 	m.shader = load(DIR + "ground.gdshader")
 	m.set_shader_parameter("grass", _own(theme[0]))
 	m.set_shader_parameter("path", _own(theme[1]))
+	if theme[1] == "minefloor": m.set_shader_parameter("span", 7.0)
 	m.set_shader_parameter("mask", ImageTexture.create_from_image(img))
 	var n: int = map.level.size()
 	# 切成 5 公尺小塊：Compatibility 每個物件最多受 8 盞燈影響
@@ -104,7 +106,7 @@ func _build_scatter(id: String, items: Array) -> void:
 			if tree: mat = _mat(_load_tex(DIR + "trees/%s.png" % ("pine" if id.begins_with("pine") else "oak")), Color.WHITE, 0.0, .0 if id.begins_with("dead") or id.begins_with("old") else .008)
 			else:
 				var kind := String(mi.name)
-				mat = _mat(_load_tex(DIR + "buildings/tex/%s.png" % kind), Color.WHITE, 1.0 if kind == "lit" else 0.0)
+				mat = _mat(_load_tex(DIR + "buildings/tex/%s.png" % kind), Color.WHITE, 1.0 if kind == "lit" else 0.0, 0.0, not id in FLAT)
 				if kind == "crystal": mat.set_shader_parameter("self_lit", .9)
 			parts.append([mi.mesh, mat])
 		root.free()
@@ -124,7 +126,7 @@ func _set_mood() -> void:
 	sun.light_energy = theme[4]
 	sun.light_color = Color(theme[8])
 	if map.theme == "depths":      # 東之森深處：偏冷、霧重
-		rig.env.ambient_light_color = Color("86a9c4")
+		rig.env.ambient_light_color = Color("a4bcc0")
 		rig.env.fog_density *= 2.2
 	rig.env.tonemap_exposure = theme[5]
 	rig.env.fog_light_color = Color(theme[6])

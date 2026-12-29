@@ -37,12 +37,12 @@ PROPS = {
     'EFG': [('fence_old_0', 9.4, 17.8), ('fence_old_1', 11.0, 17.9), ('fence_old_0', 27.4, 18.3), ('log_1', 32.4, 21.6, 15), ('stump_0', 15.6, 18.7), ('boulder_1', 5.4, 21.7)],
     'EFH': [('log_0', 17.7, 20.6, 60), ('stump_0', 23.6, 20.4), ('boulder_1', 17.6, 11.4), ('mushrooms', 21.6, 9.6), ('fence_old_1', 21.4, 27.6)],
     'EFI': [('old_tree', 19.9, 9.4), ('menhir_0', 14.4, 11.4), ('menhir_2', 25.4, 11.4), ('menhir_1', 16.6, 17.6), ('menhir_1', 23.2, 17.6), ('honeycomb', 20.9, 10.4), ('log_1', 11.0, 14.8, 10), ('stump_0', 28.0, 13.4), ('mushrooms', 21.8, 12.7), ('mushrooms', 17.6, 12.5)],
-    'NMA': [('mine_platform', 14.4, 11.6), ('mine_shed', 24.4, 13.1), ('mine_cart', 12.0, 19.4, 80), ('ore_pile', 10.6, 21.4), ('mine_portal', 34.0, 18.2), ('rail', (34.0, 18.3), (34.0, 20.4), (32.6, 22.4), (29.6, 23.4), (26.0, 23.6)), ('mine_cart', 27.2, 23.5, 85), ('crates', 25.2, 25.4), ('stairs', 21.0, 28.4), ('ore_pile', 22.6, 14.0, 0, .7)],
-    'NMB': [('mine_portal', 20.0, 3.2), ('rail', (20.0, 3.4), (20.0, 15.4)), ('mine_cart', 20.0, 13.8), ('strut_side', 36.4, 20.9), ('rail', (30.2, 27.2), (28.6, 25.0), (28.4, 22.6)), ('ore_pile', 14.4, 14.2), ('crates', 28.8, 15.8), ('stalagmite_0', 12.8, 24.4), ('mine_platform', 14.2, 28.6, 0, .9), ('strut', 5.5, 26.0, 0, 1.0)],
-    'NMC': [('mine_portal', 20.4, 3.0), ('mine_platform', 26.2, 15.6), ('ore_pile', 24.0, 14.7), ('rail', (24.6, 23.2), (27.4, 22.4)), ('rail', (8.6, 26.0), (11.0, 28.4), (14.2, 29.6)), ('mine_cart', 11.6, 28.6, 60), ('crates', 12.6, 13.6), ('strut_side', 4.4, 20.4), ('bones', 30.6, 25.2), ('stalagmite_1', 31.0, 21.3), ('crystal_blue', 24.6, 28.4, 0, .7)],
-    'NMD': [('mine_portal', 19.5, 7.4, 0, .85), ('mine_cart', 9.0, 14.8, 10), ('rail', (6.0, 25.6), (7.2, 28.2)), ('mine_shed', 28.8, 11.8, 0, .85), ('strut_side', 36.6, 20.9), ('strut', 18.4, 36.0), ('stalagmite_0', 22.8, 15.2), ('bones', 17.0, 17.4), ('ore_pile', 7.0, 19.0), ('crystal_blue', 17.4, 22.4, 0, .9), ('crystal_blue', 36.6, 13.4, 0, .7), ('stalagmite_1', 12.6, 26.6)],
-    'NME': [('strut_side', 3.8, 20.8), ('strut_side', 36.6, 20.8), ('strut', 20.0, 36.6), ('rail', (12.6, 11.4), (12.4, 14.4)), ('mine_cart', 12.5, 12.8), ('crystal_blue', 20.4, 7.4, 0, 1.1), ('crystal_dark', 26.6, 12.6, 0, .8), ('bones', 22.4, 25.4), ('stalagmite_0', 8.4, 23.2), ('crystal_blue', 11.6, 29.4, 0, .8), ('stalagmite_1', 32.6, 25.6), ('crystal_dark', 28.0, 28.6, 0, .9)],
-    'NMF': [('dark_altar', 20.0, 9.4), ('crystal_dark', 14.6, 9.0, 0, 1.3), ('crystal_dark', 25.8, 9.2, 0, 1.2), ('crystal_dark', 9.4, 14.6, 0, .9), ('crystal_dark', 31.6, 16.8, 0, 1.1), ('bones', 12.4, 13.4), ('bones', 27.6, 14.6), ('bones', 16.0, 27.0), ('crystal_blue', 9.2, 25.4), ('stalagmite_0', 30.2, 24.6), ('stalagmite_1', 12.4, 29.0), ('strut_side', 3.6, 21.0), ('mine_cart', 27.6, 27.6, 40)],
+    'NMA': [('mine_platform', 14.4, 11.6), ('mine_shed', 24.4, 13.1), ('mine_cart', 12.0, 19.4, 80), ('ore_pile', 10.6, 21.4), ('mine_portal', 34.0, 18.2), ('rail', (34.0, 18.3), (33.8, 20.4), (31.0, 22.7), (26.0, 23.5), (20.0, 22.9), (14.6, 21.2), (11.2, 19.4)), ('mine_planks', 17.6, 26.0, 12), ('mine_tools', 27.0, 14.6), ('mine_planks', 22.0, 16.6, -70), ('mine_cart', 27.2, 23.5, 85), ('crates', 25.2, 25.4), ('stairs', 21.0, 28.4), ('ore_pile', 22.6, 14.0, 0, .7)],
+    'NMB': [('mine_portal', 20.0, 3.2), ('rail', (20.0, 3.4), (20.0, 13.6), (20.6, 18.0), (23.4, 20.7), (28.0, 20.9), (39.6, 20.9)), ('mine_planks', 15.6, 21.6, 8), ('mine_tools', 11.4, 17.2), ('mine_planks', 24.0, 27.0, -30), ('mine_cart', 20.0, 13.8), ('strut_side', 36.4, 20.9), ('rail', (30.2, 27.2), (28.6, 25.0), (28.4, 22.6)), ('ore_pile', 14.4, 14.2), ('crates', 28.8, 15.8), ('stalagmite_0', 12.8, 24.4), ('mine_platform', 14.2, 28.6, 0, .9), ('strut', 5.5, 26.0, 0, 1.0)],
+    'NMC': [('mine_portal', 20.4, 3.0), ('mine_platform', 26.2, 15.6), ('ore_pile', 24.0, 14.7), ('rail', (0.4, 20.7), (9.0, 20.7), (15.0, 21.2), (19.2, 19.0), (20.4, 14.6), (20.4, 3.3)), ('mine_planks', 24.6, 18.8, 20), ('mine_planks', 16.4, 27.4, -10), ('mine_tools', 26.6, 24.8), ('rail', (8.6, 26.0), (11.0, 28.4), (14.2, 29.6)), ('mine_cart', 11.6, 28.6, 60), ('crates', 12.6, 13.6), ('strut_side', 4.4, 20.4), ('bones', 30.6, 25.2), ('stalagmite_1', 31.0, 21.3), ('crystal_blue', 24.6, 28.4, 0, .7)],
+    'NMD': [('mine_portal', 19.5, 7.4, 0, .85), ('mine_cart', 9.0, 14.8, 10), ('rail', (6.0, 25.6), (7.2, 28.2)), ('rail', (18.6, 39.4), (18.6, 30.0), (19.6, 25.0), (22.0, 20.6)), ('mine_planks', 23.4, 24.0, 14), ('mine_tools', 24.6, 19.2), ('mine_shed', 28.8, 11.8, 0, .85), ('strut_side', 36.6, 20.9), ('strut', 18.4, 36.0), ('stalagmite_0', 22.8, 15.2), ('bones', 17.0, 17.4), ('ore_pile', 7.0, 19.0), ('crystal_blue', 17.4, 22.4, 0, .9), ('crystal_blue', 36.6, 13.4, 0, .7), ('stalagmite_1', 12.6, 26.6)],
+    'NME': [('strut_side', 3.8, 20.8), ('strut_side', 36.6, 20.8), ('strut', 20.0, 36.6), ('rail', (12.6, 11.4), (12.4, 14.4)), ('rail', (0.4, 19.6), (8.0, 19.6), (18.6, 19.4)), ('mine_cart', 17.6, 19.4, 90), ('mine_planks', 10.4, 22.0, 6), ('mine_tools', 5.8, 18.4), ('mine_cart', 12.5, 12.8), ('crystal_blue', 20.4, 7.4, 0, 1.1), ('crystal_dark', 26.6, 12.6, 0, .8), ('bones', 22.4, 25.4), ('stalagmite_0', 8.4, 23.2), ('crystal_blue', 11.6, 29.4, 0, .8), ('stalagmite_1', 32.6, 25.6), ('crystal_dark', 28.0, 28.6, 0, .9)],
+    'NMF': [('dark_altar', 20.0, 9.4), ('ritual', 20.0, 14.4), ('rail', (0.4, 19.6), (7.0, 19.8), (11.4, 21.4)), ('mine_planks', 13.6, 23.0, 24), ('mine_tools', 6.8, 18.2), ('crystal_dark', 14.6, 9.0, 0, 1.3), ('crystal_dark', 25.8, 9.2, 0, 1.2), ('crystal_dark', 9.4, 14.6, 0, .9), ('crystal_dark', 31.6, 16.8, 0, 1.1), ('bones', 12.4, 13.4), ('bones', 27.6, 14.6), ('bones', 16.0, 27.0), ('crystal_blue', 9.2, 25.4), ('stalagmite_0', 30.2, 24.6), ('stalagmite_1', 12.4, 29.0), ('strut_side', 3.6, 21.0), ('mine_cart', 27.6, 27.6, 40)],
     'EFDA': [('menhir_1', 5.2, 18.4), ('menhir_0', 8.0, 21.8), ('dead_0', 27.0, 17.6)],
     'EFDB': [('dead_1', 18.0, 17.0), ('log_0', 24.0, 22.0, 15), ('mushrooms', 16.6, 21.6)],
     'EFDC': [('waystone', 20.0, 18.0, 0, .9), ('dead_0', 25.0, 17.6), ('stump_0', 15.0, 21.6)],
@@ -65,6 +65,17 @@ SPOTS = {'EFA': [(12.7, 12.5), (28.5, 20.5)], 'EFB': [(22.6, 6.5)], 'EFC': [(21.
          'EFH': [(23.5, 19.5)], 'EFI': [(20.0, 15.3)], 'NMA': [(30.5, 13.5)], 'NMC': [(10.5, 16.5), (31.5, 24.5)], 'NMD': [(29.5, 25.5)], 'NME': [(12.5, 11.5)], 'EFDM': [(27.5, 17.5)]}
 TREES = {'forest': ('pine', 'pine', 'oak'), 'depths': ('pine', 'pine', 'pine', 'oak', 'dead'), 'road': ('oak', 'oak', 'pine')}
 TUFTS = {'forest': ('tuft0', 'tuft0', 'tuft3', 'tuft4', 'tuft1', 'tuft5'), 'depths': ('tuft3', 'tuft3', 'tuft3', 'tuft4'), 'road': ('tuft0', 'tuft0', 'tuft1', 'tuft2', 'tuft4')}
+
+
+def curve(pts):
+    """折線轉成平滑曲線，每公尺取一點（鋪軌用）。"""
+    P, fine = [pts[0], *pts, pts[-1]], []
+    for a, b, c, d in zip(P, P[1:], P[2:], P[3:]):
+        for k in range(40):
+            t = k / 40; fine.append(tuple(.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3) for i in (0, 1)))
+    out = [fine[0]]
+    for q in fine: out += [q] if math.dist(q, out[-1]) >= 1 else []
+    return out
 
 
 def build(region, key, sid):
@@ -122,7 +133,7 @@ def build(region, key, sid):
     put = lambda m, x, z, r=0.0, s=1.0, h=None, t=1.0, y=None: S.setdefault(m, []).append([round(v, 3) for v in (x, H(x, z) if y is None else y, z, r, s, s if h is None else h, t)])
     marks = PROPS.get(sid, [])
     spots = SPOTS.get(sid, [])               # 寶箱、採集點、事件魔物：周圍留空
-    clear = [(p[1], p[2]) for p in marks if p[0] != 'rail'] + [(x, z + b) for x, z in spots for b in (0, 1.3)] + [(x + a, z + 1.0) for x, z in spots for a in (-1.4, 1.4)]
+    clear = [(p[1], p[2]) for p in marks if p[0] not in ('rail', 'ritual')] + [(x, z + b) for x, z in spots for b in (0, 1.3)] + [(x + a, z + 1.0) for x, z in spots for a in (-1.4, 1.4)]
     free = lambda x, z, r: all((x - a) ** 2 + (z - b) ** 2 > r * r for a, b in clear)
     # 石壁
     for (x, z), v in level.items():
@@ -147,9 +158,9 @@ def build(region, key, sid):
         if d == 0:
             if theme == 'mine':
                 if min(far.get((x + a, z + b), 1) for a in (-1, 0, 1) for b in (-1, 0, 1)) == 0 and any(far.get((x + a, z + b), 0) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) and R.random() < .5:
-                    put('boulder_1' if R.random() < .3 else 'pebble', x + R.random(), z + R.random(), R.random() * 6.28, R.uniform(.25, .5), None, .62) if 0 <= x < N and 0 <= z < N else None
+                    put(R.choice(('rubble_0', 'rubble_1', 'pebble', 'pebble')), x + R.random(), z + R.random(), R.random() * 6.28, R.uniform(.35, .75), None, R.uniform(.6, .8)) if 0 <= x < N and 0 <= z < N else None
                 elif 0 <= x < N and 0 <= z < N and noise(x + 5, z, 3.0) > .60 and R.random() < .55:   # 場中央的碎石堆
-                    put(R.choice(('pebble', 'pebble', 'boulder_1')), x + R.random(), z + R.random(), R.random() * 6.28, R.uniform(.18, .42), None, R.uniform(.55, .8))
+                    put(R.choice(('pebble', 'pebble', 'rubble_1')), x + R.random(), z + R.random(), R.random() * 6.28, R.uniform(.18, .42), None, R.uniform(.6, .85))
                 continue
             edge = any(far.get((x + a, z + b), 0) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             if c == 'g':
@@ -193,10 +204,9 @@ def build(region, key, sid):
     # 地標
     for p in marks:
         if p[0] == 'rail':
-            pts = p[1:]
+            pts = curve(p[1:])
             for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
-                L = math.hypot(x1 - x0, z1 - z0); n = max(1, round(L)); a = math.atan2(x1 - x0, z1 - z0)
-                for i in range(n): f = (i + .5) / n; put('rail', x0 + (x1 - x0) * f, z0 + (z1 - z0) * f, a, 1.04)
+                put('rail', (x0 + x1) / 2, (z0 + z1) / 2, math.atan2(x1 - x0, z1 - z0), 1.05)
             continue
         m, x, z, rot, s = (*p, *((0, 1.0)[len(p) - 3:]))
         if m in ('strut', 'strut_side'): put('mine_strut', x, z, math.pi / 2 if m == 'strut_side' else 0, 1.9 if m == 'strut' else 1.7, 1.25); continue
