@@ -85,6 +85,7 @@ func _process(_delta: float) -> void:
 		return
 	if _accept_release_needed and not Input.is_action_pressed("ui_accept"):
 		_accept_release_needed = false
+	_menu.visible = not DialogueSystem.is_busy()   # 選單與對話框重疊，會擋住點畫面推進對話
 	# 對話進行中／商店或隊伍選單開啟時，本選單停手（對應原始碼 !st.dlg&&!st.cut&&!st.menu&&!st.shop）。
 	if DialogueSystem.is_busy() or _shop_open() or _menu_open():
 		return
