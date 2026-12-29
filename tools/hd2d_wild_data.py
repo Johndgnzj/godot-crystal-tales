@@ -7,7 +7,7 @@
 
 地形字元：g 草地、d 路面（可走）；f 森林、^ 岩壁、~ 水（不可走）；B 橋（可走）。
 """
-import json, math, random, sys
+import json, math, random, re, sys
 from collections import deque
 from pathlib import Path
 
@@ -78,8 +78,27 @@ def curve(pts):
     return out
 
 
+def roads_out(T, sid):
+    """森林的出口在圖內 2～4 公尺處：把路接到出口，再往外鋪到圖外（只影響畫面，能走的範圍不變）。"""
+    T = [list(r) for r in T]
+    f = ROOT / f'godot-project/scenes/world/painted/{sid[:-1].lower()}_{sid[-1].lower()}.tscn'
+    for m in re.finditer(r'position = Vector2\(([\d.]+), ([\d.]+)\)\nscript = [^\n]+\nto_scene', f.read_text()):
+        x, z = (float(v) / 32 for v in m.groups())
+        d, dx, dz = min((x, -1, 0), (N - x, 1, 0), (z, 0, -1), (N - z, 0, 1))
+        a = round(z if dx else x)
+        pair = lambda k: [(k, a - 1), (k, a)] if dx else [(a - 1, k), (a, k)]
+        k = int(x if dx else z); step = dx or dz
+        for i in range(k, N if step > 0 else -1, step):
+            for c, r in pair(i): T[r][c] = 'd'
+        for i in range(k - step, k - 9 * step, -step):
+            if any(T[r][c] == 'd' for c, r in pair(i)): break
+            for c, r in pair(i): T[r][c] = 'd' if T[r][c] == 'g' else T[r][c]
+    return [''.join(r) for r in T]
+
+
 def build(region, key, sid):
-    T, theme = DEF[region]['maps'][key]['terrain'], THEME[region]
+    T0, theme = DEF[region]['maps'][key]['terrain'], THEME[region]
+    T = roads_out(T0, sid) if theme == 'forest' else T0
     R = random.Random(sid)
     at = lambda x, z: T[min(N - 1, max(0, z))][min(N - 1, max(0, x))]
     walk = lambda x, z: at(x, z) in 'gdB'
@@ -143,7 +162,7 @@ def build(region, key, sid):
                 cx, cz = x + .5 + a * .5, z + .5 + b * .5
                 put(f'ledge_{R.randrange(4)}', cx, cz, math.radians(rot), 1.08, 1.0, R.uniform(.84, 1.06), y)
                 if y == v - 1 and R.random() < .75: put(R.choice(TUFTS[theme]), cx + R.uniform(-.4, .4) * (a == 0) - a * .12, cz + R.uniform(-.4, .4) * (b == 0) - b * .12, 0, R.uniform(.7, 1.05), None, R.uniform(.7, 1), v - .02)
-    solids, blocked = [], lambda x, z: not walk(x, z)
+    solids, blocked = [], lambda x, z: T0[z][x] not in 'gdB'
     for z in range(N):
         x = 0
         while x < N:
@@ -211,7 +230,7 @@ def build(region, key, sid):
         m, x, z, rot, s = (*p, *((0, 1.0)[len(p) - 3:]))
         if m in ('strut', 'strut_side'): put('mine_strut', x, z, math.pi / 2 if m == 'strut_side' else 0, 1.9 if m == 'strut' else 1.7, 1.25); continue
         if m == 'stairs':
-            for i in range(17): put('step_slab', x, z + i * .5, 0, 1.0, 1.0, R.uniform(.7, .9))
+            for i in range(17): put('step_slab', x, z + i * .5, math.pi * (i % 2), 1.0, 1.0, R.uniform(.7, .9))
             continue
         put(m, x, z, math.radians(rot), s)
         if m in ('campfire', 'crystal_blue', 'crystal_dark', 'dark_altar', 'honeycomb'): lights.append([x, {'campfire': .7, 'dark_altar': 1.8}.get(m, 1.0), z, {'campfire': 'fire', 'honeycomb': 'fire', 'crystal_blue': 'blue'}.get(m, 'dark')])
