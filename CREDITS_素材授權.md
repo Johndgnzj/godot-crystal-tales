@@ -40,6 +40,12 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - 授權：CC-BY-SA 3.0 / GPL 3.0 雙授權——發佈時需標註作者，衍生美術需以相同授權分享
 - 使用範圍：草地（含變體/花）、土路九宮格過渡與內角、素土、石板廣場、長草、大樹（橡樹/松樹）
 
+## 字型（Noto Sans TC，2026-12-28 新增）
+- 檔案：`godot-project/assets/fonts/NotoSansTC-Regular.otf`（v2.004，5,683,368 bytes，未修改）
+- 來源：Google／Adobe 官方 https://github.com/notofonts/noto-cjk `Sans/SubsetOTF/TC/NotoSansTC-Regular.otf`
+- 授權：SIL Open Font License 1.1，全文見同目錄 `NotoSansTC-LICENSE.txt`——可商用、可隨遊戲散布，散布時要附授權文字；不得單獨販售字型
+- 使用範圍：全遊戲介面與對話（`resources/ui_theme.tres`、標題提示、專案預設字型）
+
 ## 森林地面與植被（anokolisa「Pixel Crawler - Free Pack」，2026-07-13 新增）
 - 來源：itch.io 作者 **Anokolisa**「Pixel Crawler - Free Pack」（免費版），已存於 `tools/anokolisa/`
   （https://anokolisa.itch.io/free-pixel-art-asset-pack-topdown-tileset-rpg-16x16-sprites ）

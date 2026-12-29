@@ -8,7 +8,7 @@ extends RefCounted
 ## 避免每頁各自寫死顏色/StyleBox（比照 menu_panel.gd 程序化建列的既有作法）。
 ##
 ## 色票對齊設計稿（見計畫 Context）；面板一律用 StyleBoxFlat（panel.png 是 78-byte 佔位檔，不可依賴）。
-## 字型沿用 ui_theme.tres 的 CJK SystemFont，靠 outline_size 營造像素描邊感（設計稿的 DotGothic16／
+## 字型沿用 ui_theme.tres 內建的 Noto Sans TC，靠 outline_size 營造像素描邊感（設計稿的 DotGothic16／
 ## Press Start 2P 未內建、環境無法下載，為已知偏差）。
 
 # --- 色票（設計稿 tokens）---
