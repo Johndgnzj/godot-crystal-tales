@@ -37,5 +37,10 @@ mix('slash', .50, (sword, 1.8), (low, .7), (body, .7))
 mix('stab', .28, (load(D / 'hit_stab_b.wav'), 1.4), (load(D / 'hit_stab_a.wav'), .5), (low, .4))
 mix('blunt', .34, (blunt, .8), (low, .5), (body, 1.3))
 mix('heavy_sword', .85, (band(load(SFX / 'att_sword.mp3', .18), 700), 3.0), (band(load(SFX / 'att_sword_skill.mp3', .28), 1500), .8), (low, .9), (body, .8))
-club = band(drive(load(D / 'club_hit_a.wav'), 5), 110)
-mix('heavy_blunt', .32, (club, 1.2), (band(drive(load(D / 'club_hit_c.wav'), 3), 400), .6), (low, .35))   # 木棒：短而實，不留低頻尾音
+def dry(x, hold, fall):                        # 收成單聲道，hold 秒後每 fall 秒降 20 dB：去掉回音與空間感
+    t = np.arange(len(x)) / SR
+    return x.mean(1, keepdims=True).repeat(2, 1) * 10 ** (-np.maximum(t - hold, 0) / fall)[:, None]
+
+# 木棒：club_hit_b 只有一下、最乾（a 在 35 ms 有第二下，聽起來像回音）；它的超低頻像岩石，濾掉後改墊 low_punch
+club = dry(band(drive(load(D / 'club_hit_b.wav'), 2), 250), .02, .06)
+mix('heavy_blunt', .28, (club / abs(club).max(), 1.0), (dry(low, .06, .12), .7), (dry(body, .05, .1), 1.0))
