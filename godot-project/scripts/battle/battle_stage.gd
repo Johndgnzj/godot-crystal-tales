@@ -40,6 +40,7 @@ var focus_to := AIM
 var zoom := .86
 var zoom_to := 1.0
 var shake := 0.0
+var kick := Vector3.ZERO           ## 命中時鏡頭被力道推一下
 
 
 func setup(enc: String, heroes: Array, foes: Array) -> void:
@@ -317,19 +318,32 @@ func _haze(color: Color, shaft: bool) -> void:
 # --- 鏡頭 ----------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	delta /= Engine.time_scale             # 停格時鏡頭照樣震動
 	clock += delta
 	_move_camera(delta)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+## 命中停格：整個畫面幾乎靜止 time 秒（真實時間）。
+func freeze(time: float) -> void:
+	Engine.time_scale = .04
+	await get_tree().create_timer(time, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 
 func _move_camera(delta: float) -> void:
 	focus = focus.lerp(focus_to, 1.0 - exp(-5.0 * delta))
 	zoom = lerpf(zoom, zoom_to, 1.0 - exp(-4.0 * delta))
-	shake = maxf(0.0, shake - delta * .9)
+	shake = maxf(0.0, shake - delta * 1.6)
+	kick = kick.lerp(Vector3.ZERO, 1.0 - exp(-14.0 * delta))
 	var view := get_viewport().get_visible_rect().size
 	# 比 16:9 窄的平板：拉遠到左右範圍不變
 	var far := DIST * maxf(1.0, 16.0 / 9.0 / (view.x / view.y))
 	var sway := Vector3(sin(clock * .35) * .07, sin(clock * .5) * .03, 0)
-	var jolt := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * .22
+	var jolt := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * shake * .22 + kick
 	cam.position = focus + sway + jolt + Vector3(0, sin(BattleUnit.PITCH), cos(BattleUnit.PITCH)) * far / zoom
 	rig.focus([position], 1.5, false, delta, 10.0)
 
@@ -391,7 +405,7 @@ func burst(at: Vector3, color: Color, amount := 18, speed := 3.0, gravity := 7.0
 
 
 ## 一片特效面：kind 見 battle_fx.gdshader。
-func card(at: Vector3, kind: int, size: Vector2, color: Color, time: float, turn := 0.0, side := 1.0) -> void:
+func card(at: Vector3, kind: int, size: Vector2, color: Color, time: float, turn := 0.0, side := 1.0, from := 0.0) -> void:
 	var q := QuadMesh.new()
 	q.size = size
 	var m := ShaderMaterial.new()
@@ -405,11 +419,11 @@ func card(at: Vector3, kind: int, size: Vector2, color: Color, time: float, turn
 	mi.mesh = q
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = at + Vector3(0, 0, .5)
+	mi.position = at + Vector3(0, sin(BattleUnit.PITCH), cos(BattleUnit.PITCH)) * .5    # 沿視線往前，畫面上不偏移
 	mi.rotation = Vector3(-BattleUnit.PITCH, 0, turn)
 	add_child(mi)
 	var t := create_tween()
-	t.tween_method(func(v: float): m.set_shader_parameter("t", v), 0.0, 1.0, time)
+	t.tween_method(func(v: float): m.set_shader_parameter("t", v), from, 1.0, time)
 	t.tween_callback(mi.queue_free)
 
 
@@ -426,34 +440,39 @@ func flash_light(at: Vector3, color: Color, energy := 3.0, time := .35) -> void:
 
 
 ## 打中的畫面效果。kind：slash／stab／claw／blunt／burst／magic／heal。
-func hit(b: BattleUnit, kind: String, crit := false) -> void:
+func hit(b: BattleUnit, kind: String, crit := false, by: BattleUnit = null) -> void:
+	var blade: Variant = by.blade_tip(by.anim) if by else null
 	var at := b.chest()
+	if blade != null: at.y = clampf(by.at_height(blade.y).y, b.at_height(b.top * .3).y, b.at_height(b.top * .75).y)      # 落在刀砍到的高度
 	var left := 1.0 if b.data.side == "hero" else -1.0       # 力道往哪邊去
 	var big := 1.35 if crit else 1.0
 	var swing := at + Vector3(-left * .62, 0, 0)            # 弧光的圓心在出手的人那邊，刀路才會劃過目標
 	match kind:
 		"slash":
-			card(swing, 0, Vector2(2.2, 2.2) * big, Color("ffd98a"), .30, 0.0, -left)
+			if blade == null: card(swing, 0, Vector2(2.2, 2.2) * big, Color("ffd98a"), .30, 0.0, -left)
+			else: _cut(at, left, 1.0 * big, Color("ffe2a0"))
 			burst(at, Color("fff0c0"), 16)
 			flash_light(at, Color("ffe0a0"))
 		"slash_all":
-			card(swing, 0, Vector2(2.6, 1.3) * big, Color("ff9a5c"), .34, 0.0, -left)
+			if blade == null: card(swing, 0, Vector2(2.6, 1.3) * big, Color("ff9a5c"), .34, 0.0, -left)
+			else: _cut(at, left, big, Color("ffb070"), .1)
 			burst(at, Color("ffb070"), 14)
 			flash_light(at, Color("ffb070"), 2.0)
 		"heavy":
-			card(swing, 0, Vector2(2.9, 2.9) * big, Color("ff7a4a"), .36, 0.0, -left)
-			card(at, 2, Vector2(2.6, 2.6), Color("ffb070"), .36)
+			if blade == null: card(swing, 0, Vector2(2.9, 2.9) * big, Color("ff7a4a"), .36, 0.0, -left)
+			else: _cut(at, left, 1.25 * big, Color("ffb070"))
+			card(at, 2, Vector2(2.6, 2.6), Color("ffb070", .75), .30, 0.0, 1.0, .35)
 			burst(at, Color("ffb878"), 28, 4.4)
 			burst(b.position + Vector3(0, .1, .3), Color("8a7458"), 14, 2.4, 3.0)
 			flash_light(at, Color("ff9a60"), 5.0, .45)
 		"stab":
-			card(at, 1, Vector2(2.4, .8) * big, Color("a8e4ff"), .26, 0.0, -left)
-			card(at, 4, Vector2(1.1, 1.1) * big, Color("dff6ff"), .24)
+			card(at + Vector3(left * .7, 0, 0), 1, Vector2(2.4, .8) * big, Color("a8e4ff"), .22, 0.0, -left, .2)
+			card(at, 4, Vector2(.85, .85) * big, Color("dff6ff"), .18)
 			burst(at, Color("dff6ff"), 14)
 			flash_light(at, Color("a8e4ff"))
 		"gale":
-			for i in 3: get_tree().create_timer(i * .07).timeout.connect(func(): card(at + Vector3(0, (i - 1) * .28, 0), 1, Vector2(3.0, .8), Color("8cf0d0"), .28, (i - 1) * .22, -left))
-			card(at, 4, Vector2(1.8, 1.8), Color("dffff2"), .30)
+			for i in [1, 0, 2]: get_tree().create_timer(.06 if i != 1 else .0).timeout.connect(func(): card(at + Vector3(left * .8, (i - 1) * .28, 0), 1, Vector2(3.0, .8), Color("8cf0d0"), .24, (i - 1) * .22, -left, .2))
+			card(at, 4, Vector2(1.2, 1.2), Color("dffff2"), .24)
 			burst(at, Color("b0ffe0"), 24, 4.2)
 			flash_light(at, Color("8cf0d0"), 4.0)
 		"claw":
@@ -476,12 +495,45 @@ func hit(b: BattleUnit, kind: String, crit := false) -> void:
 			burst(at, Color("ffe8c0"), 14)
 			flash_light(at, Color("ffe0b0"), 2.4)
 	if kind == "heal": return
-	b.flash(Color(1, 1, 1, .85))
+	# 力道方向的火花、被打退並後仰，再站回來
+	var heavy := crit or kind in ["heavy", "gale"]
+	_sparks(at, left, heavy)
+	b.flash(Color(1, 1, 1, .8), .16)
+	b.rattle = .07 if heavy else .045
 	if not b.gone: b.play("hurt")
-	# 被打退一小步再站回來
+	var push := (.62 if heavy else .38) * (.45 if b.data.get("big", false) else 1.0)
 	var t := create_tween()
-	t.tween_property(b, "position:x", b.home.x + left * (.34 if crit else .20), .05)
-	t.tween_property(b, "position:x", b.home.x, .22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "position:x", b.home.x + left * push, .09).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(b, "rotation:z", -left * (.20 if heavy else .12), .07)
+	t.tween_callback(func(): dust(b.position))
+	t.tween_interval(.10)
+	t.tween_property(b, "position:x", b.home.x, .26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	t.parallel().tween_property(b, "rotation:z", 0.0, .18)
+
+
+## 刀口：一道斜劃過目標的亮痕，turn 為傾斜角。
+func _cut(at: Vector3, left: float, size: float, color: Color, turn := .55) -> void:
+	card(at, 1, Vector2(2.0, .5) * size, color, .20, -turn * left, -left, .32)      # 由高往低劃，方向和刀一致
+	card(at, 4, Vector2(.95, .95) * size, Color("fff4d8"), .16)
+
+
+## 往力道方向噴的長條火花。
+func _sparks(at: Vector3, left: float, heavy: bool) -> void:
+	var p := _particles(Color("ffe9b0"), 26 if heavy else 14, .34)
+	(p.mesh as QuadMesh).size = Vector2(.028, .15)
+	(p.mesh.material as StandardMaterial3D).billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
+	p.particle_flag_align_y = true
+	p.position = at
+	p.direction = Vector3(left, .45, 0)
+	p.spread = 42.0
+	p.flatness = 1.0
+	p.initial_velocity_min = 3.0
+	p.initial_velocity_max = 9.0 if heavy else 6.5
+	p.damping_min = 9.0
+	p.damping_max = 14.0
+	p.gravity = Vector3(0, -6, 0)
+	p.emitting = true
+	get_tree().create_timer(.8).timeout.connect(p.queue_free)
 
 
 ## 閃開：往後跳一步。
@@ -515,17 +567,25 @@ func act(b: BattleUnit, name_: String, targets: Array, melee: bool) -> Array:
 	for t in targets: goal += t.home / targets.size()
 	var dir := -1.0 if b.data.side == "hero" else 1.0
 	var reach := .75 + .35 * maxf(b.top, targets[0].top) if targets.size() == 1 else 2.2
+	# 有刀的資料：站到劍尖剛好穿進目標身體的地方；先停在一步外蓄力，出手才撲上去
+	var tip: Variant = b.blade_tip(name_)
+	if tip != null and targets.size() == 1: reach = maxf(absf(tip.x) - .15, .5)
+	var leap := .55 if tip != null else .30
 	goal += Vector3(-dir * reach, 0, .12)
-	var run := clampf(b.home.distance_to(goal) / 15.0, .16, .34)
+	var ready: Vector3 = goal - Vector3(dir * leap, 0, 0)
+	var run := clampf(b.home.distance_to(ready) / 15.0, .16, .34)
 	if b.has_anim("run"): b.play("run", 1.3)
 	dust(b.position)
 	look(goal + Vector3(0, .5, 0), 1.16)
 	var hit_at := run + b.contact(name_, rate)
 	var total := run + b.length(name_, rate)
 	var t := create_tween()
-	t.tween_property(b, "position", goal, run).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_property(b, "position", ready, run).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.tween_callback(func(): b.play(name_, rate, "idle"); dust(b.position))
-	t.tween_interval(b.length(name_, rate) + .02)
+	t.tween_interval(b.contact(name_, rate) - .11)
+	t.tween_callback(func(): dust(b.position))
+	t.tween_property(b, "position", goal, .10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_interval(b.length(name_, rate) - b.contact(name_, rate) + .03)
 	t.tween_callback(func(): look(null))
 	# 往後跳回原位
 	t.tween_method(func(v: float): b.position = goal.lerp(b.home, v) + Vector3(0, sin(v * PI) * .35, 0), 0.0, 1.0, .24)
@@ -542,10 +602,12 @@ func _aura(b: BattleUnit, name_: String) -> void:
 	flash_light(b.chest(), c, 2.4, .7)
 
 
-func impact(attacker: BattleUnit, crit: bool) -> void:
-	shake = maxf(shake, .75 if crit else .28)
-	attacker.hold = .11 if crit else .06
-	if crit: zoom = zoom * 1.05
+## 打中的瞬間：停格、鏡頭往力道方向一推、震動、推近。power：0 普通、1 會心或重擊、2 打倒。
+func impact(attacker: BattleUnit, power: int) -> void:
+	shake = maxf(shake, [.45, .85, 1.0][power])
+	kick = Vector3((-1.0 if attacker.data.side == "hero" else 1.0) * [.10, .20, .24][power], -.04, 0)
+	zoom *= [1.025, 1.06, 1.08][power]
+	freeze([.07, .12, .16][power])
 
 
 func victory() -> void:

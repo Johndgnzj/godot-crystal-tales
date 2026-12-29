@@ -76,6 +76,7 @@ var end_state: String = ""
 var win_drops: Array = []    ## 本場掉落的 ItemDef（結算畫面顯示圖示用）
 
 const SFX_LEAD := 0.2        ## 攻擊音效從起音到最響約 0.2 秒，提前這麼久播，聲音才會落在打中的瞬間
+const WHOOSH_LEAD := 0.12    ## 破風聲（swing／thrust）最響的位置
 ## 我方技能的打擊畫面；沒列到的依屬性給魔法或重擊
 const SKILL_FX := {"power_strike": "heavy", "whirl": "slash_all", "flash": "heavy", "swift_stab": "gale"}
 ## 敵人普攻的打擊畫面；沒列到的用 blunt
@@ -91,6 +92,7 @@ var _pending_hits: Array = []        ## [{t, dmg, crit, fx} / {t, miss} / {t, he
 var _hit_in := 0.0                   ## 再幾秒打中
 var _act_time := 0.0                 ## 這次演出的總長
 var _sounds: Array = []
+var _whoosh := ""                    ## 揮刀的破風聲
 
 # 點選測試與除錯工具會用到的節點
 var _cmd_labels: Array:
@@ -112,6 +114,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _pending_hits.is_empty():
 		_hit_in -= delta
+		if _whoosh != "" and _hit_in <= WHOOSH_LEAD:
+			AudioManager.sfx(_whoosh)
+			_whoosh = ""
 		if _hit_in <= SFX_LEAD:
 			for f in _sounds: AudioManager.sfx(f)
 			_sounds = []
@@ -616,6 +621,7 @@ func _skill_tag(a: Dictionary, sk: SkillDef) -> String:
 
 
 func _skill_anim(sk: SkillDef) -> String:
+	if stage.unit(actor).has_anim(sk.id): return sk.id
 	return "cast" if sk.attr == "int" else "skill"
 
 
@@ -639,6 +645,7 @@ func _perform(a: Dictionary, anim: String, hits: Array, melee: bool, sounds: Arr
 	_pending_hits = hits
 	_hit_in = time[0]
 	_act_time = time[1]
+	_whoosh = "" if not melee or _performer.blade_tip(anim) == null else "thrust.wav" if _weapon_type(a) == "dagger" else "swing.wav"
 	_sounds = sounds.map(func(f): return _sfx_or(f, "att_sword.mp3"))
 
 
@@ -647,7 +654,7 @@ func _apply_pending_hits() -> void:
 	var hits := _pending_hits
 	_pending_hits = []
 	var hurt := false
-	var crit := false
+	var power := 0
 	for h in hits:
 		var t: Dictionary = h["t"]
 		var b := stage.unit(t)
@@ -660,17 +667,18 @@ func _apply_pending_hits() -> void:
 			if h["heal"] > 0: hud.popup(b, "+%d" % h["heal"], PixelUI.GOOD if h["kind"] == "hp" else PixelUI.MP)
 		else:
 			hurt = true
-			crit = crit or h.get("crit", false)
+			power = maxi(power, int(h.get("crit", false) or h["fx"] in ["heavy", "gale"]))
 			t["hp"] = float(t.get("hp", 0)) - h["dmg"]
-			stage.hit(b, h["fx"], h.get("crit", false))
+			stage.hit(b, h["fx"], h.get("crit", false), _performer)
 			hud.popup_damage(b, int(h["dmg"]), h.get("crit", false))
 			_kill(t)
 			if not t["alive"]:
 				b.fall()
+				power = 2
 				if t["side"] == "foe": AudioManager.sfx("enemy_down.mp3")
 	if hurt:
 		AudioManager.sfx("hurt.wav")
-		stage.impact(_performer, crit)
+		stage.impact(_performer, power)
 
 
 # =========================================================================
