@@ -54,7 +54,15 @@ func _run() -> void:
 	gs.flags["fq"] = 3        # 狼牙與打聽兩件委託不牽涉地圖
 	await _talk("gray")
 	_at("老葛雷的私託", 10, "Town")
-	await _travel(["EFA", "EFB", "EFE", "EFH", "EFI"])
+	await _travel(["EFA", "EFB", "EFE", "EFG", "EFDA"])
+	sr.go_to("EFDM", "from_j")
+	await _settle()
+	await _walk_to(_zone("BossChief"))
+	await _battle("eforest3_boss", "win")
+	_expect(gs.flag_get("efd_boss") == 1 and gs.flag_get("c_efd_chief_win") == 1, "擊退哥布林頭目，戰後對話播完")
+	sr.go_to("EFE", "from_g")
+	await _settle()
+	await _travel(["EFH", "EFI"])
 	await _walk_to(_zone("TriggerBear"))
 	gs.flags["got_honey"] = 1 # 戰利品由戰鬥場景發放，這裡直接給
 	gs.inv_add("fire_honey", 1)

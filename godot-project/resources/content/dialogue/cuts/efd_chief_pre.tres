@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（營火燒得正旺。獸骨圖騰後面搭著幾頂歪斜的帳篷，帳簾的縫隙裡，好幾雙小小的眼睛一閃就不見了。）"
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（一個比其他哥布林高出一大截的身影站了起來。牠披著東拼西湊的破甲，把彎刀往地上一拄，擋在帳篷前面。）"
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "哥布林頭目"
+text = "人類。停。（刀尖在泥地上劃出一條線）這裡，我們的。"
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（愣住）……你會說話？"
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "哥布林頭目"
+text = "以前，住山裡。山底下，有東西，夜裡叫。叫一晚，少一個。"
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "（壓低聲音）哥，牠說的山……是礦山。"
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（握緊劍柄）那你們就跑來搶路人的東西？森林外面就是我們的鎮子！"
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "哥布林頭目"
+text = "（回頭看了一眼帳篷，舉起彎刀）小的，餓。包袱留下。不然，命留下。"
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "（抽出武器）看來談不攏了。"
+
+[resource]
+script = ExtResource("2_entry")
+id = "efd_chief_pre"
+once = "efd_boss"
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9")])
+battle = "eforest3_boss"

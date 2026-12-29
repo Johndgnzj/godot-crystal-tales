@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_entry"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（彎刀脫手，插進泥裡。哥布林頭目跪倒在地，卻還是張開雙臂，擋住身後的帳篷。）"
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "哥布林頭目"
+text = "要殺，殺我。小的，不算。"
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（帳簾後面，有誰在小聲地哭。路德的劍停在半空。）"
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（那天在礦山裡，也有人這樣擋在他前面。）"
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（把劍收回鞘裡）……帶牠們走。離鎮子遠一點，別再搶路人的東西。"
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "哥布林頭目"
+text = "（盯著他看了很久）山裡那個，還在叫。人類，別去。"
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（牠撿起彎刀，朝帳篷低吼一聲。小小的身影一個接一個鑽出來，跟著牠消失在林子深處。）"
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "就這樣放牠們走，好嗎？"
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "不知道。（望向礦山的方向）可是能把牠們嚇成這樣的東西……我大概見過。"
+
+[resource]
+script = ExtResource("2_entry")
+id = "efd_chief_win"
+once = "c_efd_chief_win"
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9")])

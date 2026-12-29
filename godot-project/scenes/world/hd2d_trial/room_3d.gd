@@ -7,17 +7,17 @@ const CENTER := Vector3(0, .75, 2.75)
 const TILT := deg_to_rad(35.0)
 ## owner：屋主位置；party：領頭位置；air：環境光、日光、底色；lamps：[位置, 顏色, 強度, 範圍, 是否搖曳]
 const ROOMS := {
-	"guild": {"owner": Vector3(2.3, 0, .72), "party": Vector3(1.6, 0, 3.7), "air": ["ffdcb4", .50, .30, "140d0a"], "lamps": [
+	"guild": {"owner": Vector3(2.3, 0, .72), "party": Vector3(1.6, 0, 3.7), "air": ["ffe8cc", .80, .44, "2a1c12"], "lamps": [
 		[Vector3(-3.55, .55, .95), "ff8a3c", 2.6, 5.5, true], [Vector3(-.8, 2.2, 2.4), "ffc47c", 2.0, 6.5, false], [Vector3(-1.3, 1.6, .9), "ffe2b0", 1.0, 3.5, false], [Vector3(2.35, 1.35, 1.4), "ffb060", .5, 2.6, true]]},
-	"inn": {"owner": Vector3(2.95, 0, .95), "party": Vector3(1.2, 0, 3.9), "air": ["ffe6cc", .58, .34, "160d08"], "lamps": [
+	"inn": {"owner": Vector3(2.95, 0, .95), "party": Vector3(1.2, 0, 3.9), "air": ["ffecd6", .80, .44, "2c1c12"], "lamps": [
 		[Vector3(4.05, .55, .85), "ff8a3c", 1.8, 4.5, true], [Vector3(-1.9, 2.2, 2.4), "ffbc80", 2.0, 5.0, false], [Vector3(.4, 2.2, 2.2), "ffbc80", 1.6, 5.0, false], [Vector3(3.4, 2.2, 3.0), "ffbc80", 1.2, 4.5, false]]},
-	"shrine": {"owner": Vector3(0, 0, 1.75), "party": Vector3(0, 0, 4.3), "air": ["b4c8ee", .50, .30, "0a0e18"], "lamps": [
+	"shrine": {"owner": Vector3(0, 0, 1.75), "party": Vector3(0, 0, 4.3), "air": ["d4e2fa", .76, .40, "1c2638"], "lamps": [
 		[Vector3(0, 2.3, .8), "bfe0ff", 1.2, 5.0, false], [Vector3(-2.15, 1.5, 1.9), "ffc070", 1.0, 3.6, true], [Vector3(2.15, 1.5, 1.9), "ffc070", 1.0, 3.6, true]]},
-	"mayor": {"owner": Vector3(1.3, 0, 1.35), "party": Vector3(.4, 0, 4.1), "air": ["ffe2cc", .68, .40, "120a0a"], "lamps": [
+	"mayor": {"owner": Vector3(1.3, 0, 1.35), "party": Vector3(.4, 0, 4.1), "air": ["ffe6d4", .92, .50, "22120f"], "lamps": [
 		[Vector3(1.05, .5, .72), "ff8a3c", 1.6, 4.0, true], [Vector3(-3.9, 1.9, 1.6), "ffe6bc", 2.6, 5.5, false], [Vector3(3.2, 1.6, 2.4), "ffb868", .9, 3.6, true], [Vector3(-.6, 2.4, 3.2), "ffd6a0", 1.4, 5.5, false]]},
-	"shop": {"owner": Vector3(1.6, 0, .98), "party": Vector3(1.0, 0, 3.7), "air": ["ffe2bc", .55, .34, "120d08"], "lamps": [
+	"shop": {"owner": Vector3(1.6, 0, .98), "party": Vector3(1.0, 0, 3.7), "air": ["ffeccc", .80, .44, "281c10"], "lamps": [
 		[Vector3(-3.7, 1.8, 1.6), "fff0c8", 2.2, 5.0, false], [Vector3(-1.4, 2.0, 2.4), "ffb868", 1.8, 5.0, false], [Vector3(3.7, 2.1, 2.2), "ffb868", 1.5, 5.0, false]]},
-	"smithy": {"owner": Vector3(.35, 0, 1.75), "party": Vector3(-.2, 0, 4.1), "air": ["e0ccc4", .52, .32, "0c090a"], "lamps": [
+	"smithy": {"owner": Vector3(.35, 0, 1.75), "party": Vector3(-.2, 0, 4.1), "air": ["f0dcd0", .80, .42, "181214"], "lamps": [
 		[Vector3(1.15, .65, 1.2), "ff6a22", 3.4, 6.0, true], [Vector3(-3.4, 2.0, 2.2), "ffa050", 2.0, 4.5, false], [Vector3(3.4, 2.0, 2.4), "ffa050", 2.0, 4.5, false]]},
 }
 
@@ -67,7 +67,7 @@ func setup(map: Map3D, key: String, owners: Array) -> void:
 	var size := get_viewport().get_visible_rect().size
 	view.cam.position = CENTER + Vector3(0, DEPTH, 0) + Vector3(0, sin(TILT), cos(TILT)) * maxf(13.4, 23.4 * size.y / size.x)
 	view.post.set_shader_parameter("focus", .5)
-	view.post.set_shader_parameter("vivid", .80)
+	view.post.set_shader_parameter("vivid", .86)
 
 
 func tick(delta: float) -> void:
