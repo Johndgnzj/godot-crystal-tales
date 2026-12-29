@@ -13,7 +13,7 @@ extends Resource
 @export var exp: int = 0
 @export var gold: int = 0
 @export var big: bool = false           ## boss/大型敵人旗標（戰鬥圖基準高度改用 BOSS_H）
-@export var battle_scale: float = 1.0   ## 戰鬥畫面顯示倍率（1.0＝基準高度；劇情 boss 想更有壓迫感就調 1.5 之類）
+@export var battle_scale: float = 1.0   ## 舊立繪的顯示倍率，有 3D 動作圖（scenes/battle/units/）的魔物不看這個（1.0＝基準高度；劇情 boss 想更有壓迫感就調 1.5 之類）
                                         ## 只影響戰鬥立繪大小，不動任何數值/公式。見 battle_state_machine.gd _build_unit()
 @export var all_attack: bool = false    ## 來源 JSON key: "allAttack"
 @export var healer: bool = false

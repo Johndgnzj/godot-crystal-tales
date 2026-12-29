@@ -8,6 +8,7 @@
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_32.tres" id="6_pth32"]
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_16.tres" id="7_pth16"]
 [ext_resource type="TileSet" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qy1ol"]
 size = Vector2(77, 33)
@@ -33,6 +34,10 @@ spawns = {
 }
 enc_group = "forest2"
 bgm = "bgm_ef.mp3"
+chest_list = [{"id": "ef_c_1", "tx": 21, "ty": 6}]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=521029485]
 texture = ExtResource("2_5nwpy")

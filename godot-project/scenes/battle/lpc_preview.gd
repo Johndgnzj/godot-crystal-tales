@@ -69,4 +69,6 @@ func _init_battle() -> void:
 	state = "menu"
 	actor = heroes[0] if not heroes.is_empty() else null
 	msg = "LPC 怪物試作：荊棘食人花、晶蜂、礦坑巨鼠"
+	stage.queue_free()
+	hud.queue_free()
 	_build_view()

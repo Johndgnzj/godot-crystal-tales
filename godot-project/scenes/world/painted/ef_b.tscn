@@ -10,6 +10,7 @@
 [ext_resource type="TileSet" uid="uid://tffllkuxmw7m" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
 [ext_resource type="Script" uid="uid://cy1k6rhtljftb" path="res://scripts/world/pickup_zone.gd" id="9_pz"]
 [ext_resource type="Texture2D" uid="uid://cvx5h0rbrcmdm" path="res://assets/props/herb.png" id="10_herb"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_80i17"]
 size = Vector2(38, 95)
@@ -38,10 +39,13 @@ spawns = {
 "from_a": Vector2(164, 488),
 "from_c": Vector2(640, 1124),
 "from_e": Vector2(1124, 640),
-"start": Vector2(640, 740)
+"start": Vector2(664, 760)
 }
 enc_group = "forest"
 bgm = "bgm_ef.mp3"
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=851947424]
 texture = ExtResource("2_n37lt")
@@ -105,6 +109,7 @@ script = ExtResource("9_pz")
 show_when = "mira2==1"
 once_flag = "herb_p1"
 flag_name = "herb"
+item_id = "mirror_herb"
 msg = "（採到一株發光的鏡草！）"
 sfx_name = "learn.mp3"
 cut_prefix = "herb_get"

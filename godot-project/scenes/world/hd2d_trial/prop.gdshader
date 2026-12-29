@@ -7,6 +7,7 @@ uniform vec3 hero;
 uniform float fade = 1.;
 uniform float sway = 0.;
 uniform float glow = 0.;
+uniform float self_lit = 0.;       // 水晶、鏡草：整體自發光
 varying vec3 vcol;
 varying float wz;
 void vertex(){
@@ -31,6 +32,6 @@ void fragment(){
 	}
 	ALBEDO=c.rgb*tint.rgb*vcol;
 	// 窗內燈光：像素偏亮的暖色自發光
-	EMISSION=c.rgb*glow*smoothstep(.55,.9,c.r)*step(c.b*1.9,c.r);
+	EMISSION=c.rgb*glow*smoothstep(.55,.9,c.r)*step(c.b*1.9,c.r)+c.rgb*vcol*self_lit*(.75+.25*sin(TIME*1.8+wz));
 	ROUGHNESS=1.;
 }

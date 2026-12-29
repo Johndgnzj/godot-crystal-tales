@@ -10,6 +10,7 @@
 [ext_resource type="TileSet" uid="uid://tffllkuxmw7m" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
 [ext_resource type="Texture2D" path="res://assets/char/bear_Field_0.png" id="9_bear"]
 [ext_resource type="Script" path="res://scripts/world/field_actor.gd" id="10_field_actor"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6b3we"]
 size = Vector2(51, 90)
@@ -48,6 +49,9 @@ approach_battle = {
 }
 bgm = "bgm_ef.mp3"
 
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
+
 [node name="Background" type="Sprite2D" parent="." unique_id=798458088]
 texture = ExtResource("2_j25ff")
 centered = false
@@ -79,6 +83,10 @@ position = Vector2(1184, 647)
 script = ExtResource("4_lxkhu")
 to_scene = "EFDA"
 spawn_id = "from_EFG"
+has_min_step = true
+min_step = 9
+deny_msg = "（林子深處傳來低沉的鼓聲。一個人，還是別往裡面走。）"
+push_offset = Vector2(-24, 0)
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/east" unique_id=1381093264]
 position = Vector2(6, -3)
