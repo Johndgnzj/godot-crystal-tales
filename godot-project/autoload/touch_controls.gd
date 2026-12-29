@@ -297,7 +297,7 @@ func _sync_context() -> void:
 		changed = true
 	if _group_open("cq_menu") != _menu_layout:
 		_layout()
-	var want_btn := overlay
+	var want_btn := overlay and not DialogueSystem.is_busy()   # 室內對話時會蓋住對話框的字
 	for b in _buttons:
 		if b["visible"] != want_btn:
 			b["visible"] = want_btn
