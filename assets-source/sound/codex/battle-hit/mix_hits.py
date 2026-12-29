@@ -36,6 +36,6 @@ sword = band(load(SFX / 'att_sword.mp3', .18), 500)   # 專案原有的刀劍聲
 mix('slash', .50, (sword, 1.8), (low, .7), (body, .7))
 mix('stab', .28, (load(D / 'hit_stab_b.wav'), 1.4), (load(D / 'hit_stab_a.wav'), .5), (low, .4))
 mix('blunt', .34, (blunt, .8), (low, .5), (body, 1.3))
-heavy = load(D / 'hit_heavy_b.wav')
 mix('heavy_sword', .85, (band(load(SFX / 'att_sword.mp3', .18), 700), 3.0), (band(load(SFX / 'att_sword_skill.mp3', .28), 1500), .8), (low, .9), (body, .8))
-mix('heavy_blunt', .62, (band(heavy, 0, 900), 1.0), (band(drive(heavy, 4), 150, 700), .9), (low, 1.0), (body, 1.2))
+club = band(drive(load(D / 'club_hit_a.wav'), 5), 110)
+mix('heavy_blunt', .32, (club, 1.2), (band(drive(load(D / 'club_hit_c.wav'), 3), 400), .6), (low, .35))   # 木棒：短而實，不留低頻尾音
