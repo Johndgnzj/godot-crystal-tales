@@ -10,6 +10,8 @@ extends CanvasLayer
 ## - **自繪不用美術素材**：`_draw` 畫圓＋文字，避免為觸控 UI 另跑一輪產圖驗收流程（見 CLAUDE.md）。
 ## - **直接處理 `InputEventScreenTouch`/`ScreenDrag` 並追蹤 `event.index`**，不靠 Godot 的
 ##   `emulate_mouse_from_touch`（那只轉第一根手指），否則「按著搖桿走路的同時按決定」會失效。
+## - **觸控轉滑鼠也由這裡做**（`_emulate_mouse()`，啟用時關掉引擎內建的）：內建版認定「第一根手指」，
+##   拇指還按著搖桿就遇敵時，另一手點戰鬥按鈕會完全沒反應。這裡改認「第一根不在搖桿／取消鈕上的手指」。
 ## - **autoload 而非各場景掛載**：autoload 節點排在場景樹最前面，`_process` 早於場景節點執行，
 ##   下面 `ui_*` 脈衝的 press／release 才能保證落在場景讀取 `is_action_just_pressed()` 之前
 ##   （`just_pressed` 只在按下的那一幀為真，時序反了就會漏輸入）。同時一處掛載即覆蓋
@@ -41,6 +43,8 @@ var _ui_dir := ""              # 搖桿目前的主方向（"" = 回中）
 var _ui_timer := 0.0
 var _ui_pulse := ""            # 上一幀 press 的 ui_* action，本幀開頭要放開
 var _stick_visible := true
+var _menu_layout := false      # 取消鈕目前是不是排在選單頂列
+var _mouse_finger := -1        # 目前扮演滑鼠左鍵的 touch index（-1＝沒有）
 
 
 func _ready() -> void:
@@ -67,6 +71,7 @@ func _forced_by_cmdline() -> bool:
 func set_enabled(on: bool) -> void:
 	visible = on
 	set_process(on)
+	Input.emulate_mouse_from_touch = not on
 	if not on:
 		_release_all()
 
@@ -85,9 +90,14 @@ func _layout() -> void:
 	_stick_center = Vector2(r.position.x + 180.0, s.y - 150.0)
 	# 階段 2 完成後只剩一顆：標題／世界提示／戰鬥／選單／商店／室內的選項全部可點，`決定` 不再需要；
 	# 但「返回上一層」（戰鬥的技能→指令、選單的深層 focus、離開商店）沒有畫面內的對應物，故留 `取消`。
+	# 選單的內容排滿右下角（「幸運」的「+」就在那裡），開選單時改放頂列分頁與金幣之間的空位。
+	var in_menu := _group_open("cq_menu")
 	_buttons = [
-		{"action": "ui_cancel", "label": "取消", "center": Vector2(s.x - 132.0, s.y - 150.0), "r": 54.0, "visible": false},
+		{"action": "ui_cancel", "label": "取消", "visible": _overlay_ui_open(),
+			"center": Vector2(1000.0, 34.0) if in_menu else Vector2(s.x - 132.0, s.y - 150.0),
+			"r": 28.0 if in_menu else 54.0},
 	]
+	_menu_layout = in_menu
 	_ui.queue_redraw()
 
 
@@ -118,6 +128,9 @@ func _input(event: InputEvent) -> void:
 		if event.pressed:
 			var target := _hit(event.position)
 			if target == "":
+				if _mouse_finger < 0:
+					_mouse_finger = event.index
+					_emulate_mouse(event)
 				return
 			_touches[event.index] = target
 			if target == "stick":
@@ -133,9 +146,37 @@ func _input(event: InputEvent) -> void:
 			else:
 				InputBridge.simulate_action_release(target)
 			_consume()
+		elif event.index == _mouse_finger:
+			_mouse_finger = -1
+			_emulate_mouse(event)
+	elif event is InputEventScreenDrag and event.index == _mouse_finger:
+		_emulate_mouse(event)
 	elif event is InputEventScreenDrag and _touches.get(event.index, "") == "stick":
 		_update_stick(event.position)
 		_consume()
+
+
+## 把觸控轉成滑鼠左鍵事件（按鈕、`gui_input`、捲動都靠滑鼠事件）。device 沿用引擎的模擬代號，
+## dialogue_box.gd 才分得出這是同一次觸控、不會一次跳兩句。
+func _emulate_mouse(event: InputEvent) -> void:
+	var to_window := get_window().get_final_transform()   # _input 收到的是畫面座標，灌回去要用視窗座標
+	var m: InputEventMouse
+	if event is InputEventScreenTouch:
+		m = InputEventMouseButton.new()
+		m.button_index = MOUSE_BUTTON_LEFT
+		m.pressed = event.pressed
+		m.canceled = event.canceled
+		m.double_click = event.double_tap
+		m.button_mask = MOUSE_BUTTON_MASK_LEFT if event.pressed else 0
+	else:
+		m = InputEventMouseMotion.new()
+		m.relative = to_window.basis_xform(event.relative)
+		m.velocity = to_window.basis_xform(event.velocity)
+		m.button_mask = MOUSE_BUTTON_MASK_LEFT
+	m.device = InputEvent.DEVICE_ID_EMULATION
+	m.position = to_window * event.position
+	m.global_position = m.position
+	Input.parse_input_event(m)
 
 
 ## 吃掉這次觸控，否則同一下點擊會再被 dialogue_box.gd 的 _unhandled_input 當成「點畫面推進對話」。
@@ -233,6 +274,8 @@ func _sync_context() -> void:
 		if not want_stick:
 			_release_stick_state()
 		changed = true
+	if _group_open("cq_menu") != _menu_layout:
+		_layout()
 	var want_btn := overlay
 	for b in _buttons:
 		if b["visible"] != want_btn:
@@ -253,10 +296,14 @@ func _release_stick_state() -> void:
 ## 選單／商店／室內立繪是疊在世界場景上的 CanvasLayer（current_scene 仍是世界），只能問它們自己。
 func _overlay_ui_open() -> bool:
 	for g in ["cq_menu", "cq_shop", "cq_interior"]:
-		var n := get_tree().get_first_node_in_group(g)
-		if n != null and n.has_method("is_open") and n.is_open():
+		if _group_open(g):
 			return true
 	return false
+
+
+func _group_open(group: String) -> bool:
+	var n := get_tree().get_first_node_in_group(group)
+	return n != null and n.has_method("is_open") and n.is_open()
 
 
 func _release_all() -> void:
@@ -268,6 +315,7 @@ func _release_all() -> void:
 		if target != "stick":
 			InputBridge.simulate_action_release(target)
 	_touches.clear()
+	_mouse_finger = -1
 	_flush_pulse()
 	_stick_vec = Vector2.ZERO
 	_ui_dir = ""
