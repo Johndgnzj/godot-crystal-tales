@@ -16,7 +16,7 @@ gold = 11
 battle_scale = 1.3
 drops = [{
 "id": "wolf_fang",
-"rate": 2.0
+"rate": 8.4
 }, {
 "id": "beast_hide",
 "rate": 0.75

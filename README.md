@@ -15,6 +15,7 @@
 | `CLAUDE.md` | 給開發者/AI agent：目錄結構、Godot 技術選型、程式碼規範、協作總則、權威來源、**文件同步規則** |
 | `docs/` | **文件中樞**：`design/` 長什麼樣、`pipeline/` 怎麼產生、`story/` 世界觀（敘事聖經）、`todo/` 後續優化議題。總索引見 `docs/README.md` |
 | `docs/pipeline/設計員指南.md` | **給遊戲設計員（不需寫程式）**：怎麼加/改角色·道具·武器數值、美術、地圖 |
+| `docs/design/戰鬥畫面規格.md` | 3D 戰鬥畫面：舞台、鏡頭、單位動作圖格式、操作介面 |
 | `docs/design/戰鬥背景規格.md` ／ `docs/pipeline/戰鬥背景流程.md` | 戰鬥背景的構圖規格與產圖流程；含下方 2/3 可站立地面、腳底承托與驗收清單 |
 | `docs/pipeline/world_object_art/遮擋物件資產架構.md` | 滿版地圖的透明高物件資產架構：`YSort` 遮擋、類型→footprint 歸檔、terrain 單一碰撞真相 |
 | `TASKS/` | 可執行任務清單，核心 CORE-* ＋ 模組 MOD-* |

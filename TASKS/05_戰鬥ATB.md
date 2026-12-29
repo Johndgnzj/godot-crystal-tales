@@ -1,6 +1,6 @@
 # MOD-E　戰鬥系統（ATB）
 
-- Task 版本: v1.3
+- Task 版本: v1.5
 - 狀態: 實作中
 - 對應 GDevelop 系統: BATTLE_JS 全部（DEV_開發指南.md L56-59）
 - 規格來源: `specs/BATTLE_FORMULAS.md` F-3~F-8、F-11（F-9 EXP 縮放已於 spec v4.2 移除）；本模組是 spec 的
@@ -8,6 +8,8 @@
 - 觸控相關後續改動: `TASKS/21_觸控支援.md` 階段 2（2026-08-19）在 `scripts/battle/battle_state_machine.gd`
   加了「選項直接可點」——指令 2×2／技能列／道具列可點、選目標直接點單位立繪，並把技能／道具確認抽成
   `_confirm_skill()`／`_confirm_item()` 供鍵盤與點擊共用。改這支檔案前先看 TASKS/21。
+- 畫面改版（2026-12-29）：狀態機只留規則與時序，畫面拆到 `battle_stage.gd`／`battle_unit.gd`／`battle_hud.gd`，
+  見 [戰鬥畫面規格](../docs/design/戰鬥畫面規格.md)。
 
 ## 目標
 
@@ -21,7 +23,7 @@
   `b.state`。**`target_ally` 是實作時回原始碼核對後補上的第 9 種狀態**——治療技能/補血道具都需要選我方
   目標（build_cq2.py L2762/L2780），任務檔原本列出的八種狀態清單少列了這個，屬於原始碼既有行為，不是
   自創需求）
-- `godot-project/scripts/battle/atb.gd`（F-7 公式，`ATB_K=1.05` 常數集中管理，附註標明來源是 Design
+- `godot-project/scripts/battle/atb.gd`（F-7 公式，`ATB_K=1.84` 常數集中管理，附註標明來源是 Design
   Tweaks 定案值，不是可隨意調的臨時參數）
 - `godot-project/scripts/battle/damage_calc.gd`（F-3~F-6、F-8，普攻/技能/道具/敵人技能傷害與治療，全部
   引用 `specs/BATTLE_FORMULAS.md` 條目編號作為程式碼註解錨點）

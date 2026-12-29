@@ -35,6 +35,7 @@
 | [design/道具武器設計.md](design/道具武器設計.md) | 道具與武器的**設計原則**（稀有度/8 階曲線；equipment_def.gd / validate_content.py 以此為 schema spec）＋**§三＝道具/裝備圖示規格單一來源**（3D 建模轉像素 128px、路徑、構圖、不可畫進圖裡的東西）。**數值不在此**——以 `equipment/*.tres`＋codex 設定檢視為準 |
 | [design/魔物圖鑑.md](design/魔物圖鑑.md) | 全魔物**總覽**：數值/特性/掉落/出沒地/圖鑑描述＋各地圖遭遇表對照（彙整自 `enemies/*.tres`＋`encounters/*.tres`）|
 | [design/角色立繪規格.md](design/角色立繪規格.md) | 對話/介紹用**高品質立繪**長怎樣（a 頭像／b 半身／c 全身＋敵人設定集/懸賞立繪）|
+| [design/戰鬥畫面規格.md](design/戰鬥畫面規格.md) | **〔主〕3D 戰鬥畫面**：舞台與地貌、鏡頭、單位動作圖格式、操作介面（2026-12-29 起） |
 | [design/戰鬥立繪規格.md](design/戰鬥立繪規格.md) | **〔主〕戰鬥素材**長怎樣：我方高品質 Pixel Art 約 3.5 頭身、角色身高換算、動畫集／幀數／排版／逐幀一致性＋敵人專節＋受擊特效 fx_* 素材規格 |
 | [design/戰鬥背景規格.md](design/戰鬥背景規格.md) | **戰鬥背景**長怎樣：16:9、下方至少 2/3 連續可站立地面、腳底承托與站位禁項 |
 | [design/世界立繪規格.md](design/世界立繪規格.md) | **地圖 Sprite 唯一規格源**：D1 高解析非 Pixel Art → D2 grid-authored 中等細節 Pixel Art → D3 原生 Native Seed、outline、視覺尺寸級別、strip／runtime／影子與驗收 |
@@ -104,6 +105,7 @@ docs/
 │   ├── 武器/            # 一類一目錄：刀／劍／錘／杖，各 description.md＋參考圖
 │   ├── 魔物圖鑑.md
 │   ├── 角色立繪規格.md
+│   ├── 戰鬥畫面規格.md
 │   ├── 戰鬥立繪規格.md
 │   ├── 戰鬥背景規格.md
 │   ├── 世界立繪規格.md
