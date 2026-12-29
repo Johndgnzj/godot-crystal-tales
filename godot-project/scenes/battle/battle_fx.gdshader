@@ -23,7 +23,7 @@ void fragment() {
 		core = step(0., d) * step(d, .34) * s;
 	} else if (kind == 1) {
 		p.x = -p.x;
-		float head = mix(-1.1, 1.1, min(1., t * 2.6)), tail = mix(-1.1, 1.1, max(0., t * 1.8 - .55));
+		float head = mix(-1.1, 1.1, min(1., t * 2.6)), tail = mix(-1.1, 1.05, clamp(t * 1.8 - .55, 0., 1.));
 		float s = smoothstep(tail, head, p.x) * step(p.x, head);
 		float w = .16 * s * (1. - max(0., t - .5));
 		a = step(abs(p.y), w) * s; core = step(abs(p.y), w * .4) * s;
@@ -43,6 +43,7 @@ void fragment() {
 		a = step(s * 7. + max(abs(p.x), abs(p.y)), k) ; core = step(s * 14. + max(abs(p.x), abs(p.y)) * 1.3, k);
 		a = max(a, step(r, k * .42) * .8);
 	}
+	if (kind < 2 && t > .97) discard;                                  // 弧光與突刺播完就收，不留下整條線
 	if (a + core <= .01) discard;
 	ALBEDO = mix(color.rgb, vec3(1.), min(1., core));
 	ALPHA = clamp(max(a, core), 0., 1.) * color.a;
