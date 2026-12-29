@@ -229,6 +229,7 @@ func _advance_dialogue() -> void:
 		return
 
 	var action := _current_dlg.action
+	var cmd := _current_dlg.cmd
 	var npc_id := _current_npc_id
 	_current_dlg = null
 	_current_npc_id = ""
@@ -236,6 +237,8 @@ func _advance_dialogue() -> void:
 
 	if action != "":
 		_run_action(action)
+		if cmd == "pray":
+			AudioManager.sfx("pray_heal.wav")   # 旅店住宿同樣走 "heal"，所以認 cmd 不認 action
 		_try_save()
 
 	dialogue_ended.emit(npc_id)
