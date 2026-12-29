@@ -76,6 +76,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - 其餘 .wav 為 Python 生成之 8-bit 音效（自製，無授權限制）：atk / hurt / heal / win / lose / magic（select 已於 2026-07-16 改用 Pixabay，見上）
 - **揮刀破風聲（2026-12-29 新增）**：`swing.wav`（長劍）、`thrust.wav`（短刀），由 OpenAI Codex 內建 Sound 工具產生，非素材站取得；原檔在 `assets-source/sound/codex/battle-hit/`，放進遊戲時降 6 dB。對外發行時標明為 AI 生成。
 - **戰鬥攻擊音效（2026-07-18 新增，John 提供 mp3）**：`att_sword.mp3`(劍普攻)、`att_blade.mp3`(短劍/爪普攻)、`att_staff.mp3`(法杖普攻)、`att_sword_skill.mp3`(物理技能)、`att_magic.mp3`(魔法技能)、`att_miss.mp3`(閃避/揮空)、`att_monster_punch.mp3`(敵人普攻)、`enemy_down.mp3`(敵人死亡，2026-07-19 接線，John 提供)——由武器 `weapon_type`／技能 `sfx`／敵我方資料驅動（見 `battle_state_machine.gd` WTYPE_SFX）。另 `att_bow_arrow.mp3`／`sfx_monster-growl.mp3` 已備未接線，存 `assets-source/sound/`。**授權：Pixabay Content License**（下載自 Pixabay，可免費商用、毋須標註；仍列出以示感謝，同本檔既有 Pixabay 音效/音樂）。
+- **教會祈禱恢復（2026-12-29 新增，AI 生成）**：`pray_heal.wav`——由 OpenAI Codex 內建的 Sound 音效工具生成，再以 Codex 撰寫的 `pray_heal.py` 後製；原音、腳本與三款候選存 `assets-source/sound/codex/pray_heal/`，遊戲內採 b 款並降 4.6 dB（≈ -17.4 LUFS，對齊 learn.mp3）。授權：依 OpenAI 使用條款，輸出歸使用者所有；對外發行時需標明為 AI 生成。
 
 ## 背景音樂（Pixabay Music，2026-07-12 新增）
 - 授權：Pixabay Content License（免費商用、毋須標註；仍列出以示感謝）。
