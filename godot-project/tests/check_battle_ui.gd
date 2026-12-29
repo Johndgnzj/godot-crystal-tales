@@ -138,6 +138,7 @@ func run() -> void:
 		h.alive = false
 	b._check_end()
 	await _frames(20)
+	while hud.result.modulate.a < 1.0: await process_frame
 	_ck("敗北畫面顯示", b.state == "lose" and hud.result.visible)
 	var gone := [0]
 	root.get_node("SceneRouter").scene_change_requested.connect(func(_t, _s): gone[0] += 1)
