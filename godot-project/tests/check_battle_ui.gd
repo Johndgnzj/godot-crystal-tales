@@ -108,8 +108,8 @@ func run() -> void:
 	root.get_node("GameState").auto_battle = false
 	await _frames(20)
 	var ok: Control = hud.result.get_child(hud.result.get_child_count() - 1)
-	var words: Label = hud.result_text
-	_ck("結算文字沒壓到按鈕（%d／%d）" % [words.get_global_rect().end.y, ok.global_position.y], words.get_global_rect().end.y <= ok.global_position.y)
+	var page: Control = hud.result_page
+	_ck("結算內容在畫面內（底 %d）" % page.get_global_rect().end.y, page.get_global_rect().end.y <= 700)
 	await _close()
 
 	# 四人隊伍、超過五樣道具：清單排兩欄、不蓋住狀態列
@@ -138,7 +138,13 @@ func run() -> void:
 		h.alive = false
 	b._check_end()
 	await _frames(20)
-	_ck("敗北畫面有回鎮按鈕", b.state == "lose" and hud.result.visible and hud.result.get_child_count() > 2)
-	await _close()
+	_ck("敗北畫面顯示", b.state == "lose" and hud.result.visible)
+	var gone := [0]
+	root.get_node("SceneRouter").scene_change_requested.connect(func(_t, _s): gone[0] += 1)
+	var spot := Control.new()            # 右上角空白處
+	spot.position = Vector2(1000, 200)
+	root.add_child(spot)
+	await _tap(spot)
+	_ck("點空白處 → 離開結算", gone[0] == 1)
 	print("[battle_ui] fails=", fails)
 	quit(1 if fails else 0)

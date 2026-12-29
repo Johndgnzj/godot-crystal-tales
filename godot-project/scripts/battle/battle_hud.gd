@@ -29,6 +29,7 @@ const CMD_ART := ["gem_atk", "gem_skill", "gem_item", "gem_run"]
 const CMD_X := [78.0, 190.0, 290.0, 388.0]
 const ROW := Vector2(420, 58)
 const PARTY_X := 456.0                ## 隊伍狀態從這裡排到右緣
+const WIDE := 380.0                    ## 結算內容欄寬
 const TRACK := Rect2(620, 48, 440, 0) ## 行動順序的軌道
 ## 半身像裁切：[臉中心 x, 頂 y, 邊長]，皆為佔圖寬的比例
 const BUST := {"ludo": [.5, .0, .62], "marin": [.5, .0, .68], "alan": [.5, .0, .5]}
@@ -84,13 +85,16 @@ var pointer: TextureRect
 var ring_turn: MeshInstance3D
 var ring_aim: MeshInstance3D
 var result: Control = null
-var result_text: Label
+var result_page: VBoxContainer
+var before := {}                       ## 開打前的等級、技能、金幣、道具，結算時比較用
 var digits: Texture2D = load("res://assets/ui/dmg_digits.png")
 var clock := 0.0
 
 
 func setup(machine: Node) -> void:
 	b = machine
+	before = {"gold": GameState.gold, "inv": GameState.item_inv.duplicate(), "gear": GameState.eq_inv.size()}
+	for u in b.heroes: before[u.id] = {"lv": u.lv, "sk": u.sk.duplicate()}
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_wash(Rect2(0, size.y - 250, size.x, 250), Color(.012, .02, .055, .90), Vector4(0, .95, 0, 0)))
@@ -740,54 +744,141 @@ func _build_result(won: bool) -> void:
 	result.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(result)
 	# 勝利時只壓暗左側，右側留給主角
-	result.add_child(_wash(Rect2(0, 0, size.x * (.68 if won else 1.0), size.y), Color(.012, .02, .055, .93), Vector4(0, 0, .55 if won else 0.0, 0)))
-	var tone := Color("ffe3a0") if won else Color("ff9a80")
-	if won:
-		var g := _art("glow", Vector2(420, 420))
-		g.position = Vector2(-10, -96)
-		g.modulate.a = .55
-		result.add_child(g)
-	result.add_child(_put(_text("勝利" if won else "敗北", 84, tone), Rect2(84, 50, 400, 120)))
-	var line := _art("line_l", Vector2(600, 40))
-	line.stretch_mode = TextureRect.STRETCH_SCALE
-	line.position = Vector2(76, 158)
-	result.add_child(line)
-	var y := 204.0
-	if won:
-		for u in b.heroes:
-			var pic := _bust(u, 82)
-			pic.position = Vector2(76, y - 14)
-			result.add_child(pic)
-			result.add_child(_put(_text(u.name, 23), Rect2(172, y - 4, 160, 34)))
-			result.add_child(_put(_text("Lv %d" % u.lv, 19, GOLD), Rect2(300, y - 2, 90, 32)))
-			var need := ExpNeed.exp_need(int(u.lv))
-			var bar := _bar(ATB_COL, Vector2(400, 12))
-			bar.node.position = Vector2(172, y + 34)
-			bar.shown = 0.0
-			_set_bar(bar, u.exp if need > 0 else 1.0, maxf(1, need), 0)
-			result.add_child(bar.node)
-			result.add_child(_put(_text("再 %d 經驗升級" % (need - int(u.exp)) if need > 0 else "已滿級", 15, PALE), Rect2(372, y, 200, 30), HORIZONTAL_ALIGNMENT_RIGHT))
-			y += 66
-	var px := 19                          # 多人同時升級時訊息很長，縮小字級直到不壓到按鈕
-	while px > 13 and Serif.get_multiline_string_size(b.win_msg, HORIZONTAL_ALIGNMENT_LEFT, 520, px).y > size.y - 116 - y: px -= 1
-	var text := _put(_text(b.win_msg, px), Rect2(84, y + 4, 520, 0))
-	result_text = text
-	text.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	text.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
-	result.add_child(text)
-	var bag := HBoxContainer.new()
-	bag.position = Vector2(400, size.y - 96)
-	for d in b.win_drops:
-		var path := String(d.get("icon") if d.get("icon") else "")
-		if ResourceLoader.exists(path): bag.add_child(_picture(load(path), 60))
-	result.add_child(bag)
-	# 「繼續」是一條點得到的金色光帶
-	var ok := _touch(Rect2(64, size.y - 104, 300, 76), func(e: InputEvent): if b._is_click(e): b._on_result_confirm())
-	ok.add_child(_wash(Rect2(0, 6, 300, 64), Color(.80, .52, .16, .78), Vector4(.12, .12, .5, .12)))
-	var gem := _art("gem_atk" if not won else "gem_skill", Vector2(56, 71))
-	gem.position = Vector2(8, 2)
+	result.add_child(_wash(Rect2(0, 0, size.x * (.62 if won else 1.0), size.y), Color(.012, .02, .05, .92), Vector4(0, 0, .48 if won else 0.0, 0)))
+	if won: result.add_child(_wash(Rect2(size.x * .5 - 300, size.y - 130, 600, 130), Color(.012, .02, .05, .8), Vector4(.45, .6, .45, 0)))
+	var title := _put(_plain("勝\n利" if won else "敗\n北", 58), Rect2(60, 56, 70, 170), HORIZONTAL_ALIGNMENT_CENTER)
+	result.add_child(title)
+	var rule := _hair(Vector2(1, size.y - 128))
+	rule.position = Vector2(152, 64)
+	result.add_child(rule)
+	result_page = VBoxContainer.new()
+	result_page.position = Vector2(184, 62)
+	result_page.custom_minimum_size.x = WIDE
+	result_page.mouse_filter = MOUSE_FILTER_IGNORE
+	result_page.add_theme_constant_override("separation", 0)
+	result.add_child(result_page)
+	if won: _fill_result()
+	else: result_page.add_child(_plain(b.win_msg, 20))
+	# 點任何地方都能繼續；淡入完成前不收，避免戰鬥中連點直接跳過結算
+	var ok := _touch(Rect2(Vector2.ZERO, size), func(e: InputEvent): if b._is_click(e) and result.modulate.a >= 1.0: b._on_result_confirm())
+	var word := _plain("繼續" if won else "回到鎮上", 25)
+	var w := 38.0 + word.get_minimum_size().x
+	var gem := _art("gem_skill" if won else "gem_atk", Vector2(26, 33))
+	gem.position = Vector2((size.x - w) * .5, size.y - 86)
 	ok.add_child(gem)
-	ok.add_child(_put(_text("繼續" if won else "回到鎮上", 28), Rect2(80, 14, 200, 48)))
+	ok.add_child(_put(word, Rect2((size.x - w) * .5 + 38, size.y - 92, w - 38, 46)))
 	result.add_child(ok)
 	result.modulate.a = 0.0
-	create_tween().tween_property(result, "modulate:a", 1.0, .35)
+	create_tween().tween_property(result, "modulate:a", 1.0, .5)
+
+
+func _fill_result() -> void:
+	var gain := Control.new()
+	gain.custom_minimum_size.y = 38
+	var x := 0.0
+	for g in [["經驗", b.win_exp], ["金幣", GameState.gold - before.gold]]:
+		x = _on_line(gain, _plain(g[0], 16, PALE), x, 28) + 10
+		x = _on_line(gain, _plain("%d" % g[1], 26), x, 28) + 32
+	result_page.add_child(gain)
+	result_page.add_child(_space(Vector2(0, 20)))
+	var points := false
+	for u in b.heroes:
+		var was: Dictionary = before[u.id]
+		var up: bool = u.lv > was.lv
+		points = points or up
+		var need := ExpNeed.exp_need(int(u.lv))
+		var row := Control.new()
+		row.custom_minimum_size = Vector2(WIDE, 46)
+		_on_line(row, _plain(u.name, 22), 0, 25)
+		_on_line(row, _plain("Lv %d → %d" % [was.lv, u.lv] if up else "Lv %d" % u.lv, 18, GOLD if up else PALE), 100, 25)
+		var tail := WIDE
+		if need > 0: tail = _on_line(row, _plain("%d" % (need - int(u.exp)), 16, PALE), WIDE, 25, true) - 6
+		_on_line(row, _plain("升級所需經驗" if need > 0 else "已滿級", 16, PALE), tail, 25, true)
+		var under := _hair(Vector2(WIDE, 2))
+		under.position.y = 37
+		row.add_child(under)
+		var fill := ColorRect.new()
+		fill.color = GOLD if up else IVORY
+		fill.position.y = 37
+		fill.size = Vector2(0, 2)
+		fill.mouse_filter = MOUSE_FILTER_IGNORE
+		row.add_child(fill)
+		create_tween().tween_property(fill, "size:x", WIDE * (clampf(float(u.exp) / need, 0, 1) if need > 0 else 1.0), .9).set_delay(.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		result_page.add_child(row)
+		var learned := PackedStringArray()
+		for id in u.sk:
+			if u.sk[id] and not was.sk.get(id, 0): learned.append(ContentDB.get_skill(id).display_name)
+		if not learned.is_empty(): result_page.add_child(_note("習得　" + "、".join(learned), GOLD))
+		result_page.add_child(_space(Vector2(0, 12)))
+	if points: result_page.add_child(_note("可到選單分配新的屬性點與技能點", PALE))
+	var things := GridContainer.new()
+	things.columns = 2
+	things.add_theme_constant_override("h_separation", 0)
+	things.add_theme_constant_override("v_separation", 4)
+	for id in GameState.item_inv:
+		var more: int = int(GameState.item_inv[id]) - int(before.inv.get(id, 0))
+		var def: ItemDef = ContentDB.get_item(id)
+		if more > 0 and def != null: things.add_child(_thing(def.icon, def.display_name + (" ×%d" % more if more > 1 else "")))
+	for id in GameState.eq_inv.slice(before.gear):
+		var gear: EquipmentDef = ContentDB.get_equipment(id)
+		if gear != null: things.add_child(_thing(gear.icon, gear.display_name))
+	if things.get_child_count() > 0:
+		result_page.add_child(_space(Vector2(0, 14)))
+		result_page.add_child(_plain("獲得", 16, PALE))
+		result_page.add_child(_space(Vector2(0, 6)))
+		var pad := MarginContainer.new()
+		pad.add_theme_constant_override("margin_left", 20)
+		pad.add_child(things)
+		result_page.add_child(pad)
+	if b.win_note != "":
+		result_page.add_child(_space(Vector2(0, 18)))
+		result_page.add_child(_plain(b.win_note, 18))
+
+
+## 結算畫面的字：不描邊，只留一點影子。
+func _plain(text: String, px: int, color := IVORY) -> Label:
+	var l := _text(text, px, color)
+	l.add_theme_constant_override("outline_size", 0)
+	l.size_flags_vertical = SIZE_SHRINK_CENTER
+	return l
+
+
+## 不同字級的字底部對齊，回傳另一側的邊緣。數字的底比中文高，往下補 1～2 像素。
+func _on_line(box: Control, l: Label, x: float, base: float, right := false) -> float:
+	var s := l.get_minimum_size()
+	if l.text.unicode_at(0) < 0x2e80: base += 1 if l.get_theme_font_size("font_size") <= 16 else 2
+	l.position = Vector2(x - s.x if right else x, base - Serif.get_ascent(l.get_theme_font_size("font_size")))
+	box.add_child(l)
+	return x - s.x if right else x + s.x
+
+
+func _note(text: String, color: Color) -> Label:
+	var l := _plain(text, 17, color)
+	l.custom_minimum_size.x = WIDE
+	l.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
+	return l
+
+
+func _hair(size_: Vector2) -> ColorRect:
+	var c := ColorRect.new()
+	c.color = Color(IVORY, .24)
+	c.size = size_
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	return c
+
+
+func _space(size_: Vector2) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = size_
+	c.mouse_filter = MOUSE_FILTER_IGNORE
+	return c
+
+
+func _thing(icon: Variant, name_: String) -> Control:
+	var h := HBoxContainer.new()
+	h.custom_minimum_size = Vector2(180, 38)
+	h.add_theme_constant_override("separation", 10)
+	var path := String(icon if icon else "")
+	h.add_child(_picture(load(path) if ResourceLoader.exists(path) else null, 34))
+	h.add_child(_plain(name_, 18))
+	return h
