@@ -1,7 +1,7 @@
 extends SceneTree
 ## 逐一核對每個出入口：從該圖的每個落點，用方向鍵實際走進每個出口（途中避開其他出口與門），
 ## 確認到對的地圖、站在對的落點、按住方向鍵不會又被傳走，且兩邊出口互相對應；另查有條件的出口與室內的門。
-## 寶箱與撿取物也逐一走過去按互動鍵，確認真的拿得到。
+## 寶箱與撿取物也逐一走過去按互動鍵，確認真的拿得到；開箱前後從八個方向推，都走不上寶箱。
 ##   godot --headless --fixed-fps 60 --path godot-project -s res://tests/check_exits.gd [-- Town EFA …]
 ## 隨機遭遇與過場關閉。只用自己新增的存檔槽，結束時刪除。
 
@@ -76,10 +76,44 @@ func _check(id: String) -> void:
 			_expect(off < 16.0 and stay and _here(to), "%s 由 %s 走 %s 到 %s.%s（落點差 %.0f，按著 %s 一秒後在 %s）" % [id, s, n, to, at, off, keys, current_scene.scene_id])
 	for d in current_scene.door_list.duplicate(true) if id == "Town" else []: await _door(id, d)
 	await _enter(id, "start")
-	for c in current_scene.chest_list.duplicate(): await _take(id, c.id, func(): return current_scene._find_near_chest().get("id") == c.id, func(): return gs.chest_is_opened(c.id))
+	for c in current_scene.chest_list.duplicate():
+		await _push(id, c, "開箱前")
+		await _take(id, c.id, func(): return current_scene._find_near_chest().get("id") == c.id, func(): return gs.chest_is_opened(c.id))
+		await _push(id, c, "開箱後")
 	await _enter(id, "start")
 	for z in _zones_all().filter(func(z): return z.has_method("investigate")).map(func(z): return z.name):
 		await _take(id, z, func(): return current_scene._find_near_pickup() == _zone(z), func(): return not _zone(z).visible)
+
+
+## 從寶箱四周走得到的位置，按住方向鍵朝寶箱推，腳下的碰撞框不能壓到寶箱模型。
+func _push(id: String, c: Dictionary, when: String) -> void:
+	await _enter(id, "start")
+	var p := _player()
+	var seen: Array = _search(p.global_position).seen.keys()
+	var mid := Vector2(c.tx + .5, c.ty + .5) * 32.0
+	var box := Rect2()
+	for m in current_scene.get_node("View3D").chests.filter(func(e): return e[0] == c.id)[0].slice(1).filter(func(n): return n.visible)[0].find_children("*", "MeshInstance3D", true, false):
+		var a: AABB = m.global_transform * m.get_aabb()
+		var r := Rect2(a.position.x * 32.0, a.position.z * 32.0, a.size.x * 32.0, a.size.z * 32.0)
+		box = r if box.size == Vector2.ZERO else box.merge(r)
+	var feet: CollisionShape2D = p.get_node("Shape")
+	var tried := 0
+	var on := 0.0      # 壓到寶箱最深幾像素
+	for d in [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+		var near := seen.filter(func(at): return at.distance_to(mid + d * 40.0) < 9.0)
+		if near.is_empty(): continue
+		tried += 1
+		p.global_position = near[0]
+		var keys := []
+		if d.x != 0: keys.append("move_left" if d.x > 0 else "move_right")
+		if d.y != 0: keys.append("move_up" if d.y > 0 else "move_down")
+		_hold(keys)
+		for i in 40:
+			await physics_frame
+			var over := Rect2(feet.global_position - feet.shape.size / 2.0, feet.shape.size).intersection(box).size
+			on = maxf(on, minf(over.x, over.y))
+		_hold([])
+	_expect(tried > 0 and on < 1.0, "%s %s %s：從 %d 個方向推，走不上去（最多壓到 %.1f 像素）" % [id, c.id, when, tried, on])
 
 
 ## 由起點走到摸得到的最近位置，按互動鍵，確認拿到了。
