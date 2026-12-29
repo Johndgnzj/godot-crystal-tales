@@ -13,3 +13,4 @@ sell = 7
 stats = {
 "pdef": 1.0
 }
+icon = "res://assets/icons/leather_cord_charm.png"

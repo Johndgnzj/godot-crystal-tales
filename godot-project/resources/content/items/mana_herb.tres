@@ -14,3 +14,6 @@ power = 30.0
 effect = "單體回復 30 MP。"
 buy = 40
 sell = 12
+desc = "葉脈會發出微光的藍色香草，嚼一口，腦袋就像被泉水洗過。"
+source = ""
+icon = "res://assets/icons/mana_herb.png"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/chest_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "nm_a_1"
+map = "NMA"
+tier = "common"
+loot = [{"type": "gold", "amount": 40}, {"type": "item", "id": "potion", "count": 1}]

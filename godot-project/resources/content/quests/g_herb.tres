@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "找村口的米拉談談"
+done_when = "mira2>=1"
+targets = PackedStringArray("Town/@mira")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "採集發光的鏡草"
+hint = "葉子泛銀光，躲在白花叢或大樹底下。第一株就在森林入口，其餘要再往東。"
+done_when = "herb>=3"
+count_key = "herb"
+need = 3
+targets = PackedStringArray("EFA/PickupHerb0!herb_p0", "EFB/PickupHerb!herb_p1", "EFD/PickupHerb!herb_p2")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+text = "把鏡草交給米拉"
+done_when = "fq_herb>=1"
+targets = PackedStringArray("Town/@mira")
+
+[resource]
+script = ExtResource("1")
+id = "g_herb"
+title = "採藥・鏡草"
+kind = "guild"
+giver = "米拉"
+summary = "東之森的藥草最近都採不到了。米拉需要三株鏡草熬藥。"
+start_when = "reg>=1"
+done_when = "fq_herb>=1"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])
+reward_gold = 60
+reward_items = {"potion": 3, "mana_herb": 2}

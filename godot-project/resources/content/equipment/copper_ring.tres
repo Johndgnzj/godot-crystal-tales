@@ -13,3 +13,4 @@ sell = 8
 stats = {
 "patk": 1.0
 }
+icon = "res://assets/icons/copper_ring.png"

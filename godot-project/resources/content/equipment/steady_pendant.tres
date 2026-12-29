@@ -15,3 +15,4 @@ stats = {
 "mdef": 2.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/steady_pendant.png"

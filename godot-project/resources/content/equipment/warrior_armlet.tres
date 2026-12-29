@@ -14,3 +14,4 @@ stats = {
 "patk": 3.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/warrior_armlet.png"

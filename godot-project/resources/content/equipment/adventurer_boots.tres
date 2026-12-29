@@ -16,3 +16,4 @@ stats = {
 "hp": 5.0
 }
 attr_type = "agi"
+icon = "res://assets/icons/adventurer_boots.png"

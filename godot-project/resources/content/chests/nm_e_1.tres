@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ChestDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/chest_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "nm_e_1"
+map = "NME"
+tier = "hidden"
+loot = [{"type": "item", "id": "mana_herb", "count": 2}, {"type": "item", "id": "crystal_shard", "count": 2}]

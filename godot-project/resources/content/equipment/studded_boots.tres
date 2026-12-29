@@ -14,3 +14,4 @@ stats = {
 "pdef": 2.0
 }
 attr_type = "str"
+icon = "res://assets/icons/studded_boots.png"

@@ -14,3 +14,4 @@ stats = {
 "hp": 20.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/vital_ring.png"

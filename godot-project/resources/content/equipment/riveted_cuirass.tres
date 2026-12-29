@@ -15,3 +15,4 @@ stats = {
 }
 rarity = "uncommon"
 attr_type = "str"
+icon = "res://assets/icons/riveted_cuirass.png"

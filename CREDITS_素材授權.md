@@ -278,6 +278,10 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
   ※ 遊戲定名：水晶傳說：路德篇 Tale of Crystal: The Legend of Ludo（主標 水晶傳說／Tale of Crystal ＋ 副標 路德篇／The Legend of Ludo）；曾誤植「水晶奇譚」「水晶戰記」，已更正。
   專案資料夾 crystal-quest 維持為代號。
 
+## 道具與裝備圖示（2026-12-28）
+
+- `assets/icons/*.png`（93 張，128×128）：協作 Agent 以 Blender 程式建模、Cycles 算圖後轉成像素圖，自製，沒有外部素材或 AI 產圖。取代原 `assets/icons/wolf_fang.png`（imagegen 版）。規格見 `docs/design/道具武器設計.md` §三。
+
 ## 第一章事件 CG（2026-08-16）
 
 - `assets/cg/cg_s1_bear.png`（亞倫救場）、`cg_s3_alan_fall.png`（亞倫斷後）、`cg_s6_curse.png`（黑水晶爆發／瑪琳中咒）、`cg_s6_report.png`（章末床邊）：**Gemini（gemini-2.5-flash-image）** 以 `menuart_alan/ludo/marin.png` 立繪為 `--ref-image` 參考生成，與角色立繪同款動漫賽璐璐風；經 John 驗收（2026-08-16）後去邊裁切 16:9 整合。原圖保存於 `assets-source/cg/`；提示詞作者 John／協作 Agent。規格見 `docs/design/事件演出規格.md`，由過場 `.tres` 的 `image` 欄位載入（dialogue_box 事件 CG 圖層顯示）。
