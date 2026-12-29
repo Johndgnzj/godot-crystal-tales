@@ -46,7 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var confirm := false
 	if event.is_action_pressed("ui_accept"):
 		confirm = true
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION:   # 觸控會另外模擬一次滑鼠，兩個都算會一次跳兩句
 		confirm = true
 	elif event is InputEventScreenTouch and event.pressed:
 		confirm = true
