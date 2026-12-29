@@ -58,6 +58,14 @@ func _run() -> void:
 	_ck("斜推右下：move_right + move_down 同時 held",
 		Input.is_action_pressed("move_right") and Input.is_action_pressed("move_down"))
 
+	# 輕推繞一圈：任何角度都要有方向（iPad 實測轉向頓挫的回歸測試）
+	var gaps := 0
+	for a in range(0, 360, 3):
+		_drag(stick + Vector2.from_angle(deg_to_rad(a)) * 32.0)
+		if not ["move_up", "move_down", "move_left", "move_right"].any(func(k): return Input.is_action_pressed(k)): gaps += 1
+	_ck("輕推繞一圈：沒有無方向的空檔", gaps == 0)
+	_drag(stick + Vector2(60, 60))
+
 	# 地圖情境（headless 無 current_scene，等同「不是游標式 UI」）：右下不該有按鈕，只有搖桿
 	_ck("地圖情境：右下不顯示按鈕", not tc._buttons[0]["visible"])
 
@@ -86,8 +94,23 @@ func _run() -> void:
 		not Input.is_action_pressed("ui_cancel") and not Input.is_action_pressed("move_right"))
 	_touch(Vector2(640, 200), false)
 
+	# 拇指還按著搖桿時，另一根手指要能當滑鼠點按鈕（走路遇敵後點「攻擊」沒反應的回歸測試）
+	_ck("觸控模式關掉引擎內建的觸控轉滑鼠", not Input.emulate_mouse_from_touch)
+	_touch(stick + Vector2(60, 0), true)
+	Input.flush_buffered_events()
+	_ck("只按搖桿：不算滑鼠點擊", not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	_touch(Vector2(640, 200), true, 1)
+	Input.flush_buffered_events()
+	_ck("搖桿按著，第二指點畫面：算滑鼠點擊", Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	_touch(Vector2(640, 200), false, 1)
+	Input.flush_buffered_events()
+	_ck("第二指放開：滑鼠放開，搖桿仍 held",
+		not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and Input.is_action_pressed("move_right"))
+	_touch(stick + Vector2(60, 0), false)
+
 	# 關閉（PC 無觸控螢幕的預設狀態）→ 觸控事件無效
 	tc.set_enabled(false)
+	_ck("關閉後：還原引擎內建的觸控轉滑鼠", Input.emulate_mouse_from_touch)
 	_touch(stick + Vector2(70, 0), true)
 	_ck("關閉後：搖桿無反應", not Input.is_action_pressed("move_right"))
 	_touch(stick + Vector2(70, 0), false)
