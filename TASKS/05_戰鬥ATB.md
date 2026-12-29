@@ -1,6 +1,6 @@
 # MOD-E　戰鬥系統（ATB）
 
-- Task 版本: v1.4
+- Task 版本: v1.5
 - 狀態: 實作中
 - 對應 GDevelop 系統: BATTLE_JS 全部（DEV_開發指南.md L56-59）
 - 規格來源: `specs/BATTLE_FORMULAS.md` F-3~F-8、F-11（F-9 EXP 縮放已於 spec v4.2 移除）；本模組是 spec 的
@@ -23,7 +23,7 @@
   `b.state`。**`target_ally` 是實作時回原始碼核對後補上的第 9 種狀態**——治療技能/補血道具都需要選我方
   目標（build_cq2.py L2762/L2780），任務檔原本列出的八種狀態清單少列了這個，屬於原始碼既有行為，不是
   自創需求）
-- `godot-project/scripts/battle/atb.gd`（F-7 公式，`ATB_K=1.05` 常數集中管理，附註標明來源是 Design
+- `godot-project/scripts/battle/atb.gd`（F-7 公式，`ATB_K=1.84` 常數集中管理，附註標明來源是 Design
   Tweaks 定案值，不是可隨意調的臨時參數）
 - `godot-project/scripts/battle/damage_calc.gd`（F-3~F-6、F-8，普攻/技能/道具/敵人技能傷害與治療，全部
   引用 `specs/BATTLE_FORMULAS.md` 條目編號作為程式碼註解錨點）

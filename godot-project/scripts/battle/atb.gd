@@ -9,7 +9,7 @@ extends RefCounted
 
 ## 全域速度倍率。**Design Tweaks 定案值，不是可隨意調整的臨時參數**——調整前必須先跟設計端（John）
 ## 確認，不要因為「覺得戰鬥步調太慢/太快」就直接改這個數字。see specs/BATTLE_FORMULAS.md F-7
-const ATB_K: float = 1.05
+const ATB_K: float = 1.84
 
 ## 敵人初始 ATB 上限（`random()*30`，見 F-7 v1.1 修正後的正確對應：build_cq2.py L2862）。
 const FOE_INITIAL_ATB_MAX: float = 30.0
