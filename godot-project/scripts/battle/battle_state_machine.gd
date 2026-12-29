@@ -77,14 +77,15 @@ var win_exp := 0
 var win_note := ""           ## 劇情戰的結語
 
 const SFX_LEAD := 0.2        ## 攻擊音效從起音到最響約 0.2 秒，提前這麼久播，聲音才會落在打中的瞬間
-const PUNCH_LEAD := 0.05     ## 敵人的 att_monster_punch.mp3 一開始就最響，幾乎不用提前
+const HIT_LEAD := 0.03       ## hit_*.mp3 與 att_monster_punch.mp3 一開始就最響，幾乎不用提前
 ## 我方技能的打擊畫面；沒列到的依屬性給魔法或重擊
 const SKILL_FX := {"power_strike": "heavy", "whirl": "slash_all", "flash": "heavy", "swift_stab": "gale"}
 ## 敵人普攻的打擊畫面；沒列到的用 blunt
 const FOE_FX := {"wolf": "claw", "bear": "claw", "bear_dire": "claw", "bird": "claw", "worm": "claw", "goblin": "slash", "goblin_chief": "heavy", "skeleton": "slash", "orc": "heavy", "wogol": "stab", "necro": "dark", "shadow_demon": "claw"}
 const FOE_RANGED := ["necro"]                ## 站在原地施法攻擊的敵人
 const ATTR_WTYPE := {"str": "sword", "agi": "dagger", "int": "staff"}   # weapon_type 留空時依 attr_type 推定
-const WTYPE_SFX := {"sword": "att_sword.mp3", "dagger": "att_blade.mp3", "claw": "att_blade.mp3", "staff": "att_staff.mp3"}
+## 打擊種類 → 命中音效；沒列到的（魔法、暗影）由呼叫端給
+const HIT_SFX := {"slash": "hit_slash.mp3", "slash_all": "hit_slash.mp3", "claw": "hit_slash.mp3", "stab": "hit_stab.mp3", "gale": "hit_stab.mp3", "blunt": "hit_blunt.mp3", "heavy": "hit_heavy.mp3"}
 
 var stage: BattleStage
 var hud: BattleHud
@@ -114,7 +115,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _pending_hits.is_empty():
 		_hit_in -= delta
-		if _hit_in <= (PUNCH_LEAD if "att_monster_punch.mp3" in _sounds else SFX_LEAD):
+		if _hit_in <= (HIT_LEAD if _sounds.any(func(f): return f.begins_with("hit_") or f == "att_monster_punch.mp3") else SFX_LEAD):
 			for f in _sounds: AudioManager.sfx(f)
 			_sounds = []
 		if _hit_in <= 0.0: _apply_pending_hits()
@@ -562,7 +563,7 @@ func _apply_one(ts: Array) -> void:
 		else:
 			var r := DamageCalc.phys_damage(a, t)
 			_banner(who + " 攻擊 " + whom + "，造成 " + str(r["dmg"]) + " 傷害" + ("（會心！）" if r["crit"] else ""))
-			_perform(a, "attack", [{"t": t, "dmg": float(r["dmg"]), "crit": bool(r["crit"]), "fx": fx}], true, [_atk_sfx(a)])
+			_perform(a, "attack", [{"t": t, "dmg": float(r["dmg"]), "crit": bool(r["crit"]), "fx": fx}], true, [HIT_SFX[fx]])
 
 	elif pd["t"] == "skill":
 		var sk: SkillDef = pd["sk"]
@@ -571,7 +572,7 @@ func _apply_one(ts: Array) -> void:
 		if sk.kind == "damage":
 			var dmg := DamageCalc.skill_damage(a, t, sk)
 			_banner(who + _skill_tag(a, sk) + "！" + whom + " 受到 " + str(dmg) + " 傷害")
-			_perform(a, _skill_anim(sk), [{"t": t, "dmg": float(dmg), "fx": _skill_fx(sk)}], sk.attr != "int", [_skill_sfx(a, sk)])
+			_perform(a, _skill_anim(sk), [{"t": t, "dmg": float(dmg), "fx": _skill_fx(sk)}], sk.attr != "int", [_skill_sfx(sk)])
 		else:
 			var gain := _room(t, "hp", DamageCalc.skill_heal(a, sk))
 			_banner(who + _skill_tag(a, sk) + "！" + whom + " 恢復 " + str(gain) + " HP")
@@ -603,7 +604,7 @@ func _apply_all(sk: SkillDef) -> void:
 		tot += dmg
 		hits.append({"t": f, "dmg": float(dmg), "fx": _skill_fx(sk)})
 	_banner(String(a.get("name", "")) + _skill_tag(a, sk) + "橫掃全體敵人！共 " + str(tot) + " 傷害")
-	_perform(a, _skill_anim(sk), hits, sk.attr != "int", [_skill_sfx(a, sk)])
+	_perform(a, _skill_anim(sk), hits, sk.attr != "int", [_skill_sfx(sk)])
 	_end_action(_act_time + 0.15)
 
 
@@ -723,7 +724,8 @@ func _foe_act(a: Dictionary) -> void:
 			_foe_miss(a, t3, " 閃開了 " + who + " 的【" + title + "】！", melee)
 			return
 		var r2 := DamageCalc.foe_named_skill_damage(a, t3, mult)
-		_perform(a, "skill" if not melee else "attack", [{"t": t3, "dmg": float(r2["dmg"]), "crit": bool(r2["crit"]), "fx": "heavy" if fx in ["slash", "blunt"] else fx}], melee, ["att_monster_punch.mp3"])
+		var hfx := "heavy" if fx in ["slash", "blunt"] else fx
+		_perform(a, "skill" if not melee else "attack", [{"t": t3, "dmg": float(r2["dmg"]), "crit": bool(r2["crit"]), "fx": hfx}], melee, [HIT_SFX.get(hfx, "att_monster_punch.mp3")])
 		_banner(who + " 使出【" + title + "】，對 " + String(t3.get("name", "")) + " 造成 " + str(r2["dmg"]) + " 傷害" + ("（會心！）" if r2["crit"] else ""))
 		_finish_foe()
 		return
@@ -739,7 +741,7 @@ func _foe_act(a: Dictionary) -> void:
 		_foe_miss(a, t, " 靈巧地閃開了 " + who + " 的攻擊！", melee)
 		return
 	var r4 := DamageCalc.phys_damage(a, t)
-	_perform(a, "attack", [{"t": t, "dmg": float(r4["dmg"]), "crit": bool(r4["crit"]), "fx": fx}], melee, ["att_monster_punch.mp3"])
+	_perform(a, "attack", [{"t": t, "dmg": float(r4["dmg"]), "crit": bool(r4["crit"]), "fx": fx}], melee, [HIT_SFX.get(fx, "att_monster_punch.mp3")])
 	_banner(who + " 攻擊 " + String(t.get("name", "")) + "，造成 " + str(r4["dmg"]) + " 傷害" \
 		+ ("（會心！）" if r4["crit"] else "") + ("（防禦中）" if bool(t.get("defending", false)) else ""))
 	_finish_foe()
@@ -759,7 +761,7 @@ func _foe_sweep(a: Dictionary, alive: Array, roll: Callable, line: String, fx: S
 		var r: Dictionary = roll.call(h)
 		tot += int(r["dmg"])
 		hits.append({"t": h, "dmg": float(r["dmg"]), "crit": bool(r["crit"]), "fx": fx})
-	_perform(a, anim, hits, melee, ["att_monster_punch.mp3"])
+	_perform(a, anim, hits, melee, [HIT_SFX.get(fx, "att_monster_punch.mp3")])
 	_banner(line + "全體共受到 " + str(tot) + " 傷害")
 	_finish_foe()
 
@@ -1018,12 +1020,5 @@ func _sfx_or(name: String, fallback: String) -> String:
 	return name if ResourceLoader.exists("res://assets/sfx/" + name) else fallback
 
 
-## 普攻音效。2026-07-28 John 要求「技能與攻擊音效互換」：普攻播原本的技能音，技能播武器音。
-func _atk_sfx(a: Dictionary) -> String:
-	return "att_magic.mp3" if _weapon_type(a) == "staff" else "att_sword_skill.mp3"
-
-
-func _skill_sfx(a: Dictionary, sk: SkillDef) -> String:
-	if sk.sfx != "":
-		return sk.sfx
-	return String(WTYPE_SFX.get(_weapon_type(a), "att_sword.mp3"))
+func _skill_sfx(sk: SkillDef) -> String:
+	return sk.sfx if sk.sfx != "" else HIT_SFX.get(_skill_fx(sk), "att_staff.mp3")
