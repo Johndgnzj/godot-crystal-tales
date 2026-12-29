@@ -1,265 +1,339 @@
 extends CanvasLayer
-## shop.tscn 的控制腳本 —— 商店 UI（買/賣兩頁籤）。
+## 商店 UI。上方分類（購買各類、販售各類），左邊商品清單，右邊詳情、隊員升降比較與成交鈕。
 ##
-## build_cq2.py 商店段落（openShop L1298-1300、else if(st.shop){…} L2167-2230）的 Godot 移植。
-## 沿用選單的共用面板 CqMenuPanel（原版註解：「商店（買/賣兩頁籤，複用選單面板元件）」）。
-##
-## 觸發：監聽 DialogueSystem.shop_requested(shop_id)（對話 action shop_gid/shop_hank 等會發此訊號，
-## 見 dialogue_system.gd _run_action）。開店時關閉選單（對應 openShop 的 st.menu=false）。
-##
-## 只做「現有已實作」的商店功能（見 TASKS/04_選單UI.md 已知風險）：買/賣道具與裝備。tier>=2 的第二章
-## 進貨閘門照原版保留（目前恆未進貨，因為沒有 ch2 旗標），但不新增任何第二章專屬商店功能。
-##
-## 資料/狀態異動：讀 ContentDB.get_shop()/get_item()/get_equipment()；買賣改 GameState.gold 與
-## eq_inv/inv_add/inv_use，成交後透過 SaveManager（若已註冊）自動存檔（對應原版每筆成交 saveGame()）。
-## 輸入走 CORE-6 InputBridge：move_left/right 切買賣、move_up/down 選、ui_accept 成交、ui_cancel 離開。
+## 觸發：監聽 DialogueSystem.shop_requested（對話 action shop_gid／shop_don）。開店時關閉選單。
+## 買賣規則同 build_cq2.py L2167-2230：買＝扣金幣入袋，賣＝sell 價；每筆成交自動存檔。
+## 上架與否見 ItemInfo.in_stock()。
+## 輸入：←→ 切分類、↑↓ 選商品、ui_accept 成交、ui_cancel 離開；觸控直接點。
 
 signal shop_opened
 signal shop_closed
 
-const CATN := {"consumable": "消耗", "material": "素材", "key": "重要"}
-const SLOTN := {"weapon": "武器", "armor": "防具", "boots": "靴子", "wrist": "護腕", "acc": "飾品"}
-const EQSTAT_N := {"patk": "物攻", "matk": "魔攻", "pdef": "物防", "mdef": "魔防", "dodge": "閃避", "crit": "會心", "hp": "生命", "mp": "法力",
-	"str": "力量", "agi": "敏捷", "int": "智力", "luck": "幸運", "spd": "行動", "acc": "命中", "critres": "抗爆", "critdmg": "爆傷"}   # v4.0
-const C_NO_AFFORD := Color(0.667, 0.549, 0.549)   # 170;140;140
+const SELL_CATS := ["消耗品", "素材", "裝備"]
 
-@onready var _panel: CqMenuPanel = $Panel
+@onready var _root: Control = $Root
 
 var _open := false
-var _shop_id := ""
-var _tab := 0        # 0=購買 1=販售
+var _shop: ShopDef
+var _tabs: Array = []        # [{"sell": bool, "cat": String}]
+var _tab := 0
 var _sel := 0
+var _qty := 1
 var _msg := ""
+var _dirty := true
+var _content: Control
+var _scroll := {}
 
 
 func _ready() -> void:
 	add_to_group("cq_shop")
-	DialogueSystem.shop_requested.connect(_on_shop_requested)
+	DialogueSystem.shop_requested.connect(open_shop)
 
 
 func is_open() -> bool:
 	return _open
 
 
-func _hit(action: String) -> bool:
-	return InputBridge.is_action_hit(action)
-
-
-func _on_shop_requested(shop_id: String) -> void:
-	open_shop(shop_id)
-
-
-## 對應 openShop(id)（L1298-1300）：設定商店狀態、關閉選單。
 func open_shop(shop_id: String) -> void:
-	_shop_id = shop_id
-	_tab = 0
-	_sel = 0
-	_msg = ""
+	_shop = ContentDB.get_shop(shop_id)
+	if _shop == null:
+		return
+	_tabs = []
+	for id in _shop.sell_ids:
+		var def := _def(id)
+		if def == null or not ItemInfo.in_stock(def):
+			continue
+		var t := {"sell": false, "cat": ItemInfo.category(def)}
+		if not _tabs.has(t):
+			_tabs.append(t)
+	for c in SELL_CATS:
+		_tabs.append({"sell": true, "cat": c})
+	_set_tab(0)
 	_open = true
-	var mnode := get_tree().get_first_node_in_group("cq_menu")
-	if mnode != null and mnode.has_method("force_close"):
-		mnode.force_close()
+	_root.visible = true
+	var menu := get_tree().get_first_node_in_group("cq_menu")
+	if menu != null:
+		menu.force_close()
 	shop_opened.emit()
 
 
 func _close_shop() -> void:
 	_open = false
-	_panel.close_panel()
+	_root.visible = false
+	AudioManager.sfx("return.mp3")
 	shop_closed.emit()
 
 
 func _process(_delta: float) -> void:
 	if not _open:
 		return
-	if not ContentDB.is_loaded:
-		return
-
-	var shop: ShopDef = ContentDB.get_shop(_shop_id)
-	var shop_name := shop.display_name if shop != null else "商店"
-
-	var lists := _build_lists(shop)
-	var buy_list: Array = lists["buy"]
-	var sell_list: Array = lists["sell"]
-
-	# ---- 輸入（L2184-2209）----
-	if _hit("move_left") or _hit("move_right"):
-		_tab = _tab ^ 1
-		_sel = 0
-		_msg = ""
-	var list: Array = buy_list if _tab == 0 else sell_list
-	if _sel >= list.size():
-		_sel = max(0, list.size() - 1)
-	if _hit("move_up") and _sel > 0:
-		_sel -= 1
-		_msg = ""
-	if _hit("move_down") and _sel < list.size() - 1:
-		_sel += 1
-		_msg = ""
-	if _hit("ui_cancel"):
+	if InputBridge.is_action_hit("ui_cancel"):
 		_close_shop()
 		return
-	elif _hit("ui_accept") and _sel < list.size():
-		_do_transaction(list[_sel], list)
-
-	if not _open:
-		return
-	_render(buy_list, sell_list, shop_name)
-
-
-## 買/賣兩份清單（原本內嵌在 _process；抽出來讓「點商品列成交」的 handler 也拿得到同一份資料）。
-func _build_lists(shop: ShopDef) -> Dictionary:
-	# 買清單：shop.sell 的 id → 中繼資料；tier>=2 需 ch2（目前恆未進貨），對應 L2172-2175。
-	var buy_list: Array = []
-	if shop != null:
-		var ch2 := GameState.flag_get("ch2")
-		for sid in shop.sell_ids:
-			var bm := _item_meta(String(sid))
-			if bm.is_empty():
-				continue
-			if int(bm.get("tier", 0)) >= 2 and ch2 == 0:
-				continue
-			buy_list.append(bm)
-
-	# 賣清單：背包內 sell>0 的道具 ＋ 裝備袋內 sell>0 的裝備，對應 L2176-2183。
-	var sell_list: Array = []
-	var iv: Dictionary = GameState.inv_all()
-	for it_def in ContentDB.get_all_items():
-		var q := int(iv.get(it_def.id, 0))
-		if q > 0:
-			var sm := _item_meta(String(it_def.id))
-			if not sm.is_empty() and int(sm.get("sell", 0)) > 0:
-				sm["count"] = q
-				sell_list.append(sm)
-	var ecnt := {}
-	var euniq: Array = []
-	for eid in GameState.eq_inv:
-		if ContentDB.get_equipment(String(eid)) == null:
-			continue
-		if not ecnt.has(eid):
-			ecnt[eid] = 0
-			euniq.append(eid)
-		ecnt[eid] = int(ecnt[eid]) + 1
-	for eid in euniq:
-		var sm2 := _item_meta(String(eid))
-		if not sm2.is_empty() and int(sm2.get("sell", 0)) > 0:
-			sm2["count"] = int(ecnt[eid])
-			sell_list.append(sm2)
-	return {"buy": buy_list, "sell": sell_list}
+	if InputBridge.is_action_hit("move_left"):
+		_set_tab(posmod(_tab - 1, _tabs.size()))
+	if InputBridge.is_action_hit("move_right"):
+		_set_tab((_tab + 1) % _tabs.size())
+	var list := _list()
+	if InputBridge.is_action_hit("move_up") and _sel > 0:
+		_select(_sel - 1)
+	if InputBridge.is_action_hit("move_down") and _sel < list.size() - 1:
+		_select(_sel + 1)
+	if InputBridge.is_action_hit("ui_accept"):
+		_trade()
+	if _dirty:
+		_dirty = false
+		_rebuild()
 
 
-## 點商品列＝選它＋成交（等同鍵盤 ↑↓ 再 Enter）。TASKS/21 階段 2。
-func _on_row_clicked(index: int) -> void:
-	if not _open or not ContentDB.is_loaded:
-		return
-	var lists := _build_lists(ContentDB.get_shop(_shop_id))
-	var list: Array = lists["buy"] if _tab == 0 else lists["sell"]
-	if index >= list.size():
-		return
-	_sel = index
-	_msg = ""
-	_do_transaction(list[index], list)
+func _def(id: String) -> Resource:
+	var it := ContentDB.get_item(id)
+	return it if it != null else ContentDB.get_equipment(id)
 
 
-## 點頁籤文字＝切換買/賣（只有兩頁，toggle 就夠）。
-func _on_tab_clicked() -> void:
-	_tab = _tab ^ 1
-	_sel = 0
-	_msg = ""
+func _selling() -> bool:
+	return _tabs[_tab].sell
 
 
-## 對應成交邏輯 L2192-2209。tr 是 _item_meta 產出的中繼資料，list 是成交當下的清單（供賣出後 sel 夾動）。
-func _do_transaction(tr: Dictionary, list: Array) -> void:
-	var gold := GameState.gold
-	if _tab == 0:
-		var buy := int(tr.get("buy", 0))
-		if buy <= 0:
-			_msg = "這件不賣。"
-		elif gold < buy:
-			_msg = "金幣不足！"
-		else:
-			GameState.gold = gold - buy
-			if String(tr.get("kind", "")) == "eq":
-				GameState.eq_inv.append(tr["id"])
-			else:
-				GameState.inv_add(String(tr["id"]), 1)
-			_msg = "購買了 " + String(tr["name"]) + "（-" + str(buy) + "G）"
-	else:
-		var sell := int(tr.get("sell", 0))
-		GameState.gold = gold + sell
-		if String(tr.get("kind", "")) == "eq":
-			GameState.eq_inv.erase(tr["id"])
-		else:
-			GameState.inv_use(String(tr["id"]))
-		_msg = "賣出 " + String(tr["name"]) + "（+" + str(sell) + "G）"
-		# 對應 L2206：賣掉的是最後一列時游標上移（用成交當下的 list 長度判斷，跟原版一致）。
-		if _sel > 0 and _sel >= list.size() - 1:
-			_sel -= 1
-	_try_save()
-
-
-## 對應渲染段落 L2211-2229。
-func _render(buy_list: Array, sell_list: Array, shop_name: String) -> void:
-	var rows: Array = []
-	var vlist: Array = buy_list if _tab == 0 else sell_list
-	# maxi/mini（回傳 int）而非 max/min（回傳 Variant）：本專案把「型別從 Variant 推斷」當 error。
-	var base := maxi(0, mini(_sel - 5, vlist.size() - 11))
-	if base < 0:
-		base = 0
-	if vlist.size() == 0:
-		rows.append({"t": ("（目前沒有進貨的商品）" if _tab == 0 else "（沒有可販售的道具或裝備）"), "c": _panel.col_dim, "x": 180, "y": 214})
-	var i := base
-	while i < vlist.size() and i < base + 11:
-		var vi: Dictionary = vlist[i]
-		if _tab == 0:
-			var owned := GameState.inv_get(String(vi["id"])) if String(vi.get("kind", "")) == "item" else 0
-			var afford := GameState.gold >= int(vi.get("buy", 0))
-			var owned_str := ("（持有 " + str(owned) + "）") if owned > 0 else ""
-			var row := {"t": ("▶ " if i == _sel else "　 ") + "［" + String(vi["label"]) + "］" + String(vi["name"]) + "　" + str(int(vi.get("buy", 0))) + "G" + owned_str, "sel": i == _sel, "x": 180, "y": 206 + (i - base) * 26, "hw": 920, "click": _on_row_clicked.bind(i)}
-			if not afford:
-				row["c"] = C_NO_AFFORD
-			rows.append(row)
-		else:
-			rows.append({"t": ("▶ " if i == _sel else "　 ") + "［" + String(vi["label"]) + "］" + String(vi["name"]) + "　×" + str(int(vi.get("count", 0))) + "　售 " + str(int(vi.get("sell", 0))) + "G", "sel": i == _sel, "x": 180, "y": 206 + (i - base) * 26, "hw": 920, "click": _on_row_clicked.bind(i)})
-		i += 1
-	if _sel < vlist.size():
-		var desc := String(vlist[_sel].get("desc", ""))
-		rows.append({"t": "　" + (desc if desc != "" else "（無說明）"), "c": _panel.col_accent, "x": 180, "y": 508, "hw": 960})
-	var tab_str := ("【購買】" if _tab == 0 else " 購買 ") + "　" + ("【販售】" if _tab == 1 else " 販售 ")
-	var hint := (_msg + "　　" if _msg != "" else "") + "←→ 買/賣　↑↓ 選　Enter 成交　Esc 離開（也可直接點商品／頁籤）"
-	_panel.render(rows, [], {"title": shop_name, "tab": tab_str, "hint": hint, "tab_click": _on_tab_clicked})
-
-
-## 對應 itemMeta(id)（L1316-1322）：統一取任一 id（道具或裝備）的商店中繼資料。
-func _item_meta(id: String) -> Dictionary:
-	var it: ItemDef = ContentDB.get_item(id)
-	if it != null:
-		# ItemDef 無 tier 欄位（第一章道具皆 tier<2），tier 給 0 即「不受 ch2 閘門擋」，與原版
-		# bm.tier 為 undefined→falsy 的效果一致。
-		return {"id": id, "name": it.display_name, "buy": it.buy, "sell": it.sell, "cat": it.cat, "kind": "item", "tier": 0, "label": String(CATN.get(it.cat, "道具")), "desc": it.effect}
-	var e: EquipmentDef = ContentDB.get_equipment(id)
-	if e != null:
-		return {"id": id, "name": e.display_name, "buy": e.buy, "sell": e.sell, "slot": e.slot, "kind": "eq", "tier": e.tier, "label": String(SLOTN.get(e.slot, "裝備")), "desc": _eq_desc(e)}
-	return {}
-
-
-## 對應 eqDesc()（L1850-1854）：依 EQSTAT_N 順序列出非零屬性加成。
-func _eq_desc(e: EquipmentDef) -> String:
+## 目前分類的商品。
+func _list() -> Array:
+	var cat: String = _tabs[_tab].cat
 	var out: Array = []
-	for k in EQSTAT_N.keys():
-		var v := e.get_stat(k)
-		if v != 0.0:
-			out.append(String(EQSTAT_N[k]) + "+" + _num(v))
-	return " ".join(out)
+	if not _selling():
+		for id in _shop.sell_ids:
+			var def := _def(id)
+			if def != null and ItemInfo.in_stock(def) and ItemInfo.category(def) == cat:
+				out.append(def)
+	elif cat == "裝備":
+		for id: String in GameState.eq_inv:
+			var e := ContentDB.get_equipment(id)
+			if e != null and e.sell > 0 and not out.has(e):
+				out.append(e)
+	else:
+		out = ContentDB.get_all_items().filter(func(it: ItemDef) -> bool:
+			return it.sell > 0 and GameState.inv_get(it.id) > 0 and ItemInfo.category(it) == cat)
+	return out
 
 
-func _num(v) -> String:
-	var f := float(v)
-	if is_equal_approx(f, round(f)):
-		return str(int(round(f)))
-	return str(f)
+func _owned(def: Resource) -> int:
+	return GameState.eq_inv.count(def.id) if def is EquipmentDef else GameState.inv_get(def.id)
 
 
-func _try_save() -> void:
-	var save_mgr := get_node_or_null("/root/SaveManager")
-	if save_mgr != null and save_mgr.has_method("save_game"):
-		save_mgr.save_game()
+func _set_tab(i: int) -> void:
+	_tab = i
+	_scroll.clear()
+	_select(0)
+
+
+func _select(i: int) -> void:
+	_sel = i
+	_qty = 1
+	_msg = ""
+	_dirty = true
+	if _open:
+		AudioManager.sfx("cursor.mp3")
+
+
+func _max_qty(def: Resource) -> int:
+	if _selling():
+		return _owned(def)
+	return clampi(GameState.gold / def.buy, 1, 1 if def is EquipmentDef else 99) if def.buy > 0 else 1
+
+
+func _add_qty(n: int) -> void:
+	var list := _list()
+	if _sel < list.size():
+		_qty = clampi(_qty + n, 1, _max_qty(list[_sel]))
+		AudioManager.sfx("cursor.mp3")
+		_dirty = true
+
+
+## 成交：買或賣 _qty 件目前選取的商品。
+func _trade() -> void:
+	var list := _list()
+	if _sel >= list.size():
+		return
+	var def: Resource = list[_sel]
+	_dirty = true
+	if _selling():
+		GameState.gold += def.sell * _qty
+		for i in _qty:
+			if def is EquipmentDef:
+				GameState.eq_inv.erase(def.id)
+		if def is ItemDef:
+			GameState.inv_add(def.id, -_qty)
+		_msg = "賣出%s×%d，收下 %d 金幣。" % [def.display_name, _qty, def.sell * _qty]
+		_sel = clampi(_sel, 0, maxi(0, _list().size() - 1))
+	else:
+		var cost: int = def.buy * _qty
+		if GameState.gold < cost:
+			_msg = "金幣不夠，還差 %d。" % (cost - GameState.gold)
+			AudioManager.sfx("return.mp3")
+			return
+		GameState.gold -= cost
+		if def is EquipmentDef:
+			GameState.eq_inv.append(def.id)
+			_msg = "買下%s了，記得到「角色→裝備」換上。" % def.display_name
+		else:
+			GameState.inv_add(def.id, _qty)
+			_msg = "買下%s×%d。" % [def.display_name, _qty]
+	_qty = 1
+	AudioManager.sfx("learn.mp3")
+	SaveManager.save_game()
+
+
+# =========================================================================
+# 畫面
+# =========================================================================
+
+func _rebuild() -> void:
+	if _content != null:
+		_content.queue_free()
+	_content = Control.new()
+	_content.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(_content)
+	var dim := ColorRect.new()
+	dim.color = Color(0.02, 0.02, 0.05, 0.85)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_content.add_child(dim)
+	var col := VBoxContainer.new()
+	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = 40
+	col.offset_right = -40
+	col.offset_top = 24
+	col.offset_bottom = -24
+	col.add_theme_constant_override("separation", 12)
+	_content.add_child(col)
+
+	# 店名、招呼語、金幣、離開
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 16)
+	col.add_child(head)
+	head.add_child(PixelUI.label(_shop.display_name, 28, PixelUI.GOLD, 5))
+	head.add_child(PixelUI.label(_shop.greet, 16, PixelUI.SUBTLE))
+	head.add_child(PixelUI.spacer())
+	head.add_child(PixelUI.picture(load(PixelUI.ICON_DIR + "gold.png"), 34))
+	head.add_child(PixelUI.label("%d" % GameState.gold, 24, PixelUI.GOLD))
+	var leave := PixelUI.button("離開", PixelUI.WHITE, 18)
+	leave.custom_minimum_size = Vector2(92, 48)
+	leave.pressed.connect(_close_shop)
+	head.add_child(leave)
+
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 7)
+	col.add_child(bar)
+	for i in _tabs.size():
+		if i == 0 or _tabs[i].sell != _tabs[i - 1].sell:
+			if i > 0:
+				bar.add_child(PixelUI.spacer())
+			var t := PixelUI.label("販售" if _tabs[i].sell else "購買", 18, PixelUI.CYAN)
+			t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			bar.add_child(t)
+		bar.add_child(PixelUI.tab_button(_tabs[i].cat, i == _tab, _set_tab.bind(i)))
+
+	var wrap := HBoxContainer.new()
+	wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	wrap.add_theme_constant_override("separation", 14)
+	col.add_child(wrap)
+	var list := _list()
+	var left := PixelUI.panel()
+	left.custom_minimum_size = Vector2(500, 0)
+	wrap.add_child(left)
+	var sl := PixelUI.scroll_list(_scroll, "goods")
+	left.add_child(sl[0])
+	if list.is_empty():
+		sl[1].add_child(PixelUI.label("沒有可以賣的%s。" % _tabs[_tab].cat, 17, PixelUI.DIM))
+	for i in list.size():
+		sl[1].add_child(_goods_row(i, list[i]))
+	wrap.add_child(_detail(list[_sel] if _sel < list.size() else null))
+
+
+func _goods_row(i: int, def: Resource) -> Control:
+	var r := PixelUI.row(_select.bind(i), i == _sel, 58)
+	r[0].name = "Goods%d" % i
+	r[1].add_child(PixelUI.item_icon(def, 46))
+	var nm := PixelUI.label(def.display_name, 19)
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r[1].add_child(nm)
+	if _owned(def) > 0:
+		r[1].add_child(PixelUI.label("持有 %d" % _owned(def), 15, PixelUI.SUBTLE, 3))
+	var price: int = def.sell if _selling() else def.buy
+	var pl := PixelUI.label("%d" % price, 19, PixelUI.GOLD if _selling() or GameState.gold >= price else PixelUI.BAD)
+	pl.custom_minimum_size = Vector2(48, 0)
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	r[1].add_child(pl)
+	r[1].add_child(PixelUI.picture(load(PixelUI.ICON_DIR + "gold.png"), 24))
+	return r[0]
+
+
+func _detail(def: Resource) -> Control:
+	var p := PixelUI.panel(PixelUI.PANEL_BG2)
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 11)
+	p.add_child(v)
+	if def == null:
+		v.add_child(PixelUI.para("冒險帶回來的素材和用不到的裝備，都可以在這裡換成金幣。", 17))
+		if _msg != "":
+			v.add_child(PixelUI.para(_msg, 17, PixelUI.GOOD))
+		return p
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 16)
+	v.add_child(head)
+	head.add_child(PixelUI.item_icon(def, 104))
+	var t := VBoxContainer.new()
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.alignment = BoxContainer.ALIGNMENT_CENTER
+	t.add_theme_constant_override("separation", 6)
+	head.add_child(t)
+	t.add_child(PixelUI.label(def.display_name, 26, PixelUI.GOLD, 5))
+	var tags := HBoxContainer.new()
+	tags.add_theme_constant_override("separation", 8)
+	tags.add_child(PixelUI.chip(ItemInfo.category(def), PixelUI.SUBTLE, 15))
+	tags.add_child(PixelUI.chip(ItemInfo.RARITY.get(def.rarity, ""), ItemInfo.rarity_color(def), 15))
+	if def is EquipmentDef and def.attr_type != "":
+		tags.add_child(PixelUI.chip(ItemInfo.ATTR[def.attr_type], PixelUI.CYAN, 15))
+	t.add_child(tags)
+	t.add_child(PixelUI.para(MenuLogic.eq_desc(def) if def is EquipmentDef else def.effect, 17, PixelUI.CYAN))
+	if def.desc != "":
+		v.add_child(PixelUI.para(def.desc, 16))
+
+	# 成交列放在比較表上面：右下角留給觸控的「取消」鈕
+	var act := HBoxContainer.new()
+	act.add_theme_constant_override("separation", 10)
+	v.add_child(act)
+	var top := _max_qty(def)
+	if top > 1:
+		for n in [-1, 0, 1]:
+			if n == 0:
+				var q := PixelUI.label("%d" % _qty, 24)
+				q.custom_minimum_size = Vector2(44, 0)
+				q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				act.add_child(q)
+				continue
+			var b := PixelUI.button("−" if n < 0 else "＋", PixelUI.WHITE, 22)
+			b.custom_minimum_size = Vector2(54, 54)
+			b.disabled = _qty + n < 1 or _qty + n > top
+			b.pressed.connect(_add_qty.bind(n))
+			act.add_child(b)
+	var total: int = (def.sell if _selling() else def.buy) * _qty
+	var can := _selling() or GameState.gold >= total
+	var go := PixelUI.button(("賣出　%d 金幣" if _selling() else "購買　%d 金幣") % total, PixelUI.GOLD if can else PixelUI.BAD, 20)
+	go.name = "Trade"
+	go.custom_minimum_size = Vector2(230, 54)
+	go.pressed.connect(_trade)
+	act.add_child(go)
+	if _msg != "":
+		v.add_child(PixelUI.para(_msg, 16, PixelUI.GOOD if can else PixelUI.BAD))
+
+	if def is EquipmentDef and not _selling():
+		v.add_child(PixelUI.label("換上之後", 17, PixelUI.GOLD))
+		for m: Dictionary in GameState.party:
+			var h := HBoxContainer.new()
+			h.add_theme_constant_override("separation", 14)
+			var nm := PixelUI.label(m.get("name", ""), 17)
+			nm.custom_minimum_size = Vector2(60, 0)
+			h.add_child(nm)
+			h.add_child(PixelUI.diff_line(MenuLogic.equip_diff(m, def.id)))
+			v.add_child(h)
+	return p

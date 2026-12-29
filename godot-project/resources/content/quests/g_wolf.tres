@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "打倒野狼，收集狼牙"
+hint = "野狼成群出沒在東之森較深的林地。"
+done_when = "wolf_fang>=2"
+count_key = "wolf_fang"
+need = 2
+targets = PackedStringArray("EFC", "EFD", "EFG", "EFH")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "把狼牙交給公會的緹娜"
+hint = "進公會後選「繳交狼牙」。"
+done_when = "fq_wolf>=1"
+targets = PackedStringArray("Town/@tina")
+
+[resource]
+script = ExtResource("1")
+id = "g_wolf"
+title = "討伐取證"
+kind = "guild"
+giver = "緹娜"
+summary = "森林裡的野狼越來越不怕人。獵狼，帶狼牙回來作證。"
+start_when = "reg>=1"
+done_when = "fq_wolf>=1"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])
+reward_gold = 120
+reward_equipment = PackedStringArray("hunter_bracer")

@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## menu_root.tscn 的控制腳本 —— 選單「框架＋分頁路由」（角色選單重設 3a 版）。
 ##
-## 取代舊版的「6 分頁文字列渲染器」：頂部 5 分頁列（角色/道具/地圖/稱號/系統）＋金幣，切換顯示對應
+## 取代舊版的「6 分頁文字列渲染器」：頂部 6 分頁列（角色/道具/任務/地圖/稱號/系統）＋金幣，切換顯示對應
 ## MenuPage；裝備併入角色子頁。各頁版面改由 Control 節點樹表達（見 scenes/ui/menu/*.gd、pixel_ui.gd），
 ## 本檔只負責「開關狀態機＋分頁路由＋輸入分派」，不再組 rows/bars。
 ##
@@ -21,10 +21,11 @@ extends CanvasLayer
 signal menu_opened
 signal menu_closed
 
-const TABS := ["角色", "道具", "地圖", "稱號", "系統"]
+const TABS := ["角色", "道具", "任務", "地圖", "稱號", "系統"]
 const _PAGE_SCRIPTS := [
 	preload("res://scenes/ui/menu/char_page.gd"),
 	preload("res://scenes/ui/menu/items_page.gd"),
+	preload("res://scenes/ui/menu/quests_page.gd"),
 	preload("res://scenes/ui/menu/map_page.gd"),
 	preload("res://scenes/ui/menu/titles_page.gd"),
 	preload("res://scenes/ui/menu/system_page.gd"),
@@ -84,7 +85,8 @@ func _build_ui() -> void:
 		b.text = TABS[i]
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_filter = Control.MOUSE_FILTER_STOP
-		b.add_theme_font_size_override("font_size", 18)
+		b.add_theme_font_size_override("font_size", 19)
+		b.custom_minimum_size = Vector2(82, 46)
 		b.add_theme_constant_override("outline_size", 4)
 		b.add_theme_color_override("font_outline_color", PixelUI.OUTLINE)
 		b.pressed.connect(_set_tab.bind(i))
@@ -104,7 +106,7 @@ func _build_ui() -> void:
 	close_btn.text = "×"
 	close_btn.focus_mode = Control.FOCUS_NONE
 	close_btn.mouse_filter = Control.MOUSE_FILTER_STOP
-	close_btn.custom_minimum_size = Vector2(42, 40)
+	close_btn.custom_minimum_size = Vector2(52, 46)
 	close_btn.add_theme_font_size_override("font_size", 20)
 	close_btn.add_theme_color_override("font_color", PixelUI.BAD)
 	close_btn.add_theme_color_override("font_hover_color", PixelUI.WHITE)
@@ -233,7 +235,7 @@ func _set_tab(i: int) -> void:
 
 func _refresh_frame(hint: String) -> void:
 	_gold_label.text = "金幣 %d" % GameState.gold
-	_hint_label.text = hint
+	_hint_label.text = "" if TouchControls.is_active() else hint   # 觸控時不顯示按鍵說明
 	for i in _tab_buttons.size():
 		_style_tab_button(_tab_buttons[i], i == tab)
 
@@ -279,12 +281,15 @@ func force_close() -> void:
 
 
 ## 供 HUD 右上角選單圖示點擊開啟（與 M 鍵同一條開啟路徑、同樣的防護：對話/商店進行中不開）。
-func request_open() -> void:
+## page 可指定直接開到哪個分頁（例：HUD 任務追蹤與公會告示板開「任務」）。
+func request_open(page: String = "角色") -> void:
 	if _open:
 		return
 	if DialogueSystem.is_busy() or _shop_open():
 		return
 	_open_menu()
+	if page != TABS[0]:
+		_set_tab(TABS.find(page))
 
 
 func _shop_open() -> bool:

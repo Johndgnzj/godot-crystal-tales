@@ -14,3 +14,4 @@ stats = {
 "dodge": 3.0
 }
 rarity = "uncommon"
+icon = "res://assets/icons/gale_earring.png"

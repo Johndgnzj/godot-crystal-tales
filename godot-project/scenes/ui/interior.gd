@@ -37,7 +37,7 @@ var _cmds: Array = []               # get_interior_commands() 結果：[{cmd,lab
 var _cursor := 0
 var _talk_kind := ""                # "talk"＝交談接力中；其餘＝單一功能/事件
 var _talk_queue: Array = []         # 交談接力剩餘主人（talkRest）
-var _row_labels: Array = []         # 指令列 Label，導覽時只更新前綴/顏色
+var _rows: Array[Button] = []        # 指令按鈕，導覽時只更新外框
 var _img_rect := Rect2()            # 室內大圖實際顯示矩形（供立繪錨定）
 var _accept_release_needed := false
 
@@ -102,6 +102,9 @@ func _run_cmd(c: Dictionary) -> void:
 	var cmd := str(c.get("cmd", ""))
 	if cmd == "leave":
 		leave_requested.emit()
+		return
+	if cmd == "board":
+		get_tree().get_first_node_in_group("cq_menu").request_open("任務")
 		return
 	if cmd == "talk":
 		_talk_kind = "talk"
@@ -193,42 +196,54 @@ func _set_portrait(id: String) -> void:
 
 func _rebuild_menu() -> void:
 	_cmds = DialogueSystem.get_interior_commands(_owner_ids)
+	if _owner_ids.has("tina") and GameState.flag_get("reg") == 1:
+		_cmds.insert(_cmds.size() - 1, {"cmd": "board", "label": "看告示板"})
 	if _cursor >= _cmds.size():
 		_cursor = 0
 	_render_menu()
 
 
-## 指令面板（左側，深色描邊面板＋描邊字；對齊 GDevelop IntCmdBg 左側佈局 L1894）。
+## 指令面板（左側）：每個指令一顆觸控尺寸的按鈕，下緣固定，指令多時往上長。
 func _render_menu() -> void:
 	for c in _menu.get_children():
 		c.queue_free()
-	_row_labels = []
+	_rows = []
 	var panel := PixelUI.panel()
-	panel.position = Vector2(72, 388)
-	panel.custom_minimum_size = Vector2(300, 0)
 	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 10)
+	vb.add_theme_constant_override("separation", 8)
 	panel.add_child(vb)
-	var title := PixelUI.label(str(_door.get("label", "")), PixelUI.F_NAME, PixelUI.GOLD)
-	vb.add_child(title)
+	vb.add_child(PixelUI.label(str(_door.get("label", "")), PixelUI.F_NAME, PixelUI.GOLD))
 	for i in _cmds.size():
-		var lbl := PixelUI.label("", PixelUI.F_ROW)
-		lbl.mouse_filter = Control.MOUSE_FILTER_STOP   # TASKS/21 階段 2：室內指令直接點
-		lbl.gui_input.connect(_on_row_gui_input.bind(i))
-		vb.add_child(lbl)
-		_row_labels.append(lbl)
+		var r := PixelUI.row(_on_row_pressed.bind(i), false, 50)
+		r[1].offset_left = 14
+		var lbl := PixelUI.label(str(_cmds[i].get("label", "")), 20)
+		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		r[1].add_child(lbl)
+		if _is_quest_cmd(_cmds[i]):
+			r[1].add_child(PixelUI.picture(load(PixelUI.ICON_DIR + "mark_side.png"), 30))
+		vb.add_child(r[0])
+		_rows.append(r[0])
 	_menu.add_child(panel)
+	panel.custom_minimum_size = Vector2(300, 0)
+	panel.position = Vector2(56, 660.0 - panel.get_combined_minimum_size().y)
 	_render_cursor()
 
 
-## 點指令列＝選它＋執行（等同鍵盤 ↑↓ 再 Enter）。停手條件與 _process 一致，避免對話／商店開著時誤觸。
-func _on_row_gui_input(event: InputEvent, index: int) -> void:
-	if not (event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_LEFT):
-		return
-	if not _active or DialogueSystem.is_busy() or _shop_open() or _menu_open():
-		return
-	if index >= _cmds.size():
+## 有禮物可拿、有委託進度的指令，標上驚嘆號。
+func _is_quest_cmd(c: Dictionary) -> bool:
+	var cmd := str(c.get("cmd", ""))
+	if cmd == "quest":
+		return GameState.flag_get("reg") == 0 and GameState.flag_get("ch1_step") >= 9
+	if cmd == "talk":
+		return QuestLog.active().any(func(q: QuestDef) -> bool:
+			return QuestLog.targets(q).any(func(t: Dictionary) -> bool:
+				return _owner_ids.has(t.node.trim_prefix("@")) and t.node in ["@gid", "@barton"]))
+	return not cmd in ["trade", "rest", "pray", "board", "leave"]
+
+
+## 點指令＝選它＋執行（等同鍵盤 ↑↓ 再 Enter）。停手條件與 _process 一致，避免對話／商店開著時誤觸。
+func _on_row_pressed(index: int) -> void:
+	if not _active or DialogueSystem.is_busy() or _shop_open() or _menu_open() or index >= _cmds.size():
 		return
 	_cursor = index
 	_render_cursor()
@@ -236,11 +251,10 @@ func _on_row_gui_input(event: InputEvent, index: int) -> void:
 
 
 func _render_cursor() -> void:
-	for i in _row_labels.size():
-		var sel: bool = i == _cursor
-		var lbl: Label = _row_labels[i]
-		lbl.text = ("▶ " if sel else "　") + str(_cmds[i].get("label", ""))
-		lbl.add_theme_color_override("font_color", PixelUI.SEL if sel else Color(0.82, 0.84, 0.9))
+	for i in _rows.size():
+		var st := PixelUI.selected_style(true) if i == _cursor else PixelUI.panel_style(Color(0.078, 0.086, 0.149, 0.7), 2)
+		for k in ["normal", "hover"]:
+			(_rows[i] as Button).add_theme_stylebox_override(k, st)
 
 
 func _shop_open() -> bool:

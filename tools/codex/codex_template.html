@@ -355,8 +355,8 @@ npcs:[
  {id:"hank",  name:"漢克",     role:"路德之父・退休冒險者", fn:["劇情"], gift:"臨別把當年用舊的佩劍傳給路德（gotSword）", desc:"路德之父，年輕時與瑪莎組隊闖蕩、混到 C 級上下就收手的退休冒險者。嘴硬心軟，把恐懼包裝成打壓；臨別把自己當年用舊的佩劍傳給路德。"},
  {id:"martha",name:"瑪莎",     role:"路德之母・退休冒險者", fn:["劇情"], gift:"偷塞自己冒險時代的護身戒（gotRing）", desc:"路德之母，漢克當年的隊友兼妻子，偏敏捷/斥候型、比漢克樂觀。用嘮叨掩飾擔心；把冒險時代的護身戒交給路德保平安。"},
  {id:"gid",   name:"吉德",     role:"道具店老闆",           fn:["商店","贈禮"], gift:"新客招待：藥水×2（gotPotion）", desc:"嗓門大、待客熱情的道具商。「補給要趁早，這是老冒險者的鐵則！」販售消耗品與飾品。"},
- {id:"gray",  name:"老葛雷",   role:"退休老礦工・水井旁",   fn:["委託"], gift:"（舊 POC）交還礦工頭盔（relic）→ 100G 謝禮", desc:"小節5 的私託人。老夥計一個個失蹤、官府當逃工不管，只有他知道礦工們絕不會丟下家人。三件 F 級委託全完成（fq==3）後才開口，託路德設法進入封鎖中的礦山——也是他提示森林深處老樹有烈火蜂蜜。"},
- {id:"mira",  name:"米拉",     role:"藥師",                 fn:["委託"], gift:"接委託贈「凝神耳環」（gotEar）；採齊鏡草×3 獎勵藥水×3", desc:"藥草舖的年輕藥師。F 級委託①「採藥·鏡草」的委託人：到東之森 EFA／EFB／EFD 各採一株會發光的鏡草（herb 0→3）再回來交付。"},
+ {id:"gray",  name:"老葛雷",   role:"退休老礦工・水井旁",   fn:["委託"], gift:"支線「故人之託」：交還阿吉的頭盔（relic）→ 100 金幣、守護墜飾", desc:"小節5 的私託人。老夥計一個個失蹤、官府當逃工不管，只有他知道礦工們絕不會丟下家人。三件 F 級委託全完成（fq==3）後才開口，託路德設法進入封鎖中的礦山——也是他提示森林深處老樹有烈火蜂蜜。"},
+ {id:"mira",  name:"米拉",     role:"藥師",                 fn:["委託"], gift:"接委託贈「凝神耳環」（gotEar）；採齊鏡草×3 獎勵 60 金幣、藥水×3、魔力草×2", desc:"藥草舖的年輕藥師。F 級委託①「採藥·鏡草」的委託人：到東之森 EFA／EFB／EFD 各採一株會發光的鏡草（herb 0→3）再回來交付。"},
  {id:"rossel",name:"羅素隊長", role:"南門守衛隊長",         fn:["劇情"], desc:"把守封鎖中的南方大道（舊 POC 動線）。新第一章不經過南門；他所守的路留待往公會總部的旅途再啟用。"},
  {id:"don",   name:"唐恩",     role:"鐵匠鋪・老鐵匠",       fn:["商店"], desc:"芳蕾鎮唯一的鐵匠，年邁、獨自經營鐵鋪。手藝普通偏差、愛把瑕疵講成「特色」；「好裝備得往大城找」的稀缺感由他鋪陳。"},
  {id:"warden",name:"礦山守衛", role:"公會派駐·礦山口",       fn:["劇情","關卡"], desc:"礦山封鎖後派來看守入口的守衛，嘴上說規矩、心裡想喝一杯。小節5 的關卡：拿蜂蜜酒（honey_mead）換放行，喝倒後路德一行才進得了礦山。"}
@@ -527,15 +527,16 @@ const ACTIONS=[
  ["register","登錄 F 級冒險者：reg=1，贈冒險者靴（adventurer_boots）"],
  ["heal","隊伍完全恢復（住宿／祈禱）"],
  ["give_sword / give_ring / give_potion","漢克的舊劍（gotSword）／瑪莎的護身戒（gotRing）／藥水×2（gotPotion）"],
- ["mira_start / mira_reward","F 委託①：贈凝神耳環開始採鏡草（gotEar・mira2=1）／交齊 3 株發藥水×3（mira2=2，fq_herb→fq+1）"],
- ["turnin_wolf","F 委託②：交狼牙×2 給緹娜 → +120G（fq_wolf→fq+1）"],
- ["rumor_dora / rumor_don / rumor_barton","F 委託③：向該鎮民打聽礦山耳語，rumor+1；湊滿 3 位→fq_rumor→fq+1"],
+ ["mira_start / mira_reward","F 委託①：贈凝神耳環開始採鏡草（gotEar・mira2=1）／交齊 3 株發 60 金幣、藥水×3、魔力草×2（mira2=2，fq_herb→fq+1）"],
+ ["turnin_wolf","F 委託②：交狼牙×2 給緹娜 → 120 金幣、獵人護腕（fq_wolf→fq+1）"],
+ ["rumor_dora / rumor_don / rumor_barton","F 委託③：向該鎮民打聽礦山耳語，rumor+1；湊滿 3 位→50 金幣、上級藥水、fq_rumor→fq+1"],
  ["s5_start","fq==3 後老葛雷託付私事 → ch1_step=10"],
  ["gid_brew","吉德把烈火蜂蜜調成蜂蜜酒（honey_wine=1）"],
  ["warden_pass","把蜂蜜酒遞給礦山守衛放行 → ch1_step=12"],
  ["shop_don / shop_gid","開啟鐵匠鋪／道具店商店介面"],
  ["give_earring","單獨贈凝神耳環（gotEar）"],
- ["ch1_take / ch1_reward・ch2_take / ch2_report・relic_turnin","舊 POC 三段式章節與阿吉頭盔支線的 action，新主線不觸發，待封存"]
+ ["relic_turnin","支線「故人之託」：交還阿吉的頭盔 → 100 金幣、守護墜飾（relic=2）"],
+ ["ch1_take / ch1_reward・ch2_take / ch2_report","舊 POC 三段式章節的 action，新主線不觸發，待封存"]
 ];
 
 /* ══════════ 任務（手寫 META：來源 docs/story/第一章任務攻略.md）══════════ */
@@ -574,9 +575,9 @@ const QUEST_MAIN=[
   ["ch1_step==13","芳蕾鎮","希雅穩住咒印、向緹娜回報","過場 s6_report","—","第一章完（setstep -1）"]]}
 ];
 const QUEST_FQ=[
- {t:"① 採藥·鏡草",who:"村口·米拉（reg==1 起）",do:"領凝神耳環（訂金）→ 東之森 EFA／EFB／EFD 各採 1 株 → 回米拉交付",cond:"herb==3 交付",rew:"凝神耳環、藥水 ×3",fl:"gotEar・mira2 → fq_herb → fq+1"},
- {t:"② 討伐取證",who:"公會·緹娜（告示板）",do:"到深層森林（EFC/D/G/H/I）獵野狼、湊狼牙 ×2 → 緹娜選單「繳交狼牙」",cond:"wolf_fang>=2 繳交",rew:"+120 金幣",fl:"fq_wolf → fq+1"},
- {t:"③ 打聽消息（耳語）",who:"鎮上·朵拉／唐恩／巴頓",do:"各聊一段礦山傳聞（純對話、無戰鬥，替礦山鋪陳）",cond:"rumor==3",rew:"—（鋪陳）",fl:"rumor_dora/don/barton → fq_rumor → fq+1"}
+ {t:"① 採藥·鏡草",who:"村口·米拉（reg==1 起）",do:"領凝神耳環（訂金）→ 東之森 EFA／EFB／EFD 各採 1 株 → 回米拉交付",cond:"herb==3 交付",rew:"凝神耳環（訂金）、60 金幣、藥水 ×3、魔力草 ×2",fl:"gotEar・mira2 → fq_herb → fq+1"},
+ {t:"② 討伐取證",who:"公會·緹娜（告示板）",do:"到深層森林（EFC/D/G/H/I）獵野狼、湊狼牙 ×2 → 緹娜選單「繳交狼牙」",cond:"wolf_fang>=2 繳交",rew:"120 金幣、獵人護腕",fl:"fq_wolf → fq+1"},
+ {t:"③ 打聽消息（耳語）",who:"鎮上·朵拉／唐恩／巴頓",do:"各聊一段礦山傳聞（純對話、無戰鬥，替礦山鋪陳）",cond:"rumor==3",rew:"50 金幣、上級藥水 ×1",fl:"rumor_dora/don/barton → fq_rumor → fq+1"}
 ];
 const QUEST_FLAGS=[
  ["ch1_step","主線進度 0→13（唯一主線閘門）","過場 setstep／s5_start(→10)／warden_pass(→12)"],
@@ -591,7 +592,8 @@ const QUEST_FLAGS=[
  ["honey_wine","蜂蜜酒調好","gid_brew"],
  ["marin_curse","瑪琳中黑咒印","necro 戰鬥勝利"],
  ["c_*","各過場的一次性旗標（播過即鎖）","各過場 once"],
- ["relic・ch1・ch2（舊）","阿吉頭盔支線／舊三段式章節","舊 POC 資料，新主線不觸發"]
+ ["relic","支線「故人之託」：1 撿到頭盔、2 已交還","NMC 撿取點／relic_turnin"],
+ ["ch1・ch2（舊）","舊三段式章節","舊 POC 資料，新主線不觸發"]
 ];
 const QUEST_ITEMS=[
  ["漢克的舊劍 hank_blade","小節2·漢克","裝備（路德）"],
@@ -600,10 +602,10 @@ const QUEST_ITEMS=[
  ["冒險者靴 adventurer_boots","小節4·公會登錄","裝備"],
  ["凝神耳環 focus_earring","小節4.5·①米拉（訂金）","裝備"],
  ["藥水 potion ×3","小節4.5·①米拉領賞","消耗"],
- ["狼牙 wolf_fang ×2","小節4.5·②深層森林獵狼掉落","交緹娜（+120G）"],
+ ["狼牙 wolf_fang ×2","小節4.5·②深層森林獵狼掉落","交緹娜（120 金幣、獵人護腕）"],
  ["烈火蜂蜜 fire_honey","小節5·熊複戰勝利","交吉德調酒"],
  ["蜂蜜酒 honey_mead","小節5·吉德調製","交礦山守衛放行"],
- ["阿吉頭盔 miner_helmet（舊）","舊 mine.tscn 撿取","交老葛雷（新主線摸不到）"]
+ ["阿吉頭盔 miner_helmet","支線·北方礦山東坑道（ch1_step>=12）","交老葛雷（100 金幣、守護墜飾）"]
 ];
 
 /* ══════════ 主渲染 ══════════ */

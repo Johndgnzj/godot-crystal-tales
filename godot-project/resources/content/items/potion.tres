@@ -15,4 +15,6 @@ count = 4
 effect = "單體回復 60 HP。"
 buy = 30
 sell = 9
-icon = "res://assets/battle/Red_Potion.png"
+icon = "res://assets/icons/potion.png"
+desc = "吉德熬的紅藥水，甜得像糖漿，後勁卻很足。新手背包裡永遠不嫌多。"
+source = ""

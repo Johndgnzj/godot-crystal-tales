@@ -17,3 +17,4 @@ stats = {
 }
 rarity = "uncommon"
 attr_type = "int"
+icon = "res://assets/icons/starweave_robe.png"

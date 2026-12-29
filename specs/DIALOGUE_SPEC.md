@@ -1,11 +1,15 @@
 # 規格：對話／過場／觸發／撿取資料格式
 
-- Spec 版本: v3.3
+- Spec 版本: v3.4
 - 對應 GDevelop 原始碼快照: `reference/gdevelop/build_cq2.py`（2026-07 快照）L941-1015（DLG）、
   L1016-1036（CUTS）、L1302-1306（matchWhen）、L1564-1566（openOwnerCmd）、L1575-1582（buildIntCmds）、
   L1859-1864（室外 NPC 對話）；其餘段落（劇情佇列/出口/觸發區/pickups）行號仍對應 v1.1 舊快照，待全面校對
 - 狀態: 定案
 - 用途: MOD-A（對話/劇情）、MOD-B（撿取/觸發）實作依據
+- v3.4 變更記錄（2026-12-28）：(1) Godot 端比對 `when` 時改用 `GameState.match_state()`＝旗標＋背包數量
+  （道具 id 可當旗標名用，同名時旗標優先），修正「繳交狼牙」`wolf_fang>=2` 永遠不成立的主線卡關；比對器語法不變。
+  (2) `register`／`mira_reward`／`turnin_wolf`／`rumor_*`／`relic_turnin` 的報酬改讀 `resources/content/quests/*.tres`，
+  由 `QuestLog.grant()` 發放。(3) 支線「故人之託」接回：頭盔撿取點在 NMC，`showWhen` 改 `ch1_step>=12`。
 - v3.3 變更記錄（2026-12-27）：帶 `battle` 的過場，`once` 改為**該場戰鬥以 win/story 收場時**才寫入
   （`SceneRouter.battle_result()` → `DialogueSystem.mark_battle_cuts_done()`），戰敗或中途關遊戲可重新觸發，
   避免主線卡死。`approach_battle` 的獨白播完但戰鬥未打完時，再次進場直接補打。

@@ -194,10 +194,11 @@ func _check_battle_clicks() -> void:
 	b.queue_free()
 
 
-## 階段 2：商店（CqMenuPanel 的文字列表）也能直接點——列可點、頁籤可點。
+## 階段 2：商店也能直接點——商品列、數量、成交鈕、分類。
 func _check_shop_clicks() -> void:
 	var gs: Node = root.get_node("/root/GameState")
 	gs.set("gold", 9999)
+	gs.set("party", [load("res://scripts/game_flow.gd").make_member("ludo")])
 	var packed := ResourceLoader.load("res://scenes/ui/shop.tscn")
 	if not (packed is PackedScene):
 		_ck("商店場景載入", false)
@@ -206,20 +207,34 @@ func _check_shop_clicks() -> void:
 	root.add_child(shop)
 	await process_frame
 	shop.open_shop("gid")
-	await process_frame   # _process 跑一輪 → _render → panel.render 掛上 click
+	await process_frame   # _process 重建畫面
+	await process_frame
 
-	var panel: Node = shop.get_node("Panel")
-	var row0: Label = panel._row_nodes[0]
-	_ck("商店：商品列可點", row0.mouse_filter == Control.MOUSE_FILTER_STOP)
-	_ck("商店：商品列命中框有寬高", row0.size.x > 100.0 and row0.size.y >= 26.0)
-
-	shop._on_tab_clicked()
-	_ck("商店：點頁籤切到販售", shop._tab == 1)
-	shop._on_tab_clicked()
-
+	var row0: Button = shop.find_child("Goods0", true, false)
+	_ck("商店：商品列達觸控目標尺寸", row0.size.x > 300.0 and row0.size.y >= 48.0)
 	var gold_before: int = gs.get("gold")
-	panel._on_row_gui_input(_click(), 0)
-	_ck("商店：點商品列即成交（金幣變動）", int(gs.get("gold")) != gold_before)
+	row0.pressed.emit()
+	await process_frame
+	_ck("商店：點商品只是選取，不會直接成交", int(gs.get("gold")) == gold_before)
+
+	var have: int = gs.inv_get("potion")
+	shop._add_qty(2)
+	await process_frame
+	await process_frame
+	var trade: Button = shop.find_child("Trade", true, false)
+	_ck("商店：成交鈕達觸控目標尺寸", trade.size.y >= 48.0)
+	trade.pressed.emit()
+	_ck("商店：按「購買」一次買 3 瓶藥水", gs.inv_get("potion") == have + 3 and int(gs.get("gold")) == gold_before - 90)
+
+	shop._set_tab(shop._tabs.find({"sell": true, "cat": "消耗品"}))
+	shop._add_qty(1)
+	shop._trade()
+	_ck("商店：賣出 2 瓶藥水", gs.inv_get("potion") == have + 1 and int(gs.get("gold")) == gold_before - 90 + 18)
+
+	gs.set("gold", 0)
+	shop._set_tab(0)
+	shop._trade()
+	_ck("商店：金幣不夠買不成", gs.inv_get("potion") == have + 1 and int(gs.get("gold")) == 0)
 
 	root.remove_child(shop)
 	shop.queue_free()

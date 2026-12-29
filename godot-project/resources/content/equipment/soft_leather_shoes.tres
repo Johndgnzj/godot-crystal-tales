@@ -14,3 +14,4 @@ stats = {
 "dodge": 1.0
 }
 attr_type = "agi"
+icon = "res://assets/icons/soft_leather_shoes.png"

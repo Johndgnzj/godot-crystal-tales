@@ -29,6 +29,7 @@ const MOVE_ACTIONS := ["move_up", "move_down", "move_left", "move_right"]
 
 func _ready() -> void:
 	_menu_btn.pressed.connect(_on_menu_btn)
+	$Root.add_child(preload("res://scenes/ui/quest_hud.gd").new())
 	if OS.is_debug_build():
 		_build_debug_button()
 

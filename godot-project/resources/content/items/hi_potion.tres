@@ -14,3 +14,6 @@ power = 150.0
 effect = "單體回復 150 HP。"
 buy = 90
 sell = 27
+desc = "濃縮三次的藥水，瓶身鑲著銅箍。一瓶抵三瓶，捨不得喝的人往往也用不到了。"
+source = ""
+icon = "res://assets/icons/hi_potion.png"

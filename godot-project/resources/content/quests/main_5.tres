@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("2")
+text = "辦妥三件 F 級委託"
+hint = "採藥、討伐取證、打聽消息，順序隨意。"
+done_when = "fq>=3"
+count_key = "fq"
+need = 3
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "到水井旁找老葛雷"
+hint = "三件都辦妥了，他有正經事要託付。"
+done_when = "ch1_step>=10"
+targets = PackedStringArray("Town/@gray")
+
+[resource]
+script = ExtResource("1")
+id = "main_5"
+title = "初出茅廬"
+kind = "main"
+summary = "新人要先辦妥三件 F 級委託，公會才肯把正經事交過來。"
+start_when = "reg>=1"
+done_when = "ch1_step>=10"
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])
