@@ -286,6 +286,12 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 
 - `assets/icons/*.png`（93 張，128×128）：協作 Agent 以 Blender 程式建模、Cycles 算圖後轉成像素圖，自製，沒有外部素材或 AI 產圖。取代原 `assets/icons/wolf_fang.png`（imagegen 版）。規格見 `docs/design/道具武器設計.md` §三。
 
+## 戰鬥介面（2026-12-29）
+
+- `assets/ui/battle/*.png`（寶石、金線、頭目框、圓章、法陣等 15 張）：協作 Agent 以 SVG 程式繪製，自製，沒有外部素材或 AI 產圖。原始檔 `assets-source/ui/battle/`。
+- `assets/ui/portrait_goblin_chief.png`、`portrait_bear_dire.png`、`portrait_shadow_demon.png`（頭目特寫）：OpenAI Codex 內建 image_gen 生成，以 `portrait_necro.png` 為畫風參考、戰鬥動作圖為造型參考，經 John 於 2026-12-29 驗收後洋紅鍵去背、縮為 640×640。原圖 `assets-source/role/enemies/<id>/battle_face_<id>_raw.png`。
+- `assets/fonts/NotoSerifTC-Bold.otf`（思源宋體）：[Noto CJK](https://github.com/notofonts/noto-cjk) —— **SIL Open Font License 1.1**，授權全文 `assets/fonts/NotoSerifTC-LICENSE.txt`。
+
 ## 第一章事件 CG（2026-08-16）
 
 - `assets/cg/cg_s1_bear.png`（亞倫救場）、`cg_s3_alan_fall.png`（亞倫斷後）、`cg_s6_curse.png`（黑水晶爆發／瑪琳中咒）、`cg_s6_report.png`（章末床邊）：**Gemini（gemini-2.5-flash-image）** 以 `menuart_alan/ludo/marin.png` 立繪為 `--ref-image` 參考生成，與角色立繪同款動漫賽璐璐風；經 John 驗收（2026-08-16）後去邊裁切 16:9 整合。原圖保存於 `assets-source/cg/`；提示詞作者 John／協作 Agent。規格見 `docs/design/事件演出規格.md`，由過場 `.tres` 的 `image` 欄位載入（dialogue_box 事件 CG 圖層顯示）。
