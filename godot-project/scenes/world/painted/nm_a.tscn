@@ -38,7 +38,7 @@ cut_on_enter = [{
 "cut": "s3_mine_in",
 "step": 5
 }]
-chest_list = [{"id": "nm_a_1", "tx": 30, "ty": 13}]
+chest_list = [{"id": "nm_a_1", "tx": 28, "ty": 13}]
 
 [node name="View3D" type="Node3D" parent="."]
 script = ExtResource("view3d")

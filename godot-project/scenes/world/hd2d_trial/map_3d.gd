@@ -77,7 +77,7 @@ func _replace_2d() -> void:
 	add_child(body)
 	var rects := [Rect2(-1, 0, 1, 40), Rect2(40, 0, 1, 40), Rect2(0, -1, 40, 1), Rect2(0, 40, 40, 1)]
 	for s in map.solids: rects.append(Rect2(s.x, s.z, s.X - s.x, s.Z - s.z))
-	for c in world.chest_list: rects.append(Rect2(c.tx + .1, c.ty + .25, .8, .5))
+	for c in world.chest_list: rects.append(Rect2(c.tx + .05, c.ty - .03, .9, .86))
 	for q: Rect2 in rects:
 		var shape := CollisionShape2D.new()
 		shape.shape = RectangleShape2D.new()

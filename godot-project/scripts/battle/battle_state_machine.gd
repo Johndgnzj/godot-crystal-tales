@@ -905,7 +905,7 @@ func _settle_win() -> void:
 		GameState.flag_set("marin_curse", 1)
 		drop_msg += "\n擊退了死靈術士……但瑪琳的手腕，浮現出一圈黑色咒印。"
 
-	win_msg = "獲得 " + str(exp) + " 經驗值 · " + str(gold) + " 金幣" + drop_msg
+	win_msg = ("每人獲得 " if members.size() > 1 else "獲得 ") + str(each) + " 經驗值 · " + str(gold) + " 金幣" + drop_msg
 	if not gain.is_empty():
 		win_msg += "\n" + "\n".join(PackedStringArray(gain))
 	if any_up:
