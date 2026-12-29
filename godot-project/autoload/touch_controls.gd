@@ -22,6 +22,7 @@ extends CanvasLayer
 
 const STICK_R := 92.0          # 基座半徑（1280×720 base 座標，canvas_items 會等比縮放到實際視窗）
 const KNOB_R := 40.0
+const ACTION_R := 64.0         # 右下互動鈕（對話／調查）半徑
 const STICK_GRAB := 1.6        # 命中判定放寬倍率（手指不用精準壓在基座上）
 const DEAD := 0.2              # 死區（相對半徑）
 const AXIS := 0.3827           # sin(22.5°)：以方向（不看力道）切成八等分，輕推斜向才不會落在「沒有方向」的空檔
@@ -99,6 +100,26 @@ func _layout() -> void:
 	]
 	_menu_layout = in_menu
 	_ui.queue_redraw()
+
+
+## 右下互動鈕（world_scene 的「對話」「調查」）的圓心：與搖桿左右對稱，同樣避開安全區。
+func action_center() -> Vector2:
+	var s := _safe_rect().end
+	return Vector2(s.x - 150.0, s.y - 150.0)
+
+
+## 互動鈕外觀：與搖桿同一套半透明圓形，底色較深，草地上也看得清楚。
+func style_action_button(btn: Button) -> void:
+	btn.custom_minimum_size = Vector2.ONE * ACTION_R * 2.0
+	btn.size = btn.custom_minimum_size
+	for state in ["normal", "hover", "pressed"]:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.30, 0.26, 0.14, 0.85) if state == "pressed" else Color(0.06, 0.07, 0.12, 0.72)
+		sb.border_color = Color(0.93, 0.80, 0.48, 0.9)
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(int(ACTION_R))
+		sb.corner_detail = 16
+		btn.add_theme_stylebox_override(state, sb)
 
 
 ## 安全區（`1280×720` base 座標）。`DisplayServer.get_display_safe_area()` 回的是**實際視窗像素**，
@@ -276,7 +297,7 @@ func _sync_context() -> void:
 		changed = true
 	if _group_open("cq_menu") != _menu_layout:
 		_layout()
-	var want_btn := overlay
+	var want_btn := overlay and not DialogueSystem.is_busy()   # 室內對話時會蓋住對話框的字
 	for b in _buttons:
 		if b["visible"] != want_btn:
 			b["visible"] = want_btn

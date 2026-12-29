@@ -25,6 +25,20 @@ func _run() -> void:
 	_expect(slot > 0, "進場自動存檔配到新槽")
 	_expect(_saved(sm, slot).get("scene") == "EFA", "進場存檔場景=EFA")
 
+	# --- 迷宮不能手動存檔，但打完一場回到地圖會自動存、讀檔照常 ---
+	_expect(await _save_rows() == 0, "迷宮：存檔頁沒有可存的列")
+	var count: int = sm.list_slots().size()
+	current_scene._menu._pages[5]._on_row(0)
+	_expect(sm.list_slots().size() == count, "迷宮：點存檔頁不會寫出存檔")
+	gs.party[0]["exp"] = 7
+	gs.encounter = "forest"
+	gs.return_scene = "EFA"
+	root.get_node("SceneRouter").battle_result("win")
+	for i in 5:
+		await process_frame
+	_expect(int(_saved(sm, slot)["party"][0]["exp"]) == 7, "迷宮：打贏回到地圖後自動存下經驗值")
+	await _go("EFA", "from_Town")
+
 	# --- 走動後存檔 → 換場景 → 讀檔回原位 ---
 	var pos: Vector2 = _player().global_position + Vector2(24, 0)
 	_player().global_position = pos
@@ -53,6 +67,9 @@ func _run() -> void:
 	var d := _saved(sm, slot)
 	_expect(d.get("scene") == "Town" and Vector2(d["x"], d["y"]).distance_to(outside) < 2.0, "室內存檔＝門外座標")
 
+	current_scene._exit_building()
+	_expect(await _save_rows() == sm.list_saves().size() + 1, "鎮上：可以存檔與新增存檔")
+
 	# --- 不在世界場景時沿用舊位置 ---
 	await _go("Title", "")
 	sm.save_game()
@@ -61,6 +78,16 @@ func _run() -> void:
 	sm.delete_save(slot)
 	print("=== %s ===" % ("RESUME_POSITION OK" if _fail == 0 else "RESUME_POSITION FAIL（%d）" % _fail))
 	quit(0 if _fail == 0 else 1)
+
+
+## 開選單到系統→存檔，回傳可存的列數。
+func _save_rows() -> int:
+	var menu: Node = current_scene._menu
+	menu._open_menu()
+	menu._set_tab(5)
+	menu._pages[5]._on_menu(0)
+	await process_frame
+	return menu._pages[5]._row_count()
 
 
 func _go(scene: String, spawn: String) -> void:

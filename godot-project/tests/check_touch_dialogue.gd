@@ -2,7 +2,7 @@ extends SceneTree
 ## 用真的觸控事件走一遍芳蕾鎮的對話：屋外與六間室內，點畫面任一處都恰好推進一句，也點得到指令與離開。
 ##   godot --headless --fixed-fps 60 --path godot-project -s res://tests/check_touch_dialogue.gd
 
-const SPOTS := [Vector2(640, 250), Vector2(640, 620), Vector2(200, 600), Vector2(1100, 400)]
+const SPOTS := [Vector2(640, 250), Vector2(640, 620), Vector2(200, 600), Vector2(1100, 400), Vector2(1148, 570)]
 
 var _fail := 0
 var _lines := 0

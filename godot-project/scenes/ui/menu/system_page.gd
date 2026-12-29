@@ -4,6 +4,7 @@ extends MenuPage
 ## 存檔槽**數量無上限**（2026-07-28，見 autoload/save_manager.gd 檔頭）：右面板列出目前所有存檔槽，
 ## 「存檔」頁最後多一列「＋ 新增存檔」（配下一個空號）、「刪除存檔」頁按兩次 Enter 才真的刪。清單放在
 ## ScrollContainer 裡，槽再多也捲得到（游標移動時自動捲到選取列）。
+## 迷宮（會隨機遇敵的地圖）不能手動存檔：存檔頁只顯示說明，沒有可選列；讀檔與刪檔照常。
 ## 兩層：level0 左選單(↑↓ 選、Enter 進入)、level1 右面板(↑↓ 選項、Enter 執行、Esc 返回)。
 
 const MENU := ["存檔", "讀檔", "刪除存檔", "操作教學", "離開遊戲"]
@@ -85,6 +86,8 @@ func page_input() -> String:
 				_sub += 1; _pending_delete = 0; _dirty = true
 			if hit("ui_accept"):
 				_activate_row(_sub)
+			if n == 0:
+				return "Esc 返回"
 			if _menu == M_DELETE:
 				return "↑↓ 選存檔　Enter 刪除（需按兩次）　Esc 返回"
 			return "↑↓ 選存檔槽　Enter 執行　Esc 返回"
@@ -107,8 +110,13 @@ func page_input() -> String:
 ## 目前右面板的可選列數：存檔頁多一列「＋ 新增存檔」。
 func _row_count() -> int:
 	if _menu == M_SAVE:
-		return _saves.size() + 1
+		return _saves.size() + 1 if _can_save() else 0
 	return _saves.size()
+
+
+func _can_save() -> bool:
+	var world := get_tree().current_scene
+	return world == null or not world.has_method("can_manual_save") or world.can_manual_save()
 
 
 func _reload() -> void:
@@ -264,6 +272,9 @@ func _build_slots(box: VBoxContainer, mode: int) -> void:
 	box.add_child(PixelUI.label(MENU[mode], 20, PixelUI.GOLD, 4))
 	if _msg != "":
 		box.add_child(PixelUI.label(_msg, 15, PixelUI.GOOD if _pending_delete == 0 else PixelUI.BAD, 3))
+	if mode == M_SAVE and not _can_save():
+		box.add_child(PixelUI.label("迷宮裡無法存檔，回到鎮上才能存。", 18, PixelUI.WHITE, 3))
+		return
 	if _saves.is_empty() and mode != M_SAVE:
 		box.add_child(PixelUI.label("— 目前沒有任何存檔 —", 16, PixelUI.DIM, 3))
 		return

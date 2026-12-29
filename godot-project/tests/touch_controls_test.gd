@@ -149,15 +149,16 @@ func _check_world_prompt() -> void:
 	world._set_prompt_hint("調查")
 	_ck("觸控：提示變成可點按鈕「調查」", btn.visible and btn.text == "調查")
 	_ck("觸控：文字列讓位給按鈕", label.text == "")
-	_ck("觸控：按鈕水平置中", absf(btn.position.x + btn.size.x * 0.5 - 640.0) < 2.0)
+	_ck("觸控：按鈕在右下角、整顆在畫面內",
+		btn.position.x > 960.0 and btn.position.y > 480.0 and root.get_visible_rect().encloses(btn.get_global_rect()))
 	_ck("觸控：按鈕高度達觸控目標尺寸", btn.size.y >= 44.0)
 	world._set_prompt_hint("")
 	_ck("離開互動範圍：按鈕收掉", not btn.visible)
 
 	tc.set_enabled(false)
-	world._set_prompt_hint("交談")
-	_ck("鍵盤：顯示「空白鍵：交談」且無按鈕",
-		label.text == "空白鍵：交談" and not btn.visible)
+	world._set_prompt_hint("對話")
+	_ck("鍵盤：顯示「空白鍵：對話」且無按鈕",
+		label.text == "空白鍵：對話" and not btn.visible)
 
 	root.remove_child(world)
 	world.queue_free()
