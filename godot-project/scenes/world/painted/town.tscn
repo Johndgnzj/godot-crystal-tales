@@ -66,6 +66,7 @@ enc_rows = PackedStringArray()
 spawns = {
 "fromForest": Vector2(1192, 608),
 "fromMine": Vector2(752, 216),
+"fromRoad": Vector2(608, 1184),
 "home": Vector2(583, 943),
 "shrine": Vector2(912, 528),
 "start": Vector2(583, 943)
@@ -266,12 +267,17 @@ push_offset = Vector2(-24, 0)
 position = Vector2(0, 15.5)
 shape = SubResource("RectangleShape2D_qft43")
 
-[node name="TriggerS" type="Area2D" parent="Zones" unique_id=2123029732]
+[node name="ExitS" type="Area2D" parent="Zones" unique_id=2123029732]
 position = Vector2(608, 1264)
-script = ExtResource("5_8qvey")
-msg = "南方大道封鎖中（找羅素隊長打聽）"
+script = ExtResource("4_3dwtq")
+to_scene = "NFRA"
+spawn_id = "from_M1"
+has_min_step = true
+min_step = 99
+deny_msg = "南方大道封鎖中（找羅素隊長打聽）"
+push_offset = Vector2(0, -24)
 
-[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerS" unique_id=1837863881]
+[node name="Shape" type="CollisionShape2D" parent="Zones/ExitS" unique_id=1837863881]
 shape = SubResource("RectangleShape2D_0ncu4")
 
 [node name="TriggerW" type="Area2D" parent="Zones" unique_id=858105374]

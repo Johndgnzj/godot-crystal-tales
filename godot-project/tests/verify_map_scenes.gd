@@ -215,7 +215,7 @@ func _check_bfs() -> void:
 				seen[t] = true
 				queue.append(t)
 	for sid: String in _scenes:
-		if not seen.has(sid):
+		if not seen.has(sid) and sid != "CALA":      # CALA＝碰撞校正場，不是遊戲內容
 			_errors.append("BFS：從 Town 走不到 %s（連通斷點）" % sid)
 
 

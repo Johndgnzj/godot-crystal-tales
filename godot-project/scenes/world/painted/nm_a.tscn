@@ -8,6 +8,7 @@
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_32.tres" id="6_pth32"]
 [ext_resource type="TileSet" path="res://resources/map/path_tileset_16.tres" id="7_pth16"]
 [ext_resource type="TileSet" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oarqx"]
 size = Vector2(128, 44)
@@ -37,6 +38,10 @@ cut_on_enter = [{
 "cut": "s3_mine_in",
 "step": 5
 }]
+chest_list = [{"id": "nm_a_1", "tx": 30, "ty": 13}]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=598306863]
 texture = ExtResource("2_wpy45")

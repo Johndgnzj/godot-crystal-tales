@@ -10,6 +10,7 @@
 [ext_resource type="TileSet" uid="uid://tffllkuxmw7m" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
 [ext_resource type="Texture2D" path="res://assets/char/necro_Field_0.png" id="9_necro"]
 [ext_resource type="Script" path="res://scripts/world/field_actor.gd" id="10_field_actor"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ilhok"]
 size = Vector2(34, 52)
@@ -38,6 +39,9 @@ cut_on_enter = [{
 "cut": "necro_intro",
 "step": 12
 }]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1606765039]
 texture = ExtResource("2_wnu4f")

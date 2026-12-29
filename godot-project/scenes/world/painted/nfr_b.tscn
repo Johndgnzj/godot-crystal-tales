@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/world/exit_zone.gd" id="7_a28sw"]
 [ext_resource type="Texture2D" path="res://assets/props/world/nature/1x1/tree_m5_road_a.png" id="8_bsj2j"]
 [ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="8_c13f1"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ctm7"]
 size = Vector2(44, 256)
@@ -31,11 +32,14 @@ ground_tiles = PackedInt32Array()
 blk_rows = PackedStringArray()
 enc_rows = PackedStringArray()
 spawns = {
-"from_a": Vector2(120, 640),
+"from_a": Vector2(120, 448),
 "from_c": Vector2(1160, 640),
 "from_e": Vector2(640, 1160),
 "start": Vector2(640, 740)
 }
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1856994572]
 texture = ExtResource("2_bsj2j")

@@ -40,6 +40,7 @@ var _talk_queue: Array = []         # 交談接力剩餘主人（talkRest）
 var _rows: Array[Button] = []        # 指令按鈕，導覽時只更新外框
 var _img_rect := Rect2()            # 室內大圖實際顯示矩形（供立繪錨定）
 var _accept_release_needed := false
+var _in_3d := false                 # 有 3D 室內時不用室內圖與立繪（屋主站在場景裡）
 
 
 func _ready() -> void:
@@ -61,7 +62,11 @@ func open(door: Dictionary) -> void:
 	_talk_kind = ""
 	_talk_queue = []
 	_cursor = 0
-	_load_bg(str(door.get("key", "")))
+	var view := get_tree().current_scene.get_node_or_null("View3D")
+	_in_3d = view != null and view.open_room(str(door.get("key", "")), _owner_ids)
+	$Root/Backdrop.visible = not _in_3d
+	_bg.visible = not _in_3d
+	if not _in_3d: _load_bg(str(door.get("key", "")))
 	_set_portrait(_owner_ids[0] if _owner_ids.size() > 0 else "")
 	_rebuild_menu()
 	_active = true
@@ -70,6 +75,7 @@ func open(door: Dictionary) -> void:
 
 
 func close() -> void:
+	if _in_3d and _active: get_tree().current_scene.get_node("View3D").close_room()
 	_active = false
 	_root.visible = false
 
@@ -79,6 +85,7 @@ func _process(_delta: float) -> void:
 		return
 	if _accept_release_needed and not Input.is_action_pressed("ui_accept"):
 		_accept_release_needed = false
+	_menu.visible = not DialogueSystem.is_busy()   # 選單與對話框重疊，會擋住點畫面推進對話
 	# 對話進行中／商店或隊伍選單開啟時，本選單停手（對應原始碼 !st.dlg&&!st.cut&&!st.menu&&!st.shop）。
 	if DialogueSystem.is_busy() or _shop_open() or _menu_open():
 		return
@@ -171,7 +178,7 @@ func _load_bg(key: String) -> void:
 
 ## 主人立繪：高＝室內圖高×0.82，等比換寬，錨室內框右下（build_cq2.py setIntArt L1569-1573）。
 func _set_portrait(id: String) -> void:
-	if id == "":
+	if id == "" or _in_3d:
 		_portrait.visible = false
 		return
 	var path := "%s/portrait_%s.png" % [PORTRAIT_DIR, id]
