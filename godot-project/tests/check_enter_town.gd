@@ -25,7 +25,7 @@ func _run() -> void:
 
 	# 2026-08-19：改讀 SceneRouter 對照表的 Town（＝手繪版 painted/town.tscn）。
 	# 先前寫死 res://scenes/world/town.tscn＝已封存的舊 tile 版，等於一直在測不是遊戲在跑的那張。
-	var town_path: String = SceneRouter.SCENE_PATHS.get("Town", "")
+	var town_path: String = root.get_node("SceneRouter").SCENE_PATHS.get("Town", "")
 	var packed: PackedScene = load(town_path) if town_path != "" else null
 	if packed == null:
 		print("  [FAIL] Town 場景載入失敗（path=%s）" % town_path); _finish(); return
