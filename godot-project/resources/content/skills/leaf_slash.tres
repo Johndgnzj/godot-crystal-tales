@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "leaf_slash"
+display_name = "葉影側斬"
+char_class = "explorer"
+mp = 5
+kind = "damage"
+attr = "agi"
+mult = 1.7
+flat = 2.0
+target = "enemy"
+vs_mark = 0.4
+desc = "對有破綻的敵人加倍有效"
+tree = {"marin": [1, 1]}

@@ -88,7 +88,7 @@ static func derive(member: Dictionary) -> Dictionary:
 		var lv: int = int(member.get("lv", 1))
 		for skill in ContentDB.get_all_skills():
 			var sd: SkillDef = skill
-			if sd.char_class == cls and lv >= sd.unlock_lv:
+			if SkillTree.is_starter(member, sd) or (sd.tree.is_empty() and sd.char_class == cls and lv >= sd.unlock_lv):
 				sk[sd.id] = 1
 		member["sk"] = sk
 

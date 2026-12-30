@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "cover_blade"
+display_name = "架刃援護"
+char_class = "explorer"
+mp = 3
+kind = "cover"
+attr = "str"
+mult = 0.5
+flat = 0.0
+target = "ally"
+desc = "替一位隊友擋下單體攻擊"
+tree = {"ludo": [1, 0]}

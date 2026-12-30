@@ -7,12 +7,17 @@ extends Resource
 @export var char_class: String = ""     ## 來源 JSON key: "class"（GDScript 保留字，改名避開）
 @export var unlock_lv: int = 1
 @export var mp: int = 0
-@export var kind: String = ""           ## damage / heal
+@export var kind: String = ""           ## damage / heal / cover / counter / haste / evade（後四種見 specs/BATTLE_FORMULAS.md F-12）
 @export var attr: String = ""           ## str / agi / int（決定用 patk 還是 matk 當基礎值）
 @export var mult: float = 0.0
 @export var flat: float = 0.0
-@export var target: String = ""         ## enemy / ally / all_enemies
+@export var target: String = ""         ## enemy / ally / all_enemies / self
 @export var sfx: String = ""            ## 攻擊音效檔名（含副檔名，例 slash_skill.wav）；留空＝依 kind/attr 給預設（damage-str→slash_skill、int→magic、heal→heal），缺檔自動 fallback
+@export var desc: String = ""           ## 一句說明（戰鬥清單與技能樹共用，17 字內）
+@export var hits: int = 1               ## 連續打幾下
+@export var mark: float = 0.0           ## 打中後留下破綻：目標下一次受到的傷害加成
+@export var vs_mark: float = 0.0        ## 目標已有破綻時再加的傷害
+@export var tree: Dictionary = {}       ## 技能樹位置：隊員 id -> [路線, 階]，皆從 0 起；[0, 0] 是起始技能。空的＝依職業與等級自動習得
 
 
 static func from_dict(d: Dictionary) -> SkillDef:
@@ -28,4 +33,9 @@ static func from_dict(d: Dictionary) -> SkillDef:
 	result.flat = float(d.get("flat", 0))
 	result.target = d.get("target", "")
 	result.sfx = d.get("sfx", "")
+	result.desc = d.get("desc", "")
+	result.hits = int(d.get("hits", 1))
+	result.mark = float(d.get("mark", 0))
+	result.vs_mark = float(d.get("vsMark", 0))
+	result.tree = d.get("tree", {})
 	return result

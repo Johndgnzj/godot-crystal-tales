@@ -55,17 +55,6 @@ static func skill_list(m: Dictionary) -> Array:
 	return out
 
 
-## 該成員同職、尚未習得（unlock_lv > 目前等級 或 未在 sk 表）的技能——屬性/技能頁灰階顯示用。
-static func locked_skills(m: Dictionary) -> Array:
-	var out: Array = []
-	var sk: Dictionary = m.get("sk", {})
-	var cls := String(m.get("cls", ""))
-	for s in ContentDB.get_all_skills():
-		if s.char_class == cls and int(sk.get(s.id, 0)) <= 0:
-			out.append(s)
-	return out
-
-
 static func skill_max_lv() -> int:
 	return int(ContentDB.get_derived().skill_max_lv)
 
@@ -73,6 +62,22 @@ static func skill_max_lv() -> int:
 ## 對應 skPow()（L1848）：1 + skillPowerPerLv*((slv||1)-1)。
 static func sk_pow(slv: int) -> float:
 	return 1.0 + ContentDB.get_derived().skill_power_per_lv * float(max(slv, 1) - 1)
+
+
+## 某一級的實際效果，例「威力 ×2.30，連打 2 下」。see specs/BATTLE_FORMULAS.md F-12
+static func skill_effect(s: SkillDef, slv: int) -> String:
+	var pw := sk_pow(slv)
+	match s.kind:
+		"cover": return "隊友被單體攻擊時由自己承受，傷害減為 %d%%，撐到自己下次行動" % roundi(100.0 * s.mult / pw)
+		"counter": return "以普通攻擊 %d%% 的威力還手一次" % roundi(100.0 * s.mult * pw)
+		"haste": return "隊友和自己的行動條各前進 %d%%" % roundi(s.flat * pw)
+		"evade": return "必定閃開接下來 %d 次單體攻擊" % DamageCalc.evade_count({"sk": {s.id: slv}}, s)
+		"heal": return "恢復力 ×%.2f" % (s.mult * pw)
+	var out := "威力 ×%.2f" % (s.mult * pw)
+	if s.hits > 1: out += "，連打 %d 下" % s.hits
+	if s.mark > 0.0: out += "，留下破綻：下一擊傷害 +%d%%" % roundi(100 * s.mark)
+	if s.vs_mark > 0.0: out += "，對有破綻的敵人再 +%d%%" % roundi(100 * s.vs_mark)
+	return out
 
 
 static func slot_type(slot: String) -> String:

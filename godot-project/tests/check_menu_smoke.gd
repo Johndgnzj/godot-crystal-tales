@@ -73,18 +73,12 @@ func _run() -> void:
 	var ps: Array = gs.party
 	if not ps.is_empty():
 		var m: Dictionary = ps[0]
-		m["pts"] = 2
-		var str0: int = int(m["attrs"]["str"])
-		cp._member = 0; cp._level = 1; cp._subtab = 0
-		cp._alloc("str")
-		_expect(int(m["attrs"]["str"]) == str0 + 1 and int(m["pts"]) == 1, "配點 +力量 生效（pts 遞減）")
+		cp._member = 0
+		cp._on_subtab_pressed(2)
 		m["spts"] = 1
-		var sk_ids: Array = m.get("sk", {}).keys()
-		if not sk_ids.is_empty():
-			var sid: String = String(sk_ids[0])
-			var lv0: int = int(m["sk"][sid])
-			cp._on_upgrade_pressed(sid)
-			_expect(int(m["sk"][sid]) == lv0 + 1, "技能升級生效（%s）" % sid)
+		cp._on_skill(0)
+		cp._on_learn_pressed()
+		_expect(int(m["sk"]["power_strike"]) == 2 and int(m["spts"]) == 0, "技能樹升級生效（強力斬）")
 
 	# 稱號佩戴：使 t_rookie（req ch1_step>=8，見 titles_data.gd 2026-08-19 全表重新對映）為已取得後
 	# 佩戴，驗寫入 eqTitle。ALL 依解鎖先後排列，index 0 即 t_rookie。

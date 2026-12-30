@@ -439,7 +439,7 @@ func flash_light(at: Vector3, color: Color, energy := 3.0, time := .35) -> void:
 	t.tween_callback(o.queue_free)
 
 
-## 打中的畫面效果。kind：slash／stab／claw／blunt／burst／magic／heal。
+## 打中的畫面效果。kind：slash／stab／claw／blunt／burst／magic／heal／buff。
 func hit(b: BattleUnit, kind: String, crit := false, by: BattleUnit = null) -> void:
 	var blade: Variant = by.blade_tip(by.anim) if by else null
 	var at := b.chest()
@@ -485,6 +485,11 @@ func hit(b: BattleUnit, kind: String, crit := false, by: BattleUnit = null) -> v
 			card(at, 2, Vector2(2.1, 2.1), c, .42)
 			burst(at, c.lightened(.3), 26, 3.4, -1.0, .7)
 			flash_light(at, c, 5.0, .55)
+		"buff":
+			card(b.position + Vector3(0, 1.6, 0), 3, Vector2(1.3, 3.0), Color("ffd98a"), .7)
+			card(at, 2, Vector2(1.9, 1.9), Color("ffe6a8", .8), .4)
+			burst(b.position + Vector3(0, .1, .4), Color("fff0b8"), 18, 1.7, -1.2, .9, .5)
+			flash_light(at, Color("ffe0a0"), 2.6, .7)
 		"heal":
 			card(b.position + Vector3(0, 1.6, 0), 3, Vector2(1.3, 3.0), Color("8cf09a"), .8)
 			burst(b.position + Vector3(0, .1, .4), Color("d8ffb0"), 26, 1.7, -1.2, 1.0, .5)
@@ -494,7 +499,7 @@ func hit(b: BattleUnit, kind: String, crit := false, by: BattleUnit = null) -> v
 			card(at, 2, Vector2(1.7, 1.7) * big, Color("ffd8a0"), .28)
 			burst(at, Color("ffe8c0"), 14)
 			flash_light(at, Color("ffe0b0"), 2.4)
-	if kind == "heal": return
+	if kind in ["heal", "buff"]: return
 	# 力道方向的火花、被打退並後仰，再站回來
 	var heavy := crit or kind in ["heavy", "gale"]
 	_sparks(at, left, heavy)

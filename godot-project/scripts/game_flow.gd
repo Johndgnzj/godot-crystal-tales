@@ -53,7 +53,6 @@ static func make_member(id: String) -> Dictionary:
 		"guest": def.guest,
 		"lv": def.start_level,
 		"exp": 0,
-		"pts": 0,
 		"spts": 0,
 		"attrs": def.base.duplicate(),
 		"eq": def.start_eq.duplicate(),

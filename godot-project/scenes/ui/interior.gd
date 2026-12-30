@@ -23,6 +23,7 @@ const PROP_DIR := "res://assets/props"
 const PORTRAIT_DIR := "res://assets/ui"
 ## 主人立繪高度＝室內大圖高度的 0.82，錨室內框右下（build_cq2.py setIntArt L1569-1573）。
 const PORTRAIT_H_RATIO := 0.82
+const RESPEC := "重新分配技能點"
 const PORTRAIT_X_NUDGE := 0.02   # 對應原始碼 round(dW*0.02) 的右移微調
 
 @onready var _root: Control = $Root
@@ -116,6 +117,18 @@ func _run_cmd(c: Dictionary) -> void:
 		return
 	if cmd == "board":
 		get_tree().get_first_node_in_group("cq_menu").request_open("任務")
+		return
+	if cmd == "respec":
+		if c["label"] == RESPEC:                 # 第一次按只改字，再按一次才重置
+			c["label"] = "確定嗎？再按一次"
+			_render_menu()
+			return
+		for m in GameState.party: SkillTree.reset(m)
+		AudioManager.sfx("learn.mp3")
+		_rebuild_menu()
+		var menu := get_tree().get_first_node_in_group("cq_menu")
+		menu.request_open("角色")
+		menu._pages[0]._on_subtab_pressed(2)     # 直接停在技能頁
 		return
 	if cmd == "talk":
 		_talk_kind = "talk"
@@ -217,6 +230,8 @@ func _rebuild_menu() -> void:
 	_cmds = DialogueSystem.get_interior_commands(_owner_ids)
 	if _owner_ids.has("tina") and GameState.flag_get("reg") == 1:
 		_cmds.insert(_cmds.size() - 1, {"cmd": "board", "label": "看告示板"})
+	if _owner_ids.has("dora"):
+		_cmds.insert(_cmds.size() - 1, {"cmd": "respec", "label": RESPEC})
 	if _cursor >= _cmds.size():
 		_cursor = 0
 	_render_menu()
@@ -257,7 +272,7 @@ func _is_quest_cmd(c: Dictionary) -> bool:
 		return QuestLog.active().any(func(q: QuestDef) -> bool:
 			return QuestLog.targets(q).any(func(t: Dictionary) -> bool:
 				return _owner_ids.has(t.node.trim_prefix("@")) and t.node in ["@gid", "@barton"]))
-	return not cmd in ["trade", "rest", "pray", "board", "leave"]
+	return not cmd in ["trade", "rest", "pray", "board", "respec", "leave"]
 
 
 ## 點指令＝選它＋執行（等同鍵盤 ↑↓ 再 Enter）。停手條件與 _process 一致，避免對話／商店開著時誤觸。

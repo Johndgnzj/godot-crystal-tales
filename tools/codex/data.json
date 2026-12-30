@@ -6,9 +6,8 @@
       "mpBase": 8.0,
       "mpPerInt": 5.0,
       "weaponAtk": 6.0,
-      "pointsPerLevel": 3.0,
       "skillPointsPerLevel": 1.0,
-      "skillMaxLv": 10.0,
+      "skillMaxLv": 5.0,
       "skillPowerPerLv": 0.15,
       "expBase": 10.0,
       "expCoef": 8.0,
@@ -83,7 +82,7 @@
         "growth": {
           "agi": 1.0,
           "int": 1.0,
-          "str": 2.0
+          "str": 5.0
         },
         "eq": {
           "armor": "traveler_garb",
@@ -115,9 +114,9 @@
           "str": 3.0
         },
         "growth": {
-          "agi": 2.0,
+          "agi": 4.0,
           "int": 1.0,
-          "str": 1.0
+          "str": 2.0
         },
         "eq": {
           "acc1": "agate_charm",
@@ -233,43 +232,241 @@
         "attr": "str",
         "mult": 2.0,
         "flat": 3.0,
-        "target": "enemy"
-      },
-      {
-        "id": "swift_stab",
-        "name": "疾風刺",
-        "cls": "explorer",
-        "lv": 2,
-        "mp": 4,
-        "kind": "damage",
-        "attr": "agi",
-        "mult": 2.1,
-        "flat": 2.0,
-        "target": "enemy"
-      },
-      {
-        "id": "heal_wind",
-        "name": "治癒之風",
-        "cls": "explorer",
-        "lv": 3,
-        "mp": 5,
-        "kind": "heal",
-        "attr": "int",
-        "mult": 2.0,
-        "flat": 18.0,
-        "target": "ally"
+        "target": "enemy",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "重重砍下一劍",
+        "tree": {
+          "ludo": [
+            0,
+            0
+          ]
+        }
       },
       {
         "id": "whirl",
         "name": "旋風斬",
         "cls": "explorer",
-        "lv": 5,
+        "lv": 1,
         "mp": 8,
         "kind": "damage",
         "attr": "str",
         "mult": 1.1,
         "flat": 2.0,
-        "target": "all_enemies"
+        "target": "all_enemies",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "橫掃全部敵人",
+        "tree": {
+          "ludo": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "cover_blade",
+        "name": "架刃援護",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 3,
+        "kind": "cover",
+        "attr": "str",
+        "mult": 0.5,
+        "flat": 0.0,
+        "target": "ally",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "替一位隊友擋下單體攻擊",
+        "tree": {
+          "ludo": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": "riposte",
+        "name": "回刃反擊",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 4,
+        "kind": "counter",
+        "attr": "str",
+        "mult": 1.0,
+        "flat": 0.0,
+        "target": "self",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "下次被近身打中就還手",
+        "tree": {
+          "ludo": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "swift_stab",
+        "name": "疾風刺",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 4,
+        "kind": "damage",
+        "attr": "agi",
+        "mult": 2.1,
+        "flat": 2.0,
+        "target": "enemy",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "搶進破綻的快速一刺",
+        "tree": {
+          "marin": [
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "id": "double_stab",
+        "name": "連刺",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 6,
+        "kind": "damage",
+        "attr": "agi",
+        "mult": 1.15,
+        "flat": 1.0,
+        "target": "enemy",
+        "hits": 2,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "連續刺出兩下",
+        "tree": {
+          "marin": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "weak_mark",
+        "name": "破綻標記",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 3,
+        "kind": "damage",
+        "attr": "agi",
+        "mult": 1.4,
+        "flat": 2.0,
+        "target": "enemy",
+        "hits": 1,
+        "mark": 0.35,
+        "vsMark": 0,
+        "desc": "下一擊對牠更痛",
+        "tree": {
+          "marin": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": "leaf_slash",
+        "name": "葉影側斬",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 5,
+        "kind": "damage",
+        "attr": "agi",
+        "mult": 1.7,
+        "flat": 2.0,
+        "target": "enemy",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0.4,
+        "desc": "對有破綻的敵人加倍有效",
+        "tree": {
+          "marin": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "heal_wind",
+        "name": "治癒之風",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 5,
+        "kind": "heal",
+        "attr": "int",
+        "mult": 2.0,
+        "flat": 18.0,
+        "target": "ally",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "恢復一位同伴的生命",
+        "tree": {
+          "ludo": [
+            2,
+            0
+          ],
+          "marin": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "id": "tailwind",
+        "name": "順風",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 4,
+        "kind": "haste",
+        "attr": "agi",
+        "mult": 0.0,
+        "flat": 55.0,
+        "target": "ally",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "自己和一位隊友都更快行動",
+        "tree": {
+          "ludo": [
+            2,
+            1
+          ]
+        }
+      },
+      {
+        "id": "decoy",
+        "name": "牽引掩護",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 4,
+        "kind": "evade",
+        "attr": "agi",
+        "mult": 1.0,
+        "flat": 0.0,
+        "target": "ally",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "幫一位隊友閃開下一擊",
+        "tree": {
+          "marin": [
+            2,
+            1
+          ]
+        }
       },
       {
         "id": "flash",
@@ -281,7 +478,12 @@
         "attr": "str",
         "mult": 1.8,
         "flat": 15.0,
-        "target": "enemy"
+        "target": "enemy",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "",
+        "tree": {}
       }
     ],
     "equipment": [

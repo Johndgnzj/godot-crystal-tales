@@ -3,8 +3,8 @@ extends MenuPage
 ##
 ## 兩層 focus 模型（沿用舊選單 list→detail 的 Esc 分層，讓 ←→ 仍能跨頂部分頁）：
 ##   level 0（瀏覽）：↑↓ 換隊員、Enter 進入細節、←→ 由 menu_root 切頂部分頁（at_top_zone()==true）。
-##   level 1（細節）：←→ 切子頁、↑↓ 移 body 游標、Enter 動作、1/2/3 配點、Esc 回 level 0。
-## 滑鼠可直接點子頁/隊員箭頭/裝備候選/升級/＋，繞過 level（設狀態＋標記重建）。
+##   level 1（細節）：←→ 切子頁、↑↓ 移 body 游標、Enter 動作、Esc 回 level 0。
+## 滑鼠可直接點子頁/隊員箭頭/裝備候選/技能，繞過 level（設狀態＋標記重建）。
 ##
 ## 效能：body 只在狀態變動時重建（_dirty），不每幀重建——否則按鈕每幀被 free 會吃不到滑鼠點擊。
 ## 邏輯一律走 MenuLogic（換裝環/差異/技能/衍生），view 走 PixelUI。無資料處佔位「—」。
@@ -80,32 +80,12 @@ func page_input() -> String:
 	if ContentDB.is_loaded:
 		Derive.derive(m)
 	match _subtab:
-		ST_ATTR:
-			return _input_attr(m)
 		ST_EQUIP:
 			return _input_equip(m)
 		ST_SKILL:
 			return _input_skill(m)
 		_:
 			return "←→ 切子頁　Esc 返回"
-
-
-func _input_attr(m: Dictionary) -> String:
-	var n := MenuLogic.PRIMARY.size()
-	if move_hit("move_up", _cursor > 0):
-		_cursor -= 1; _dirty = true
-	if move_hit("move_down", _cursor < n - 1):
-		_cursor += 1; _dirty = true
-	# 配點：1/2/3 直接對 力/敏/智；Enter/→ 對游標所在屬性。
-	if hit("stat_str"):
-		_alloc("str")
-	if hit("stat_agi"):
-		_alloc("agi")
-	if hit("stat_int"):
-		_alloc("int")
-	if hit("ui_accept"):
-		_alloc(String(MenuLogic.PRIMARY[_cursor][0]))
-	return "↑↓ 選屬性　1/2/3 或 Enter 配點　←→ 切子頁　Esc 返回"
 
 
 func _input_equip(m: Dictionary) -> String:
@@ -126,43 +106,25 @@ func _input_equip(m: Dictionary) -> String:
 
 
 func _input_skill(m: Dictionary) -> String:
-	var learned := MenuLogic.skill_list(m)
+	var list := SkillTree.skills(m)
+	if list.is_empty():
+		return "←→ 切子頁　Esc 返回"
 	if move_hit("move_up", _cursor > 0):
 		_cursor -= 1; _dirty = true
-	if move_hit("move_down", _cursor < learned.size() - 1):
+	if move_hit("move_down", _cursor < list.size() - 1):
 		_cursor += 1; _dirty = true
-	if hit("ui_accept") and _cursor < learned.size():
-		_upgrade_skill(m, learned[_cursor])
-	return "↑↓ 選技能　Enter 升級　←→ 切子頁　Esc 返回"
+	if hit("ui_accept"):
+		_learn(m, list[_cursor])
+	return "↑↓ 選技能　Enter 學習或升級　←→ 切子頁　Esc 返回"
 
 
 # --- 動作（鍵盤＋滑鼠共用）---
-func _alloc(attr: String) -> void:
-	var ps := _get_party()
-	if _member >= ps.size():
-		return
-	var m: Dictionary = ps[_member]
-	if int(m.get("pts", 0)) > 0:
-		m["attrs"][attr] = int(m["attrs"].get(attr, 0)) + 1
-		m["pts"] = int(m["pts"]) - 1
-		Derive.derive(m)
-		AudioManager.sfx("select.mp3")   # 對應 build_cq2.py L2088-2090：配點
-		_dirty = true
-	else:
-		AudioManager.sfx("return.mp3")   # 無屬性點可配
-
-
-func _upgrade_skill(m: Dictionary, sk: SkillDef) -> void:
-	if sk == null:
-		return
-	if int(m.get("spts", 0)) > 0 and int(m.get("sk", {}).get(sk.id, 0)) < MenuLogic.skill_max_lv():
-		m["sk"][sk.id] = int(m["sk"][sk.id]) + 1
-		m["spts"] = int(m["spts"]) - 1
-		Derive.derive(m)
+func _learn(m: Dictionary, sk: SkillDef) -> void:
+	if SkillTree.learn(m, sk):
 		AudioManager.sfx("learn.mp3")   # 對應 build_cq2.py L2179：升級技能
 		_dirty = true
 	else:
-		AudioManager.sfx("return.mp3")   # 對應 build_cq2.py L2185：無技能點/已滿級
+		AudioManager.sfx("return.mp3")   # 無技能點、已滿級或尚未開放
 
 
 func _on_subtab_pressed(i: int) -> void:
@@ -196,25 +158,15 @@ func _on_unequip(slot: String) -> void:
 	_dirty = true
 
 
-func _on_upgrade_pressed(skill_id: String) -> void:
-	var ps := _get_party()
-	if _member >= ps.size():
-		return
-	var m: Dictionary = ps[_member]
+func _on_skill(i: int) -> void:
 	_level = 1
-	_upgrade_skill(m, _find_skill(m, skill_id))
+	_cursor = i
+	_dirty = true
 
 
-func _find_skill(m: Dictionary, skill_id: String) -> SkillDef:
-	for s in MenuLogic.skill_list(m):
-		if s.id == skill_id:
-			return s
-	return null
-
-
-func _on_alloc_pressed(attr: String) -> void:
-	_level = 1
-	_alloc(attr)
+func _on_learn_pressed() -> void:
+	var m: Dictionary = _get_party()[_member]
+	_learn(m, SkillTree.skills(m)[_cursor])
 
 
 # =========================================================================
@@ -501,25 +453,20 @@ func _build_attr(box: VBoxContainer, m: Dictionary) -> void:
 		grid.add_child(_derived_cell(String(pair[1]), dtxt))
 	box.add_child(grid)
 
-	# 配點
-	var alloc := PixelUI.panel(PixelUI.PANEL_BG2, 2)
-	var av := VBoxContainer.new()
-	av.add_theme_constant_override("separation", 10)
-	alloc.add_child(av)
-	var pts := int(m.get("pts", 0))
-	var head := HBoxContainer.new()
-	head.add_child(PixelUI.label("主屬性配點", 18, PixelUI.WHITE))
-	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; head.add_child(sp)
-	head.add_child(PixelUI.label("剩餘屬性點 %d" % pts, 16, PixelUI.SEL if pts > 0 else PixelUI.DIM))
-	av.add_child(head)
+	# 主屬性：隨等級固定成長，右側小字是每級增加量
+	var prim := PixelUI.panel(PixelUI.PANEL_BG2, 2)
+	var pv := VBoxContainer.new()
+	pv.add_theme_constant_override("separation", 10)
+	prim.add_child(pv)
+	pv.add_child(PixelUI.label("主屬性", 18, PixelUI.WHITE))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	for i in MenuLogic.PRIMARY.size():
-		var key := String(MenuLogic.PRIMARY[i][0])
-		var nm := String(MenuLogic.PRIMARY[i][1])
-		row.add_child(_alloc_block(nm, key, int(m["attrs"].get(key, 0)), pts > 0, _level == 1 and _subtab == ST_ATTR and _cursor == i))
-	av.add_child(row)
-	box.add_child(alloc)
+	var def := ContentDB.get_party_member(String(m.get("id", "")))
+	for p in MenuLogic.PRIMARY:
+		var up := float(def.growth.get(p[0], 0)) if def != null else 0.0
+		row.add_child(_derived_cell(p[1] + ("　每級 +%s" % MenuLogic.num(up) if up > 0 else ""), MenuLogic.num(m["attrs"].get(p[0], 0))))
+	pv.add_child(row)
+	box.add_child(prim)
 
 	# 詳細（佔位為主）
 	var det := PixelUI.panel(PixelUI.PANEL_BG2, 2)
@@ -599,36 +546,6 @@ func _derived_cell(name_: String, value: String) -> Control:
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(n)
 	v.add_child(val)
-	return p
-
-
-func _alloc_block(nm: String, key: String, value: int, can_add: bool, focused: bool) -> Control:
-	var p := PanelContainer.new()
-	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var st := PixelUI.selected_style(true) if focused else PixelUI.panel_style(Color(0.039, 0.039, 0.078, 0.35), 2, PixelUI.OUTLINE)
-	p.add_theme_stylebox_override("panel", st)
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 6)
-	p.add_child(v)
-	var nl := PixelUI.label(nm, 16, PixelUI.WHITE, 3)
-	nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(nl)
-	var ctl := HBoxContainer.new()
-	ctl.alignment = BoxContainer.ALIGNMENT_CENTER
-	ctl.add_theme_constant_override("separation", 8)
-	var minus := PixelUI.button("−", PixelUI.DIM, 20)
-	minus.disabled = true   # 原版不可退點（pts 只減不加），保留版面停用
-	ctl.add_child(minus)
-	var vv := PixelUI.label(str(value), 24, PixelUI.SEL, 4)
-	vv.custom_minimum_size = Vector2(34, 0)
-	vv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ctl.add_child(vv)
-	var plus := PixelUI.button("＋", PixelUI.GOLD if can_add else PixelUI.DIM, 20)
-	plus.disabled = not can_add
-	plus.pressed.connect(_on_alloc_pressed.bind(key))
-	ctl.add_child(plus)
-	v.add_child(ctl)
 	return p
 
 
@@ -768,66 +685,76 @@ func _candidate_row(m: Dictionary, slot: String, c: Dictionary) -> Control:
 
 # ---- 技能 ----
 func _build_skill(box: VBoxContainer, m: Dictionary) -> void:
+	if not SkillTree.has_tree(m):
+		for s in MenuLogic.skill_list(m):
+			box.add_child(PixelUI.label("%s　MP %d" % [s.display_name, s.mp], 18))
+			box.add_child(PixelUI.para(MenuLogic.skill_effect(s, int(m.sk[s.id])), 15))
+		return
+	var list := SkillTree.skills(m)
+	_cursor = clampi(_cursor, 0, list.size() - 1)
+	var pts := int(m.get("spts", 0))
 	var head := HBoxContainer.new()
-	var sp := Control.new(); sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL; head.add_child(sp)
-	head.add_child(PixelUI.label("技能點 %d" % int(m.get("spts", 0)), 15, PixelUI.SEL, 3))
+	head.add_child(PixelUI.label("學新技能或升一級，都用 1 點", 15, PixelUI.SUBTLE, 3))
+	head.add_child(PixelUI.spacer())
+	head.add_child(PixelUI.label("技能點 %d" % pts, 20, PixelUI.SEL if pts > 0 else PixelUI.DIM, 3))
 	box.add_child(head)
 
-	var learned := MenuLogic.skill_list(m)
-	if learned.is_empty():
-		box.add_child(PixelUI.label("（尚未習得技能）", 14, PixelUI.DIM))
-	for i in learned.size():
-		box.add_child(_skill_card(m, learned[i], i, _level == 1 and _subtab == ST_SKILL and _cursor == i, false))
-	var locked := MenuLogic.locked_skills(m)
-	for s in locked:
-		box.add_child(_skill_card(m, s, -1, false, true))
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	for r in 3:
+		var t := PixelUI.label("%s　%d 點" % [SkillTree.ROUTES[m.id][r], SkillTree.spent(m, r)], 17, PixelUI.GOLD, 3)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(t)
+	for i in list.size():
+		grid.add_child(_skill_node(m, list[i], i))
+	box.add_child(grid)
+	box.add_child(_skill_detail(m, list[_cursor]))
+	box.add_child(PixelUI.label("在旅店可以免費重新分配技能點", 14, PixelUI.DIM, 2))
 
 
-func _skill_card(m: Dictionary, sk: SkillDef, idx: int, focused: bool, locked: bool) -> Control:
-	var p := PanelContainer.new()
-	var border := PixelUI.SEL if focused else PixelUI.OUTLINE
-	var st := PixelUI.panel_style(Color(0.078, 0.086, 0.149, 0.7), 2, border)
-	p.add_theme_stylebox_override("panel", st)
-	if locked:
-		p.modulate = Color(1, 1, 1, 0.55)
+func _skill_node(m: Dictionary, sk: SkillDef, i: int) -> Control:
+	var lv := int(m.sk.get(sk.id, 0))
+	var wait := SkillTree.missing(m, sk)
+	var r := PixelUI.row(_on_skill.bind(i), i == _cursor, 84)
+	var v := VBoxContainer.new()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r[1].add_child(v)
+	var state := "Lv %d／%d" % [lv, MenuLogic.skill_max_lv()] if lv > 0 else "再投 %d 點開放" % wait if wait > 0 else "可以學習" if int(m.spts) > 0 else "未學習"
+	for l in [PixelUI.label(sk.display_name, 19, PixelUI.WHITE if lv > 0 else PixelUI.SUBTLE, 3), PixelUI.label(state, 15, PixelUI.CYAN if lv > 0 else PixelUI.GOOD if SkillTree.can_learn(m, sk) else PixelUI.DIM, 3)]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+	if wait > 0: r[0].modulate.a = .65
+	return r[0]
+
+
+func _skill_detail(m: Dictionary, sk: SkillDef) -> Control:
+	var lv := int(m.sk.get(sk.id, 0))
+	var p := PixelUI.panel(PixelUI.PANEL_BG2, 2)
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 12)
+	h.add_theme_constant_override("separation", 14)
 	p.add_child(h)
-
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	v.add_theme_constant_override("separation", 4)
-	var titlerow := HBoxContainer.new()
-	titlerow.add_theme_constant_override("separation", 8)
-	titlerow.add_child(PixelUI.label(sk.display_name, 18, PixelUI.WHITE, 3))
-	# 元素/type tag＝佔位（用 kind 粗分），敘述＝佔位。
-	var tag := "治療" if sk.kind == "heal" else "物理"
-	titlerow.add_child(PixelUI.chip(tag, PixelUI.GOOD if sk.kind == "heal" else PixelUI.BAD))
-	titlerow.add_child(PixelUI.label("MP%d" % sk.mp, 13, PixelUI.SUBTLE, 2))
-	if locked:
-		titlerow.add_child(PixelUI.label("Lv%d 習得" % sk.unlock_lv, 13, PixelUI.DIM, 2))
-	else:
-		var slv := int(m.get("sk", {}).get(sk.id, 0))
-		var mult := "%.2f" % (sk.mult * MenuLogic.sk_pow(slv))
-		titlerow.add_child(PixelUI.label("威力×%s" % mult, 13, PixelUI.SUBTLE, 2))
-	v.add_child(titlerow)
-	if not locked:
-		var slv2 := int(m.get("sk", {}).get(sk.id, 0))
-		var mxlv := MenuLogic.skill_max_lv()
-		var lvrow := HBoxContainer.new()
-		lvrow.add_theme_constant_override("separation", 8)
-		lvrow.add_child(PixelUI.label("Lv%d/%d" % [slv2, mxlv], 13, PixelUI.GOLD, 2))
-		var pb := PixelUI.progress(Color(0.816, 0.522, 0.290), 100)
-		pb.max_value = float(mxlv); pb.value = float(slv2)
-		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lvrow.add_child(pb)
-		v.add_child(lvrow)
+	v.add_theme_constant_override("separation", 5)
 	h.add_child(v)
-
-	if not locked:
-		var up := PixelUI.button("升級", PixelUI.GOLD, 15)
-		up.pressed.connect(_on_upgrade_pressed.bind(sk.id))
-		h.add_child(up)
+	v.add_child(PixelUI.label("%s　消耗 MP %d" % [sk.display_name, sk.mp], 19, PixelUI.GOLD, 3))
+	v.add_child(PixelUI.para(sk.desc + "。", 16))
+	v.add_child(PixelUI.para(("Lv %d：" % maxi(1, lv)) + MenuLogic.skill_effect(sk, maxi(1, lv)), 16, PixelUI.CYAN))
+	if lv > 0 and lv < MenuLogic.skill_max_lv():
+		v.add_child(PixelUI.para("Lv %d：%s" % [lv + 1, MenuLogic.skill_effect(sk, lv + 1)], 16, PixelUI.GOOD))
+	var full := lv >= MenuLogic.skill_max_lv()
+	var go := PixelUI.button("已滿級" if full else "升級" if lv > 0 else "學習", PixelUI.GOLD, 19)
+	go.custom_minimum_size = Vector2(110, 60)
+	go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	go.disabled = not SkillTree.can_learn(m, sk)
+	go.pressed.connect(_on_learn_pressed)
+	h.add_child(go)
 	return p
 
 

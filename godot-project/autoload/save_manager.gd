@@ -192,6 +192,7 @@ func load_game(slot: int = 0) -> bool:
 
 	GameState.flags = _load_flags(data.get("flags", {}))
 	GameState.party = _as_array(data.get("party", []))
+	for m in GameState.party: SkillTree.upgrade_save(m)
 	GameState.eq_inv = _as_string_array(data.get("eqInv", []))
 	GameState.item_inv = _as_int_dict(data.get("itemInv", {}))
 	GameState.gold = int(data.get("gold", 0))

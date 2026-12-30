@@ -109,6 +109,11 @@ static func skill_power(actor: Dictionary, skill: SkillDef) -> float:
 	return 1.0 + ContentDB.get_derived().skill_power_per_lv * float(slv - 1)
 
 
+## F-12　掩護能閃開幾次：Lv1 一次，每升兩級多一次。
+static func evade_count(actor: Dictionary, skill: SkillDef) -> int:
+	return 1 + (maxi(1, int(actor.sk.get(skill.id, 1))) - 1) / 2
+
+
 ## F-5　技能基礎值 `skBase`（build_cq2.py L2670-2673）。
 static func skill_base(actor: Dictionary, skill: SkillDef) -> float:
 	# see specs/BATTLE_FORMULAS.md F-5

@@ -38,7 +38,7 @@ extends Node
 ##
 ## 規格來源：DEV_開發指南.md L53（觸控段落）；build_cq2.py L1812/L2696（keyHit 兩種變體，邏輯相同，
 ## 分別用在世界/戰鬥兩個 runtime state）。
-## 前置依賴：CORE-1（InputMap 已定義 move_up/down/left/right、menu_toggle、stat_str/agi/int、
+## 前置依賴：CORE-1（InputMap 已定義 move_up/down/left/right、menu_toggle、
 ## battle_auto，加上 Godot 內建 ui_accept/ui_cancel）。本檔案**不**重新定義新的 action 名稱，只包裝
 ## 既有 InputMap。
 ##

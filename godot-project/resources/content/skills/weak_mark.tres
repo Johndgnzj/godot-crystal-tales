@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "weak_mark"
+display_name = "破綻標記"
+char_class = "explorer"
+mp = 3
+kind = "damage"
+attr = "agi"
+mult = 1.4
+flat = 2.0
+target = "enemy"
+mark = 0.35
+desc = "下一擊對牠更痛"
+tree = {"marin": [1, 0]}

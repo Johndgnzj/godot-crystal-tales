@@ -13,3 +13,5 @@ attr = "str"
 mult = 2.0
 flat = 3.0
 target = "enemy"
+desc = "重重砍下一劍"
+tree = {"ludo": [0, 0]}

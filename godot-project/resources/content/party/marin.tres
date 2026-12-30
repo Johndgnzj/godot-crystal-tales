@@ -16,9 +16,9 @@ base = {
 "str": 3.0
 }
 growth = {
-"agi": 2.0,
+"agi": 4.0,
 "int": 1.0,
-"str": 1.0
+"str": 2.0
 }
 start_eq = {
 "acc1": "agate_charm",
