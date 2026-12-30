@@ -199,6 +199,7 @@ func _show() -> void:
 			return
 		f = a[1] - 1
 	var i := int(a[0]) + f
+	if meta.has("seq"): i = int(meta.seq[i])      # 圖只存一次，動作表記每一格用哪張
 	var cols := int(meta.cols)
 	if trail_mat: _show_trail(a, f)
 	mat.set_shader_parameter("rect", Vector4(i % cols * meta.cell[0], i / cols * meta.cell[1], meta.cell[0], meta.cell[1]))
