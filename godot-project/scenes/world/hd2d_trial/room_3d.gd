@@ -5,24 +5,25 @@ extends Node3D
 const DEPTH := -200.0
 const CENTER := Vector3(0, .75, 2.75)
 const TILT := deg_to_rad(35.0)
-## owner：屋主位置；party：領頭位置；air：環境光、日光、底色；lamps：[位置, 顏色, 強度, 範圍, 是否搖曳]
+## owner：屋主位置；roam：屋主散步範圍（x、z）；party：領頭位置；air：環境光、日光、底色；lamps：[位置, 顏色, 強度, 範圍, 是否搖曳]
 const ROOMS := {
-	"guild": {"owner": Vector3(2.3, 0, .72), "party": Vector3(1.6, 0, 3.7), "air": ["ffe8cc", .80, .44, "2a1c12"], "lamps": [
+	"guild": {"owner": Vector3(2.3, 0, .72), "roam": Rect2(1.3, .72, 2.0, 0), "party": Vector3(1.6, 0, 3.7), "air": ["ffe8cc", .80, .44, "2a1c12"], "lamps": [
 		[Vector3(-3.55, .55, .95), "ff8a3c", 2.6, 5.5, true], [Vector3(-.8, 2.2, 2.4), "ffc47c", 2.0, 6.5, false], [Vector3(-1.3, 1.6, .9), "ffe2b0", 1.0, 3.5, false], [Vector3(2.35, 1.35, 1.4), "ffb060", .5, 2.6, true]]},
-	"inn": {"owner": Vector3(2.95, 0, .95), "party": Vector3(1.2, 0, 3.9), "air": ["ffecd6", .80, .44, "2c1c12"], "lamps": [
+	"inn": {"owner": Vector3(2.95, 0, .95), "roam": Rect2(2.0, .95, 1.5, 0), "party": Vector3(1.2, 0, 3.9), "air": ["ffecd6", .80, .44, "2c1c12"], "lamps": [
 		[Vector3(4.05, .55, .85), "ff8a3c", 1.8, 4.5, true], [Vector3(-1.9, 2.2, 2.4), "ffbc80", 2.0, 5.0, false], [Vector3(.4, 2.2, 2.2), "ffbc80", 1.6, 5.0, false], [Vector3(3.4, 2.2, 3.0), "ffbc80", 1.2, 4.5, false]]},
-	"shrine": {"owner": Vector3(0, 0, 1.75), "party": Vector3(0, 0, 4.3), "air": ["d4e2fa", .76, .40, "1c2638"], "lamps": [
+	"shrine": {"owner": Vector3(0, 0, 1.75), "roam": Rect2(-.8, 1.65, 1.6, .5), "party": Vector3(0, 0, 4.3), "air": ["d4e2fa", .76, .40, "1c2638"], "lamps": [
 		[Vector3(0, 2.3, .8), "bfe0ff", 1.2, 5.0, false], [Vector3(-2.15, 1.5, 1.9), "ffc070", 1.0, 3.6, true], [Vector3(2.15, 1.5, 1.9), "ffc070", 1.0, 3.6, true]]},
-	"mayor": {"owner": Vector3(1.3, 0, 1.35), "party": Vector3(.4, 0, 4.1), "air": ["ffe6d4", .92, .50, "22120f"], "lamps": [
+	"mayor": {"owner": Vector3(1.3, 0, 1.35), "roam": Rect2(.3, 1.35, 2.2, 0), "party": Vector3(.4, 0, 4.1), "air": ["ffe6d4", .92, .50, "22120f"], "lamps": [
 		[Vector3(1.05, .5, .72), "ff8a3c", 1.6, 4.0, true], [Vector3(-3.9, 1.9, 1.6), "ffe6bc", 2.6, 5.5, false], [Vector3(3.2, 1.6, 2.4), "ffb868", .9, 3.6, true], [Vector3(-.6, 2.4, 3.2), "ffd6a0", 1.4, 5.5, false]]},
-	"shop": {"owner": Vector3(1.6, 0, .98), "party": Vector3(1.0, 0, 3.7), "air": ["ffeccc", .80, .44, "281c10"], "lamps": [
+	"shop": {"owner": Vector3(1.6, 0, .98), "roam": Rect2(.4, .98, 3.2, 0), "party": Vector3(1.0, 0, 3.7), "air": ["ffeccc", .80, .44, "281c10"], "lamps": [
 		[Vector3(-3.7, 1.8, 1.6), "fff0c8", 2.2, 5.0, false], [Vector3(-1.4, 2.0, 2.4), "ffb868", 1.8, 5.0, false], [Vector3(3.7, 2.1, 2.2), "ffb868", 1.5, 5.0, false]]},
-	"smithy": {"owner": Vector3(.35, 0, 1.75), "party": Vector3(-.2, 0, 4.1), "air": ["f0dcd0", .80, .42, "181214"], "lamps": [
+	"smithy": {"owner": Vector3(.35, 0, 1.75), "roam": Rect2(0, 1.7, 1.3, .6), "party": Vector3(-.2, 0, 4.1), "air": ["f0dcd0", .80, .42, "181214"], "lamps": [
 		[Vector3(1.15, .65, 1.2), "ff6a22", 3.4, 6.0, true], [Vector3(-3.4, 2.0, 2.2), "ffa050", 2.0, 4.5, false], [Vector3(3.4, 2.0, 2.4), "ffa050", 2.0, 4.5, false]]},
 }
 
 var view: Map3D
 var folk := []
+var strolls: Array[Stroll] = []  ## 屋主，順序同 folk 前幾位
 var lamps := []
 
 
@@ -36,6 +37,9 @@ func setup(map: Map3D, key: String, owners: Array) -> void:
 		var h := view._model(owners[i], room.owner + Vector3(-1.1 * i, 0, 0))
 		h.reparent(self, false)
 		folk.append(h)
+		var area: Rect2 = room.roam
+		strolls.append(Stroll.new(Vector2(h.position.x, h.position.z), .8,
+			func() -> Vector2: return area.position + area.size * Vector2(randf(), randf()), func(_a: Vector2, _b: Vector2) -> bool: return true))
 	for l in room.lamps:
 		var o := OmniLight3D.new()
 		o.position = l[0]
@@ -71,7 +75,14 @@ func setup(map: Map3D, key: String, owners: Array) -> void:
 
 
 func tick(delta: float) -> void:
-	for h in folk: h.pose(Vector2.ZERO, delta)
+	for i in folk.size():
+		if i >= strolls.size():
+			folk[i].pose(Vector2.ZERO, delta)
+			continue
+		var busy := DialogueSystem.is_busy()
+		strolls[i].tick(delta, busy)
+		var look: Variant = folk[strolls.size()].position if busy and folk.size() > strolls.size() else null
+		folk[i].stroll(Vector3(strolls[i].at.x, 0, strolls[i].at.y), look, delta)
 	var t := Time.get_ticks_msec() / 1000.0
 	for l in lamps:
 		if l[2]: l[0].light_energy = l[1] * (1.0 + .10 * sin(t * 9.0 + l[0].position.x) + .06 * sin(t * 23.0))

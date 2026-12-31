@@ -50,10 +50,18 @@ func set_night(on: bool) -> void:
 	mat.set_shader_parameter("fill", .11 if on else .10)
 
 
-## v：這一格的移動方向；零向量＝站著，保持原本面向。
-func pose(v: Vector2, delta: float) -> void:
+## 依散步狀態擺位置與面向；look：對話對象的位置，null＝沒有在對話。
+func stroll(to: Vector3, look: Variant, delta: float) -> void:
+	var v := Vector2(to.x - position.x, to.z - position.z)
+	position = to
+	if look != null: yaw = lerp_angle(yaw, atan2(look.x - to.x, look.z - to.z), 1.0 - exp(-12.0 * delta))
+	pose(v if v.length() > .0005 else Vector2.ZERO, delta, .7)
+
+
+## v：這一格的移動方向；零向量＝站著，保持原本面向。pace：走路動畫的速度。
+func pose(v: Vector2, delta: float, pace := 1.35) -> void:
 	var next := "Idle" if v == Vector2.ZERO else "Walk"
-	clock = clock + delta * (1.35 if next == "Walk" else 1.0) if next == state else 0.0
+	clock = clock + delta * (pace if next == "Walk" else 1.0) if next == state else 0.0
 	state = next
 	if state == "Walk": yaw = lerp_angle(yaw, atan2(v.x, v.y), 1.0 - exp(-16.0 * delta))
 	model.rotation.y = yaw
