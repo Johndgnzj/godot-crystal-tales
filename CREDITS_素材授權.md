@@ -108,6 +108,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
   由 /gen-art skill 生成，原圖在 design/faces/、art_v7_faces.py 裁切縮圖）。
   ※ 2026-07-13：十位鎮民立繪全數改「細線稿＋水彩手繪」風重生，配色改由角色設計各自決定（見 DESIGN §3）；三主角待重生。
   程式繪備用版可由 art_v4_portraits.py 重生。
+- `assets/ui/menu_bg.jpg`（選單背景）：本專案 3D 芳蕾鎮場景的畫面，經模糊與縮放（2026-12-31，協作 Agent 製作，無外部素材）。
 - `assets/ui/portrait_<id>.png`（室內立繪＋選單用的大型前景立繪）：由 design/faces 同一 AI 立繪，
   以 art_v13_title.py **flood-fill 去背**（只挖與邊界相連的背景、人物實心不透）＋裁至 bbox（衍生自上者，授權相同）。
   2026-07-13：全 13 位角色皆產 `portrait_<id>`（一般對話的大型去背立繪 DlgArt＋公會室內前景 IntArt 共用）；

@@ -2,15 +2,20 @@ class_name SkillTree
 extends RefCounted
 ## 技能樹規則（specs/BATTLE_FORMULAS.md F-12）。技能的位置寫在各 SkillDef.tree，這裡只管解鎖、升級、重置與舊存檔。
 
-const ROUTES := {"ludo": ["劍術", "守護", "風之祈願"], "marin": ["疾刃", "破綻", "照應"]}
-const GATE := [0, 2, 7, 13]      ## 同一路線要投滿幾點才開放第 1～4 階
+## 每位隊員三條路線：[名稱, 攻擊／防禦／輔助, 一句話說明]
+const ROUTES := {
+	"ludo": [["劍術", "攻擊", "越打越猛的單點爆發"], ["守護", "防禦", "站到前面，替隊友擋"], ["風之祈願", "輔助", "治療與加速"]],
+	"marin": [["疾刃", "攻擊", "連擊、會心與流血"], ["照應", "防禦", "靠閃避和急救"], ["破綻", "輔助", "看穿弱點，癱瘓敵人"]],
+}
+const GATE := [0, 2, 5, 9, 14, 20]   ## 同一路線要投滿幾點才開放第 1～6 層
+const PASSIVE_MAX := 3
 
 
 static func has_tree(m: Dictionary) -> bool:
 	return ROUTES.has(m.get("id", ""))
 
 
-## 該隊員的全部技能，照階、路線排（畫面由上而下、由左而右）。
+## 該隊員的全部技能，照層、路線排。
 static func skills(m: Dictionary) -> Array:
 	var id: String = m.get("id", "")
 	var out := ContentDB.get_all_skills().filter(func(s): return s.tree.has(id))
@@ -32,6 +37,10 @@ static func spent(m: Dictionary, route: int) -> int:
 	return n
 
 
+static func max_lv(s: SkillDef) -> int:
+	return PASSIVE_MAX if s.is_passive() else int(ContentDB.get_derived().skill_max_lv)
+
+
 ## 還差幾點才開放；0＝已開放。
 static func missing(m: Dictionary, s: SkillDef) -> int:
 	var at: Array = s.tree[m.id]
@@ -39,7 +48,7 @@ static func missing(m: Dictionary, s: SkillDef) -> int:
 
 
 static func can_learn(m: Dictionary, s: SkillDef) -> bool:
-	return int(m.get("spts", 0)) > 0 and int(m.sk.get(s.id, 0)) < int(ContentDB.get_derived().skill_max_lv) and missing(m, s) == 0
+	return s.is_ready() and int(m.get("spts", 0)) > 0 and int(m.sk.get(s.id, 0)) < max_lv(s) and missing(m, s) == 0
 
 
 static func learn(m: Dictionary, s: SkillDef) -> bool:

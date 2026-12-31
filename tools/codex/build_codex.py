@@ -118,10 +118,10 @@ def build_game_json():
 
     game["skills"] = [{
         "id": r["id"], "name": r["display_name"], "cls": r["char_class"],
-        "lv": to_int(r.get("unlock_lv"), 1), "mp": r["mp"], "kind": r["kind"], "attr": r["attr"],
-        "mult": r["mult"], "flat": r["flat"], "target": r["target"],
+        "lv": to_int(r.get("unlock_lv"), 1), "mp": r.get("mp") or 0, "kind": r.get("kind") or "", "attr": r.get("attr") or "",
+        "mult": r.get("mult") or 0, "flat": r.get("flat") or 0, "target": r.get("target") or "",
         "hits": to_int(r.get("hits"), 1), "mark": r.get("mark") or 0, "vsMark": r.get("vs_mark") or 0,
-        "desc": r.get("desc") or "", "tree": r.get("tree") or {},
+        "desc": r.get("desc") or "", "tree": r.get("tree") or {}, "tags": _packed(r["tags"]) if r.get("tags") else [],
     } for r in rows("skills")]
 
     game["equipment"] = [{

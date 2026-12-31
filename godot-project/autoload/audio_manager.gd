@@ -13,6 +13,7 @@ extends Node
 const SFX_DIR := "res://assets/sfx/"
 const BGM_DIR := "res://assets/bgm/"
 const SFX_POOL_SIZE := 8
+const SETTINGS := "user://settings.cfg"   ## 音樂與音效音量，跟存檔分開
 
 var _bgm_player: AudioStreamPlayer
 var _bgm_overlay: AudioStreamPlayer   # 與 _bgm_player 同時播放的一次性疊加層（戰鬥開場）
@@ -25,22 +26,48 @@ var _cache: Dictionary = {}   ## 檔名 → AudioStream，避免重複 load
 
 
 func _ready() -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	for bus in ["Bgm", "Sfx"]:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+		_apply_volume(bus, float(cfg.get_value("volume", bus, 1.0)))
 	_bgm_player = AudioStreamPlayer.new()
 	_bgm_player.name = "Bgm"
 	_bgm_player.volume_db = linear_to_db(0.65)   # 原版 music volume 65
 	_bgm_player.finished.connect(_on_bgm_finished)
+	_bgm_player.bus = "Bgm"
 	add_child(_bgm_player)
 
 	_bgm_overlay = AudioStreamPlayer.new()
 	_bgm_overlay.name = "BgmOverlay"
 	_bgm_overlay.volume_db = linear_to_db(0.65)
+	_bgm_overlay.bus = "Bgm"
 	add_child(_bgm_overlay)
 
 	for i in SFX_POOL_SIZE:
 		var p := AudioStreamPlayer.new()
 		p.name = "Sfx%d" % i
+		p.bus = "Sfx"
 		add_child(p)
 		_sfx_players.append(p)
+
+
+## 音量 0～1，bus 為 "Bgm" 或 "Sfx"。
+func volume(bus: String) -> float:
+	return db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus)))
+
+
+func set_volume(bus: String, v: float) -> void:
+	_apply_volume(bus, v)
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS)
+	cfg.set_value("volume", bus, v)
+	cfg.save(SETTINGS)
+
+
+func _apply_volume(bus: String, v: float) -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(clampf(v, 0.0, 1.0)))
 
 
 ## 一次性音效。sfx_name 為檔名（含副檔名，例 "atk.wav"），對應原版 sfx(n)。

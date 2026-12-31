@@ -14,4 +14,5 @@ mult = 1.0
 flat = 0.0
 target = "ally"
 desc = "幫一位隊友閃開下一擊"
-tree = {"marin": [2, 1]}
+tags = PackedStringArray("防護")
+tree = {"marin": [1, 1]}

@@ -15,4 +15,5 @@ flat = 2.0
 target = "enemy"
 vs_mark = 0.4
 desc = "對有破綻的敵人加倍有效"
-tree = {"marin": [1, 1]}
+tags = PackedStringArray("單體")
+tree = {"marin": [2, 1]}

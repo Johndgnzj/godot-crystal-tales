@@ -14,4 +14,5 @@ mult = 0.5
 flat = 0.0
 target = "ally"
 desc = "替一位隊友擋下單體攻擊"
+tags = PackedStringArray("防護")
 tree = {"ludo": [1, 0]}

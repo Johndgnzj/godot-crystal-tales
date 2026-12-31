@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "break_slash"
+display_name = "破勢斬"
+char_class = "explorer"
+mp = 8
+desc = "砍一劍並把目標的行動往後推，能打斷蓄力"
+tags = PackedStringArray("單體", "控場")
+tree = {"ludo": [0, 2]}

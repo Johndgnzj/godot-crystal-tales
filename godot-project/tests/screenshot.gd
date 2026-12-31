@@ -8,7 +8,7 @@ extends SceneTree
 ##
 ## 目標（可帶多個、空白分隔；預設 "title menu:char"）：
 ##   title              標題頁（scenes/title/title.tscn）
-##   menu[:頁]          new_game 後開遊戲選單；頁 = char/items/map/titles/system（預設 char）
+##   menu[:頁]          new_game 後開遊戲選單；頁 = party/char/skill/items/quests/map/system（預設 party）
 ##   world:<場景ID>     new_game 後載入世界場景（Town/Mine/EFA…，見 SceneRouter.SCENE_PATHS）
 ##                      ※ 進場可能自動播開場過場（對話框會入鏡），屬正常
 ##   scene:<res://路徑> 直接載入任意場景；用於尚未接進 SceneRouter 的試作場景
@@ -24,7 +24,7 @@ extends SceneTree
 ##   ... -- /tmp/shots title menu:char menu:items menu:map world:Town
 ## 輸出檔名＝目標名把 :/ 換成 _ 再加 .png（例 menu:char → menu_char.png）。
 
-const PAGES := {"char": 0, "items": 1, "map": 2, "titles": 3, "system": 4}
+const PAGES := {"party": "隊伍", "char": "角色", "skill": "技能", "items": "道具", "quests": "任務", "map": "地圖", "system": "系統"}
 
 var _out := "user://"
 var _targets: Array = []
@@ -73,9 +73,7 @@ func _shoot(target: String) -> void:
 				await process_frame
 				host.set_scene_id("Town")
 				host._open_menu()
-				var page: int = int(PAGES.get(arg, 0))
-				if page != 0:
-					host._set_tab(page)
+				host.show_page(PAGES.get(arg, "隊伍"))
 		"world":
 			_ensure_new_game()
 			var gs: Node = root.get_node_or_null("/root/GameState")

@@ -14,4 +14,5 @@ mult = 1.0
 flat = 0.0
 target = "self"
 desc = "下次被近身打中就還手"
+tags = PackedStringArray("防護", "單體")
 tree = {"ludo": [1, 1]}

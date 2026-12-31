@@ -504,10 +504,10 @@ const FORMULAS=[
  {no:"F-10",t:"掉落機率（Godot 端新增，v2.0）",code:"對每個敵人的每筆 drops 元素獨立擲骰：\n最終掉率 = clamp( 道具 base_drop_rate × 怪物 drops[].rate, 0, 1 )\n基數分級：普通素材 0.20／優良素材 0.12／稀有素材 0.05／0＝不從戰鬥掉落",d:"敵方 rate 語意自 v2.0 起是「加成倍率」，不再是絕對機率。base_drop_rate 是各物品獨立欄位——稀有度本身不參與計算；drops 內物品 id 查不到時基數以 1.0 計。伴隨再平衡：一般怪 HP ×約1.7、頭目 ×約1.3；一般素材淨掉率降到 20~30%。"}
 ];
 const DERL={hpBase:"HP 基底",hpPerStr:"每點 STR 加 HP",mpBase:"MP 基底",mpPerInt:"每點 INT 加 MP",weaponAtk:"物攻基底",skillPointsPerLevel:"每級技能點",skillMaxLv:"技能等級上限",skillPowerPerLv:"技能每級威力加成",expBase:"經驗基底",expCoef:"經驗係數",expPow:"經驗次方",matkPerInt:"每點 INT 加魔攻",mdefPerInt:"每點 INT 加魔防",dodgePerAgi:"每點 AGI 加閃避",dodgeCap:"閃避上限%",critBase:"會心基底%",critPerAgi:"每點 AGI 加會心"};
-const ROUTES={ludo:["劍術","守護","風之祈願"],marin:["疾刃","破綻","照應"]};
+const ROUTES={ludo:["劍術","守護","風之祈願"],marin:["疾刃","照應","破綻"]};
 const SKK={damage:"傷害",heal:"治療",cover:"援護",counter:"反擊",haste:"加速",evade:"掩護"};
-const skWhere=(s,id)=>s.tree[id]?ROUTES[id][s.tree[id][0]]+" 第"+(s.tree[id][1]+1)+"階":"Lv"+s.lv+" 習得";
-const skFx=s=>s.kind==="damage"||s.kind==="heal"
+const skWhere=(s,id)=>s.tree[id]?ROUTES[id][s.tree[id][0]]+" 第"+(s.tree[id][1]+1)+"層":"Lv"+s.lv+" 習得";
+const skFx=s=>!s.kind?s.tags.join("・")+"｜"+s.desc+"（尚未開放）":s.kind==="damage"||s.kind==="heal"
   ?SKK[s.kind]+" = "+(s.attr==="int"?"魔攻":"物攻")+"×"+s.mult+" + "+s.flat+(s.hits>1?"，連續 "+s.hits+" 下":"")+(s.mark?"，留下破綻（下一擊 +"+Math.round(s.mark*100)+"%）":"")+(s.vsMark?"，對破綻再 +"+Math.round(s.vsMark*100)+"%":"")
   :s.desc;
 const GSTATE=[
@@ -773,8 +773,8 @@ function render(){
   const skills=g.skills.map(s=>{
     const hay=[s.id,s.name,s.cls,s.attr].join(" ").toLowerCase();
     if(!mm(hay))return null; hits++;
-    const chips=chip(CLSN[s.cls]||s.cls,"acc")+(Object.keys(s.tree).length?Object.keys(s.tree).map(id=>chip(((g.party.find(p=>p.id===id)||{}).name||id)+"・"+skWhere(s,id))).join(""):chip(skWhere(s)))+chip("MP "+s.mp,"mp")+chip((SKK[s.kind]||s.kind)+"・"+(TGT[s.target]||s.target),s.kind==="damage"?"bad":"hp")+chip(s.attr.toUpperCase()+" 系","pur");
-    const f=skFx(s)+(s.kind==="damage"?" − 敵防×0.6":"")+(s.kind==="evade"?"（Lv3、Lv5 各多閃一次）":"（每級效果 +15%）");
+    const chips=chip(CLSN[s.cls]||s.cls,"acc")+(Object.keys(s.tree).length?Object.keys(s.tree).map(id=>chip(((g.party.find(p=>p.id===id)||{}).name||id)+"・"+skWhere(s,id))).join(""):chip(skWhere(s)))+chip("MP "+s.mp,"mp")+chip(s.kind?(SKK[s.kind]||s.kind)+"・"+(TGT[s.target]||s.target):"尚未開放",s.kind==="damage"?"bad":"hp")+chip(s.attr.toUpperCase()+" 系","pur");
+    const f=!s.kind?skFx(s):skFx(s)+(s.kind==="damage"?" − 敵防×0.6":"")+(s.kind==="evade"?"（Lv3、Lv5 各多閃一次）":"（每級效果 +15%）");
     return `<div class="card"><div class="nm" style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap"><b class="mono" style="font-family:var(--serif);font-weight:900;font-size:15px">${esc(s.name)}</b><span class="id">${s.id}</span></div>
       <div class="tags" style="margin:8px 0">${chips}</div>
       <p class="mono c-mut" style="margin:0;font-size:11.5px">${esc(f)}</p></div>`;

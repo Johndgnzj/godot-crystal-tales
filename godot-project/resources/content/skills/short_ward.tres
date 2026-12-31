@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "short_ward"
+display_name = "短時護域"
+char_class = "explorer"
+mp = 14
+desc = "全隊受到的魔法傷害減半，持續三回合"
+tags = PackedStringArray("防護", "增益")
+tree = {"ludo": [1, 4]}

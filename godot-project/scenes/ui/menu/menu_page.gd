@@ -1,12 +1,16 @@
 class_name MenuPage
 extends Control
 
-## 選單分頁的共用基底（角色/道具/地圖/稱號/系統）。menu_root 只認這個介面，各 page override。
+## 選單分頁的共用基底（隊伍/角色/技能/道具/任務/地圖/系統）。menu_root 只認這個介面，各 page override。
 ##
 ## focus-zone 模型：每頁分「選擇區(top zone)」與更深的內容區。at_top_zone()==true 時 ←→ 由 menu_root
-## 拿去切頂部 5 分頁；==false 時 ←→ 交給 page 自己用（子頁/隊員/分類切換）。所有輸入走 InputBridge
+## 拿去切頂部分頁；==false 時 ←→ 交給 page 自己用（子頁/隊員/分類切換）。所有輸入走 InputBridge
 ## edge-trigger（見 menu_root._hit）。
 
+var _dirty := true
+var _content: Control
+var _scroll := {}           ## 清單的捲動位置
+static var member := 0       ## 正在看哪位隊員，隊伍、角色、技能三頁共用
 var scene_id: String = ""   ## 地圖頁需要；menu_root 於 set_scene_id/建構時灌入。
 
 
@@ -20,9 +24,37 @@ func page_input() -> String:
 	return ""
 
 
-## 依 GameState＋自身游標狀態重畫。
+## 只在狀態變動時整頁重建；每幀重建會讓按鈕吃不到點擊。
 func page_refresh() -> void:
+	if not _dirty or not ContentDB.is_loaded: return
+	_dirty = false
+	if _content != null: _content.queue_free()
+	_content = Control.new()
+	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_content)
+	_build(_content)
+
+
+func _build(_root: Control) -> void:
 	pass
+
+
+## 沿清單移動一格並重畫。
+func step(now: int, count: int, back: String = "move_up", fwd: String = "move_down") -> int:
+	if move_hit(back, now > 0): now -= 1; _dirty = true
+	if move_hit(fwd, now < count - 1): now += 1; _dirty = true
+	return now
+
+
+func find_menu() -> Node:
+	return get_tree().get_first_node_in_group("cq_menu")
+
+
+## 迷宮（會隨機遇敵的地圖）不能手動存檔。
+func can_save() -> bool:
+	var world := get_tree().current_scene
+	return world == null or not world.has_method("can_manual_save") or world.can_manual_save()
 
 
 ## Esc/返回：若焦點在深層則退一層並回 true（已消費）；若已在 top zone 回 false（→ menu_root 關選單）。

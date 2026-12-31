@@ -242,7 +242,10 @@
             0,
             0
           ]
-        }
+        },
+        "tags": [
+          "單體"
+        ]
       },
       {
         "id": "whirl",
@@ -264,7 +267,10 @@
             0,
             1
           ]
-        }
+        },
+        "tags": [
+          "群體"
+        ]
       },
       {
         "id": "cover_blade",
@@ -275,7 +281,7 @@
         "kind": "cover",
         "attr": "str",
         "mult": 0.5,
-        "flat": 0.0,
+        "flat": 0,
         "target": "ally",
         "hits": 1,
         "mark": 0,
@@ -286,7 +292,10 @@
             1,
             0
           ]
-        }
+        },
+        "tags": [
+          "防護"
+        ]
       },
       {
         "id": "riposte",
@@ -297,7 +306,7 @@
         "kind": "counter",
         "attr": "str",
         "mult": 1.0,
-        "flat": 0.0,
+        "flat": 0,
         "target": "self",
         "hits": 1,
         "mark": 0,
@@ -308,7 +317,11 @@
             1,
             1
           ]
-        }
+        },
+        "tags": [
+          "防護",
+          "單體"
+        ]
       },
       {
         "id": "swift_stab",
@@ -330,7 +343,10 @@
             0,
             0
           ]
-        }
+        },
+        "tags": [
+          "單體"
+        ]
       },
       {
         "id": "double_stab",
@@ -352,7 +368,10 @@
             0,
             1
           ]
-        }
+        },
+        "tags": [
+          "單體"
+        ]
       },
       {
         "id": "weak_mark",
@@ -371,10 +390,14 @@
         "desc": "下一擊對牠更痛",
         "tree": {
           "marin": [
-            1,
+            2,
             0
           ]
-        }
+        },
+        "tags": [
+          "單體",
+          "減益"
+        ]
       },
       {
         "id": "leaf_slash",
@@ -393,10 +416,13 @@
         "desc": "對有破綻的敵人加倍有效",
         "tree": {
           "marin": [
-            1,
+            2,
             1
           ]
-        }
+        },
+        "tags": [
+          "單體"
+        ]
       },
       {
         "id": "heal_wind",
@@ -419,10 +445,13 @@
             0
           ],
           "marin": [
-            2,
+            1,
             0
           ]
-        }
+        },
+        "tags": [
+          "回復"
+        ]
       },
       {
         "id": "tailwind",
@@ -432,7 +461,7 @@
         "mp": 4,
         "kind": "haste",
         "attr": "agi",
-        "mult": 0.0,
+        "mult": 0,
         "flat": 55.0,
         "target": "ally",
         "hits": 1,
@@ -444,7 +473,10 @@
             2,
             1
           ]
-        }
+        },
+        "tags": [
+          "增益"
+        ]
       },
       {
         "id": "decoy",
@@ -455,7 +487,7 @@
         "kind": "evade",
         "attr": "agi",
         "mult": 1.0,
-        "flat": 0.0,
+        "flat": 0,
         "target": "ally",
         "hits": 1,
         "mark": 0,
@@ -463,10 +495,13 @@
         "desc": "幫一位隊友閃開下一擊",
         "tree": {
           "marin": [
-            2,
+            1,
             1
           ]
-        }
+        },
+        "tags": [
+          "防護"
+        ]
       },
       {
         "id": "flash",
@@ -483,7 +518,617 @@
         "mark": 0,
         "vsMark": 0,
         "desc": "",
-        "tree": {}
+        "tree": {},
+        "tags": []
+      },
+      {
+        "id": "break_slash",
+        "name": "破勢斬",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "砍一劍並把目標的行動往後推，能打斷蓄力",
+        "tree": {
+          "ludo": [
+            0,
+            2
+          ]
+        },
+        "tags": [
+          "單體",
+          "控場"
+        ]
+      },
+      {
+        "id": "chase",
+        "name": "乘勝追擊",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "打倒敵人後，自己的行動條立刻前進一半",
+        "tree": {
+          "ludo": [
+            0,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "reckless",
+        "name": "不顧一切",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "打出極重的一劍，但下次行動前自己受到的傷害增加",
+        "tree": {
+          "ludo": [
+            0,
+            4
+          ]
+        },
+        "tags": [
+          "單體"
+        ]
+      },
+      {
+        "id": "secret_flash",
+        "name": "秘劍・一閃",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 20,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "亞倫傳下的招式。無視防禦，對血量低於三成的敵人傷害加倍",
+        "tree": {
+          "ludo": [
+            0,
+            5
+          ]
+        },
+        "tags": [
+          "單體"
+        ]
+      },
+      {
+        "id": "taunt",
+        "name": "衝我來",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "嘲諷全部敵人，讓牠們接下來都打自己",
+        "tree": {
+          "ludo": [
+            1,
+            2
+          ]
+        },
+        "tags": [
+          "控場"
+        ]
+      },
+      {
+        "id": "grit",
+        "name": "咬牙撐住",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "替隊友擋下攻擊時，受到的傷害再降低，並回復少量 MP",
+        "tree": {
+          "ludo": [
+            1,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "short_ward",
+        "name": "短時護域",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "全隊受到的魔法傷害減半，持續三回合",
+        "tree": {
+          "ludo": [
+            1,
+            4
+          ]
+        },
+        "tags": [
+          "防護",
+          "增益"
+        ]
+      },
+      {
+        "id": "unyielding",
+        "name": "不退之志",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "每場戰鬥一次，受到致命傷時留下 1 點血，並得到護盾",
+        "tree": {
+          "ludo": [
+            1,
+            5
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "cleanse_breeze",
+        "name": "淨化微風",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "解除一位隊友的異常狀態。劇情中的黑咒印除外",
+        "tree": {
+          "ludo": [
+            2,
+            2
+          ]
+        },
+        "tags": [
+          "回復"
+        ]
+      },
+      {
+        "id": "goddess_answer",
+        "name": "女神的回應",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "隊友生命低於三成時，自己對他的治療效果提高",
+        "tree": {
+          "ludo": [
+            2,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "soft_wind",
+        "name": "和風",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "恢復全隊的生命",
+        "tree": {
+          "ludo": [
+            2,
+            4
+          ]
+        },
+        "tags": [
+          "回復",
+          "群體"
+        ]
+      },
+      {
+        "id": "goddess_wind",
+        "name": "女神之風",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 20,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "恢復全隊生命，並讓全隊加速",
+        "tree": {
+          "ludo": [
+            2,
+            5
+          ]
+        },
+        "tags": [
+          "回復",
+          "增益",
+          "群體"
+        ]
+      },
+      {
+        "id": "lacerate",
+        "name": "裂傷",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "割出傷口，目標每次行動都會流血扣血",
+        "tree": {
+          "marin": [
+            0,
+            2
+          ]
+        },
+        "tags": [
+          "單體",
+          "減益"
+        ]
+      },
+      {
+        "id": "light_body",
+        "name": "輕身",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "打出會心時，自己的行動條往前進",
+        "tree": {
+          "marin": [
+            0,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "leaf_whirl",
+        "name": "落葉迴旋",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "對全部敵人各刺兩下，流血中的敵人受傷更重",
+        "tree": {
+          "marin": [
+            0,
+            4
+          ]
+        },
+        "tags": [
+          "群體"
+        ]
+      },
+      {
+        "id": "gale_dance",
+        "name": "疾風亂舞",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 20,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "連續刺出六下，每一下隨機挑選敵人",
+        "tree": {
+          "marin": [
+            0,
+            5
+          ]
+        },
+        "tags": [
+          "單體",
+          "群體"
+        ]
+      },
+      {
+        "id": "bandage",
+        "name": "隨手包紮",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "替一位隊友止血，接下來三回合持續回復",
+        "tree": {
+          "marin": [
+            1,
+            2
+          ]
+        },
+        "tags": [
+          "回復"
+        ]
+      },
+      {
+        "id": "slip_counter",
+        "name": "脫離反擊",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "閃開攻擊後，立刻還手一次",
+        "tree": {
+          "marin": [
+            1,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "side_by_side",
+        "name": "並肩",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "全隊的閃避提高，持續三回合",
+        "tree": {
+          "marin": [
+            1,
+            4
+          ]
+        },
+        "tags": [
+          "增益",
+          "群體"
+        ]
+      },
+      {
+        "id": "hold_on",
+        "name": "別逞強",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 20,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "扶起一位倒下的隊友，並讓他閃開下一擊",
+        "tree": {
+          "marin": [
+            1,
+            5
+          ]
+        },
+        "tags": [
+          "回復"
+        ]
+      },
+      {
+        "id": "trip_step",
+        "name": "絆步",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 8,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "絆住一個敵人，讓牠的行動變慢",
+        "tree": {
+          "marin": [
+            2,
+            2
+          ]
+        },
+        "tags": [
+          "控場"
+        ]
+      },
+      {
+        "id": "see_through",
+        "name": "看穿",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 0,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "攻擊有減益的敵人時，會心率提高",
+        "tree": {
+          "marin": [
+            2,
+            3
+          ]
+        },
+        "tags": [
+          "被動"
+        ]
+      },
+      {
+        "id": "smoke_screen",
+        "name": "煙幕",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 14,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "全部敵人的命中下降，持續三回合",
+        "tree": {
+          "marin": [
+            2,
+            4
+          ]
+        },
+        "tags": [
+          "減益",
+          "群體"
+        ]
+      },
+      {
+        "id": "fatal_stab",
+        "name": "致命一刺",
+        "cls": "explorer",
+        "lv": 1,
+        "mp": 20,
+        "kind": "",
+        "attr": "",
+        "mult": 0,
+        "flat": 0,
+        "target": "",
+        "hits": 1,
+        "mark": 0,
+        "vsMark": 0,
+        "desc": "必定會心。目標身上每有一種減益，傷害再提高",
+        "tree": {
+          "marin": [
+            2,
+            5
+          ]
+        },
+        "tags": [
+          "單體"
+        ]
       }
     ],
     "equipment": [

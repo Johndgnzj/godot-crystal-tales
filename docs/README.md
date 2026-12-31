@@ -30,12 +30,13 @@
 
 | 文件 | 內容 |
 |---|---|
-| [design/屬性戰鬥設計.md](design/屬性戰鬥設計.md) | 四主屬性(str/agi/int/**luck**)→衍生戰鬥數值、固定成長與技能樹→三段式攻擊的設計與係數表（對應 BATTLE_FORMULAS v6.0）|
+| [design/屬性戰鬥設計.md](design/屬性戰鬥設計.md) | 四主屬性(str/agi/int/**luck**)→衍生戰鬥數值、固定成長與技能樹→三段式攻擊的設計與係數表（對應 BATTLE_FORMULAS v6.1）|
 | [design/武器/](design/武器/杖/description.md) | **各武器類型的部件說明與立繪比例**，一類一目錄（`刀`／`劍`／`錘`／`杖`），每個目錄 `description.md`＋參考圖。部件名稱一律用實物術語；含「角色立繪可完整呈現／戰鬥立繪只強調哪幾項」與長度佔身高比例；`杖`另含莉莉角色＋武器介紹圖 |
 | [design/道具武器設計.md](design/道具武器設計.md) | 道具與武器的**設計原則**（稀有度/8 階曲線；equipment_def.gd / validate_content.py 以此為 schema spec）＋**§三＝道具/裝備圖示規格單一來源**（3D 建模轉像素 128px、路徑、構圖、不可畫進圖裡的東西）。**數值不在此**——以 `equipment/*.tres`＋codex 設定檢視為準 |
 | [design/魔物圖鑑.md](design/魔物圖鑑.md) | 全魔物**總覽**：數值/特性/掉落/出沒地/圖鑑描述＋各地圖遭遇表對照（彙整自 `enemies/*.tres`＋`encounters/*.tres`）|
 | [design/角色立繪規格.md](design/角色立繪規格.md) | 對話/介紹用**高品質立繪**長怎樣（a 頭像／b 半身／c 全身＋敵人設定集/懸賞立繪）|
 | [design/戰鬥畫面規格.md](design/戰鬥畫面規格.md) | **〔主〕3D 戰鬥畫面**：舞台與地貌、鏡頭、單位動作圖格式、操作介面（2026-12-29 起） |
+| [design/選單畫面規格.md](design/選單畫面規格.md) | **隊伍選單**：外觀、六個分頁、技能樹顯示、觸控與鍵盤操作（2026-12-31 起） |
 | [design/戰鬥立繪規格.md](design/戰鬥立繪規格.md) | **〔主〕戰鬥素材**長怎樣：我方高品質 Pixel Art 約 3.5 頭身、角色身高換算、動畫集／幀數／排版／逐幀一致性＋敵人專節＋受擊特效 fx_* 素材規格 |
 | [design/戰鬥背景規格.md](design/戰鬥背景規格.md) | **戰鬥背景**長怎樣：16:9、下方至少 2/3 連續可站立地面、腳底承托與站位禁項 |
 | [design/世界立繪規格.md](design/世界立繪規格.md) | **地圖 Sprite 唯一規格源**：D1 高解析非 Pixel Art → D2 grid-authored 中等細節 Pixel Art → D3 原生 Native Seed、outline、視覺尺寸級別、strip／runtime／影子與驗收 |

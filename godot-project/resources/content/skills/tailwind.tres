@@ -14,4 +14,5 @@ mult = 0.0
 flat = 55.0
 target = "ally"
 desc = "自己和一位隊友都更快行動"
+tags = PackedStringArray("增益")
 tree = {"ludo": [2, 1]}

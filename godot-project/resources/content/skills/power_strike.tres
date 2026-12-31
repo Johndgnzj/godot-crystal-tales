@@ -14,4 +14,5 @@ mult = 2.0
 flat = 3.0
 target = "enemy"
 desc = "重重砍下一劍"
+tags = PackedStringArray("單體")
 tree = {"ludo": [0, 0]}

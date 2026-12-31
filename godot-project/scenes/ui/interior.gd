@@ -126,9 +126,7 @@ func _run_cmd(c: Dictionary) -> void:
 		for m in GameState.party: SkillTree.reset(m)
 		AudioManager.sfx("learn.mp3")
 		_rebuild_menu()
-		var menu := get_tree().get_first_node_in_group("cq_menu")
-		menu.request_open("角色")
-		menu._pages[0]._on_subtab_pressed(2)     # 直接停在技能頁
+		get_tree().get_first_node_in_group("cq_menu").request_open("技能")
 		return
 	if cmd == "talk":
 		_talk_kind = "talk"

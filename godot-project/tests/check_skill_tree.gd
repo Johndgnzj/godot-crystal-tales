@@ -52,8 +52,10 @@ func run() -> void:
 		var list: Array = tree.skills({"id": id})
 		var spots := {}
 		for s in list: spots[s.tree[id]] = 1
-		_ck(id + " 前兩階六招、位置不重複", list.size() == 6 and spots.size() == 6)
-		_ck(id + " 說明都有寫且 17 字內", list.all(func(s): return s.desc != "" and s.desc.length() <= 17))
+		_ck(id + " 三條路線六層十八招、位置不重複", list.size() == 18 and spots.size() == 18)
+		var done := list.filter(func(s): return s.is_ready())
+		_ck(id + " 前兩層六招做好、說明 17 字內", done.size() == 6 and done.all(func(s): return s.tree[id][1] < 2 and s.desc != "" and s.desc.length() <= 17))
+		_ck(id + " 每招都有分類、說明與名稱", list.all(func(s): return not s.tags.is_empty() and s.desc != "" and s.display_name != ""))
 	var m: Dictionary = gf.make_member("ludo")
 	var ma: Dictionary = gf.make_member("marin")
 	_ck("路德起始只會強力斬", m.sk == {"power_strike": 1})
@@ -69,6 +71,9 @@ func run() -> void:
 	m.spts = 9
 	while tree.learn(m, skill.call("power_strike")): pass
 	_ck("每招最高 5 級", m.sk.power_strike == 5)
+	m.sk.whirl = 2
+	m.spts = 9
+	_ck("還沒做的第三層點數夠也不能學", tree.missing(m, skill.call("break_slash")) == 0 and not tree.learn(m, skill.call("break_slash")) and m.spts == 9)
 	m.lv = 5
 	tree.reset(m)
 	_ck("重置退還全部點數", m.spts == 4 and m.sk == {"power_strike": 1})

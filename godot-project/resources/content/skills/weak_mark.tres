@@ -15,4 +15,5 @@ flat = 2.0
 target = "enemy"
 mark = 0.35
 desc = "下一擊對牠更痛"
-tree = {"marin": [1, 0]}
+tags = PackedStringArray("單體", "減益")
+tree = {"marin": [2, 0]}

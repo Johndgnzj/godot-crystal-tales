@@ -15,4 +15,5 @@ flat = 1.0
 target = "enemy"
 hits = 2
 desc = "連續刺出兩下"
+tags = PackedStringArray("單體")
 tree = {"marin": [0, 1]}
