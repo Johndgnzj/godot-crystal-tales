@@ -1,12 +1,13 @@
 extends Node3D
-## 新模型角色（主角 v0.8、鎮民）：8 方向像素圖受場景光，影子由看不見的 3D 模型投出。
-## 圖格 12 欄（0-3 站立、4-11 走路）× 8 列（由正面起每 45 度一列）。
+## 新模型角色（重畫的主角、鎮民）：8 方向像素圖受場景光，影子由看不見的 3D 模型投出。
+## 圖格 12 欄（0-3 站立、4-11 走路）× 8 列（由正面起每 45 度一列）。主角站立 4 格是同一張。
 
 const DIR := "res://scenes/world/hd2d_trial/heroes/"
 const HeroShader := preload("res://scenes/world/hd2d_trial/hero.gdshader")
 const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
+const FINE := {"ludo": 31.0, "marin": 31.0, "alan": 31.0}   ## 重畫過的主角：每公尺 120 像素，值是腳底離格底的像素
 const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
 const BIG := {"goblin_chief": [35.0, .80], "bear": [39.0, .85]}   ## 體型大的魔物：自己的 [FOOT, FORWARD]
 
@@ -32,13 +33,14 @@ func setup(who: String) -> void:
 	mat.set_shader_parameter("nrm", load(DIR + who + "_normal.png"))
 	var quad := QuadMesh.new()
 	var stretch := 1.0 / cos(PITCH)
-	quad.size = Vector2(cell.x, cell.y * stretch) * PX
-	var fit: Array = BIG.get(who, [FOOT, FORWARD])
+	var px := 1.0 / 120.0 if FINE.has(who) else PX
+	quad.size = Vector2(cell.x, cell.y * stretch) * px
+	var fit: Array = BIG.get(who, [FINE.get(who, FOOT), FORWARD])
 	var mi := MeshInstance3D.new()
 	mi.mesh = quad
 	mi.material_override = mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3(0, (cell.y / 2.0 - fit[0]) * PX * stretch + fit[1] * tan(PITCH), fit[1])
+	mi.position = Vector3(0, (cell.y / 2.0 - fit[0]) * px * stretch + fit[1] * tan(PITCH), fit[1])
 	add_child(mi)
 	pose(Vector2.ZERO, 0.0)
 
