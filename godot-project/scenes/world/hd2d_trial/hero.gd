@@ -7,7 +7,9 @@ const HeroShader := preload("res://scenes/world/hd2d_trial/hero.gdshader")
 const FOOT := 22.0                  ## 腳底離格底的像素
 const PX := 1.0 / 86.0              ## 每像素公尺
 const PITCH := deg_to_rad(35.0)     ## 場景鏡頭俯角
-const FINE := {"ludo": 31.0, "marin": 31.0, "alan": 31.0}   ## 重畫過的主角：每公尺 120 像素，值是腳底離格底的像素
+const FINE := {                     ## 重畫過的主角、鎮民、屋主：每公尺 120 像素，值是腳底離格底的像素
+	"ludo": 31.0, "marin": 31.0, "alan": 31.0, "martha": 36.0, "gray": 36.0, "mira": 36.0, "rossel": 36.0, "hank": 36.0, "warden": 36.0,
+	"tina": 36.0, "dora": 36.0, "shea": 36.0, "barton": 36.0, "gid": 36.0, "don": 36.0}
 const FORWARD := 0.62               ## 往鏡頭前移，避免被自己的影子蓋到
 const BIG := {"goblin_chief": [35.0, .80], "bear": [39.0, .85]}   ## 體型大的魔物：自己的 [FOOT, FORWARD]
 

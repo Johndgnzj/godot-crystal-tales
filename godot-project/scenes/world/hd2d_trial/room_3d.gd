@@ -5,7 +5,7 @@ extends Node3D
 const DEPTH := -200.0
 const CENTER := Vector3(0, .75, 2.75)
 const TILT := deg_to_rad(35.0)
-## owner：屋主位置；roam：屋主散步範圍（x、z）；party：領頭位置；air：環境光、日光、底色；lamps：[位置, 顏色, 強度, 範圍, 是否搖曳]
+## owner：屋主位置；roam：屋主散步範圍（x、z；大小 0＝站著，唐恩等其他方向的圖補畫後再走）；party：領頭位置；air：環境光、日光、底色；lamps：[位置, 顏色, 強度, 範圍, 是否搖曳]
 const ROOMS := {
 	"guild": {"owner": Vector3(2.3, 0, .72), "roam": Rect2(1.3, .72, 2.0, 0), "party": Vector3(1.6, 0, 3.7), "air": ["ffe8cc", .80, .44, "2a1c12"], "lamps": [
 		[Vector3(-3.55, .55, .95), "ff8a3c", 2.6, 5.5, true], [Vector3(-.8, 2.2, 2.4), "ffc47c", 2.0, 6.5, false], [Vector3(-1.3, 1.6, .9), "ffe2b0", 1.0, 3.5, false], [Vector3(2.35, 1.35, 1.4), "ffb060", .5, 2.6, true]]},
@@ -17,7 +17,7 @@ const ROOMS := {
 		[Vector3(1.05, .5, .72), "ff8a3c", 1.6, 4.0, true], [Vector3(-3.9, 1.9, 1.6), "ffe6bc", 2.6, 5.5, false], [Vector3(3.2, 1.6, 2.4), "ffb868", .9, 3.6, true], [Vector3(-.6, 2.4, 3.2), "ffd6a0", 1.4, 5.5, false]]},
 	"shop": {"owner": Vector3(1.6, 0, .98), "roam": Rect2(.4, .98, 3.2, 0), "party": Vector3(1.0, 0, 3.7), "air": ["ffeccc", .80, .44, "281c10"], "lamps": [
 		[Vector3(-3.7, 1.8, 1.6), "fff0c8", 2.2, 5.0, false], [Vector3(-1.4, 2.0, 2.4), "ffb868", 1.8, 5.0, false], [Vector3(3.7, 2.1, 2.2), "ffb868", 1.5, 5.0, false]]},
-	"smithy": {"owner": Vector3(.35, 0, 1.75), "roam": Rect2(0, 1.7, 1.3, .6), "party": Vector3(-.2, 0, 4.1), "air": ["f0dcd0", .80, .42, "181214"], "lamps": [
+	"smithy": {"owner": Vector3(.35, 0, 1.75), "roam": Rect2(.35, 1.75, 0, 0), "party": Vector3(-.2, 0, 4.1), "air": ["f0dcd0", .80, .42, "181214"], "lamps": [
 		[Vector3(1.15, .65, 1.2), "ff6a22", 3.4, 6.0, true], [Vector3(-3.4, 2.0, 2.2), "ffa050", 2.0, 4.5, false], [Vector3(3.4, 2.0, 2.4), "ffa050", 2.0, 4.5, false]]},
 }
 

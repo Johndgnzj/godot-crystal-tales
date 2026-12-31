@@ -77,7 +77,7 @@ func _run() -> void:
 			var at := Vector2(owner.position.x, owner.position.z)
 			inside = inside and (area.has_point(at) or at.distance_to(Vector2(from.x, from.z)) < .5)
 			most = maxf(most, owner.position.distance_to(from))
-		_expect(inside and most > .3, "%s在範圍內走動（最遠 %.1f 公尺）" % [d.label, most])
+		_expect(inside and (most > .3 or view.room.ROOMS[d.key].roam.size == Vector2.ZERO), "%s在範圍內走動（最遠 %.1f 公尺）" % [d.label, most])
 		town._interior.close()
 		await physics_frame
 	print("失敗 %d" % _fail)
