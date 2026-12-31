@@ -167,13 +167,14 @@ func _build_stats(v: VBoxContainer, m: Dictionary, keys: bool) -> void:
 	MenuUI.heading(v, "主屬性")
 	var row := MenuUI.line(0)
 	var def := ContentDB.get_party_member(m.id)
+	var next: Dictionary = def.attrs_at(int(m.lv) + 1) if def != null else {}
 	for p in MenuLogic.PRIMARY:
 		var c := MenuUI.col(0)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var up := float(def.growth.get(p[0], 0)) if def != null else 0.0
+		var up := float(next.get(p[0], 0)) - float(m.attrs.get(p[0], 0))
 		c.add_child(MenuUI.center(MenuUI.text(p[1], 15, MenuUI.SUB)))
 		c.add_child(MenuUI.center(MenuUI.title(MenuLogic.num(m.attrs.get(p[0], 0)), 26, MenuUI.INK)))
-		c.add_child(MenuUI.center(MenuUI.text("每級 +%s" % MenuLogic.num(up) if up > 0 else " ", 14, MenuUI.GOLD)))
+		c.add_child(MenuUI.center(MenuUI.text("下一級 +%s" % MenuLogic.num(up) if up > 0 else " ", 14, MenuUI.GOLD)))
 		row.add_child(c)
 	v.add_child(row)
 	MenuUI.heading(v, "戰鬥能力")
