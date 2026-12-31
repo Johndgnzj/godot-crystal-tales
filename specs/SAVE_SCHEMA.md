@@ -1,11 +1,12 @@
 # 規格：存檔／全域狀態 Schema
 
-- Spec 版本: v3.0
+- Spec 版本: v3.1
 - 對應 GDevelop 原始碼快照: `scripts/build_cq2.py` L1275-1296（存檔）、L1608-1618（openChest 寫入
   g_chests）、L1425-1440/L2812-2821/L3366-3393（SceneRouter 交握機制）、DEV_開發指南.md L65-71
   （跨場景狀態）
 - 狀態: 定案
 - 用途: CORE-3（存檔系統）、CORE-4（全域狀態 Autoload）、CORE-5（場景轉場）實作依據
+- v3.1 變更（2026-12-31）：讀檔時 `attrs` 一律依等級重算（`PartyMemberDef.attrs_at()`），不採用存檔裡的數值；欄位不變，`v` 仍為 1。
 - v3.0 變更（2026-12-31）：**破壞性變動——隊員不再有 `pts`（屬性點）**。讀到還有 `pts` 的舊存檔時，主屬性依等級
   重算，技能回到入隊時的樣子並全額退還技能點（`SkillTree.upgrade_save()`，規則見 BATTLE_FORMULAS F-12）。
   等級、經驗、裝備、道具與劇情進度不變；`v` 仍為 1。

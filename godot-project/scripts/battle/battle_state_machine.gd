@@ -167,10 +167,11 @@ func _init_battle() -> void:
 	var group: Array = []
 	if encounter_def != null and not encounter_def.formations.is_empty():
 		group = encounter_def.roll()   # 加權抽組＋數量展開＋上限截斷，see EncounterDef / F-11
-	# 小節1（ch1_step<=2，路德單人/低等）：隨機遭遇最多 2 隻，避免走到熊之前就被群毆掛掉（John 2026-07-27）。
+	# 小節1（ch1_step<=2，路德單人）1 級時：隨機遭遇最多 2 隻，避免走到熊之前就被群毆掛掉（John 2026-07-27）；
+	# 升到 2 級後照遭遇表出，免得突然變得太輕鬆（see specs/BATTLE_FORMULAS.md F-11）。
 	# 頭目戰不裁，否則頭目可能不在場。
 	var has_boss := group.any(func(id): return ContentDB.get_enemy(String(id)).big)
-	if int(GameState.flag_get("ch1_step")) <= 2 and group.size() > 2 and not has_boss:
+	if int(GameState.flag_get("ch1_step")) <= 2 and GameState.party.all(func(m): return int(m.get("lv", 1)) < 2) and group.size() > 2 and not has_boss:
 		group.resize(2)
 
 	scripted = encounter_def != null and encounter_def.scripted_survive > 0
@@ -949,13 +950,7 @@ func _settle_win() -> void:
 			m["lv"] = int(m.get("lv", 1)) + 1
 			ups += 1
 			var tmpl: PartyMemberDef = ContentDB.get_party_member(String(m.get("id", "")))
-			var growth: Dictionary = tmpl.growth if tmpl != null else {}
-			var attrs: Dictionary = m.get("attrs", {})
-			attrs["str"] = float(attrs.get("str", 0)) + float(growth.get("str", 0))
-			attrs["agi"] = float(attrs.get("agi", 0)) + float(growth.get("agi", 0))
-			attrs["int"] = float(attrs.get("int", 0)) + float(growth.get("int", 0))
-			attrs["luck"] = float(attrs.get("luck", 0)) + float(growth.get("luck", 0))   # v4.0
-			m["attrs"] = attrs
+			if tmpl != null: m["attrs"] = tmpl.attrs_at(m["lv"])
 			m["spts"] = int(m.get("spts", 0)) + int(d.skill_points_per_level)
 			var sk_table: Dictionary = m.get("sk", {})
 			for skill in ContentDB.get_all_skills():

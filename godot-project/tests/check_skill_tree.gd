@@ -92,6 +92,31 @@ func run() -> void:
 	tree.upgrade_save(got)
 	_ck("新存檔不會再被重算", got.spts == 1)
 
+	# --- 成長曲線（F-12）---
+	var def: Resource = db.get_party_member("ludo")
+	_ck("路德 1～6 級力量 6、8、13、19、24、29", range(1, 7).map(func(lv): return int(def.attrs_at(lv).str)) == [6, 8, 13, 19, 24, 29])
+	got = gf.make_member("ludo")
+	got.attrs.str = 4.0
+	tree.upgrade_save(got)
+	_ck("調整前存的 1 級路德，讀檔後力量換成新值", int(got.attrs.str) == 6)
+
+	# --- 小節 1 的敵人數量（F-11）---
+	seed(1)
+	gf.new_game()
+	gs.flag_set("ch1_step", 1)
+	gs.encounter = "forest"
+	var most := []
+	for lv in [1, 2]:
+		gs.party[0].lv = lv
+		var top := 0
+		for i in 12:
+			b = load("res://scenes/battle/battle.tscn").instantiate()
+			root.add_child(b)
+			top = maxi(top, b.foes.size())
+			b.free()
+		most.append(top)
+	_ck("小節 1：1 級最多 2 隻、2 級起會遇到 3 隻", most == [2, 3])
+
 	# --- 戰鬥 ---
 	seed(5)
 	gf.new_game()

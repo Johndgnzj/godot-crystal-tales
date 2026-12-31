@@ -77,13 +77,24 @@
           "agi": 3.0,
           "int": 2.0,
           "luck": 2.0,
-          "str": 4.0
+          "str": 6.0
         },
         "growth": {
           "agi": 1.0,
           "int": 1.0,
           "str": 5.0
         },
+        "growthEarly": [
+          {
+            "str": 2.0
+          },
+          {
+            "str": 5.0
+          },
+          {
+            "str": 6.0
+          }
+        ],
         "eq": {
           "armor": "traveler_garb",
           "boots": "leather_boots",
@@ -118,6 +129,7 @@
           "int": 1.0,
           "str": 2.0
         },
+        "growthEarly": [],
         "eq": {
           "acc1": "agate_charm",
           "armor": "traveler_garb",
@@ -147,6 +159,7 @@
           "str": 30.0
         },
         "growth": null,
+        "growthEarly": [],
         "eq": {
           "armor": "leather_vest",
           "boots": "swift_boots",
@@ -180,6 +193,7 @@
           "agi": 1.0,
           "int": 2.0
         },
+        "growthEarly": [],
         "eq": {
           "armor": "apprentice_robe",
           "boots": "leather_boots",
@@ -209,6 +223,7 @@
           "int": 1.0,
           "str": 1.0
         },
+        "growthEarly": [],
         "eq": {
           "armor": "traveler_garb",
           "boots": "leather_boots",

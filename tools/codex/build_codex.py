@@ -113,7 +113,7 @@ def build_game_json():
     game["party"] = [{
         "id": r["id"], "name": r["display_name"], "cls": r["char_class"], "main": r["main_attr"],
         "lv": to_int(r.get("start_level"), 1), "guest": bool(r.get("guest")),
-        "base": r["base"], "growth": r.get("growth"), "eq": r["start_eq"], "story": r["story"],
+        "base": r["base"], "growth": r.get("growth"), "growthEarly": r.get("growth_early") or [], "eq": r["start_eq"], "story": r["story"],
     } for r in rows("party")]
 
     game["skills"] = [{

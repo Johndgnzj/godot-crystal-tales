@@ -68,12 +68,10 @@ static func reset(m: Dictionary) -> void:
 	m.spts = (int(m.lv) - start) * int(ContentDB.get_derived().skill_points_per_level)
 
 
-## 有屬性點欄位 pts 的是配點制的舊存檔：屬性依等級重算，技能點全退。
+## 讀檔時主屬性一律依等級重算；有屬性點欄位 pts 的是配點制的舊存檔，技能點全退。
 static func upgrade_save(m: Dictionary) -> void:
+	var def := ContentDB.get_party_member(m.get("id", ""))
+	if def != null: m.attrs = def.attrs_at(int(m.lv))
 	if not m.has("pts"): return
 	m.erase("pts")
-	var def := ContentDB.get_party_member(m.get("id", ""))
-	if def == null: return
-	m.attrs = def.base.duplicate()
-	for k in def.growth: m.attrs[k] = float(m.attrs.get(k, 0)) + float(def.growth[k]) * (int(m.lv) - def.start_level)
 	reset(m)

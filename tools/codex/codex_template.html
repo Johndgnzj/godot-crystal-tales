@@ -629,7 +629,7 @@ function render(){
     if(!mm(hay))return null; hits++;
     const open=!!st.open["p_"+p.id];
     const gr=p.growth?Object.entries(p.growth):null;
-    const gOf=k=>{if(!gr)return"固定";const f=gr.find(x=>x[0]===k);return f?"+"+fmt(f[1])+"/級":"—";};
+    const gOf=k=>{if(!gr)return"固定";const f=gr.find(x=>x[0]===k);const e=(p.growthEarly||[]).map(x=>x[k]).filter(x=>x!==undefined);return f?(e.length?"前幾級 "+e.map(x=>"+"+fmt(x)).join("、")+"，之後 ":"")+"+"+fmt(f[1])+"/級":"—";};
     const battle=IMG["bi_"+p.id]||null;
     let tags=chip(CLSN[p.cls]+" "+p.cls,"acc")+chip("主屬 "+p.main.toUpperCase(),"pur")+chip("Lv"+p.lv+" 起始");
     if(pm.role)tags+=chip(pm.role,"gold"); if(pm.trait)tags+=chip(pm.trait); if(pm.height)tags+=chip(pm.height+" cm"); if(p.guest)tags+=chip("客座 guest","bad");

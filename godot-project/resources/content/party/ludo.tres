@@ -13,13 +13,20 @@ base = {
 "agi": 3.0,
 "int": 2.0,
 "luck": 2.0,
-"str": 4.0
+"str": 6.0
 }
 growth = {
 "agi": 1.0,
 "int": 1.0,
 "str": 5.0
 }
+growth_early = [{
+"str": 2.0
+}, {
+"str": 5.0
+}, {
+"str": 6.0
+}]
 start_eq = {
 "armor": "traveler_garb",
 "boots": "leather_boots",
