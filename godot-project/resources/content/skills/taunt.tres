@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "taunt"
+display_name = "衝我來"
+char_class = "explorer"
+mp = 8
+desc = "嘲諷全部敵人，讓牠們接下來都打自己"
+tags = PackedStringArray("控場")
+tree = {"ludo": [1, 2]}

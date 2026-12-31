@@ -44,7 +44,6 @@ var _ui_dir := ""              # 搖桿目前的主方向（"" = 回中）
 var _ui_timer := 0.0
 var _ui_pulse := ""            # 上一幀 press 的 ui_* action，本幀開頭要放開
 var _stick_visible := true
-var _menu_layout := false      # 取消鈕目前是不是排在選單頂列
 var _mouse_finger := -1        # 目前扮演滑鼠左鍵的 touch index（-1＝沒有）
 
 
@@ -90,15 +89,12 @@ func _layout() -> void:
 	var s := r.end   # 安全區右下角（base 座標）
 	_stick_center = Vector2(r.position.x + 180.0, s.y - 150.0)
 	# 階段 2 完成後只剩一顆：標題／世界提示／戰鬥／選單／商店／室內的選項全部可點，`決定` 不再需要；
-	# 但「返回上一層」（戰鬥的技能→指令、選單的深層 focus、離開商店）沒有畫面內的對應物，故留 `取消`。
-	# 選單的內容排滿右下角（「幸運」的「+」就在那裡），開選單時改放頂列分頁與金幣之間的空位。
-	var in_menu := _group_open("cq_menu")
+	# 但「返回上一層」（戰鬥的技能→指令、離開商店）沒有畫面內的對應物，故留 `取消`。
+	# 選單左上角自己有返回鈕，開選單時不出現。
 	_buttons = [
 		{"action": "ui_cancel", "label": "取消", "visible": _overlay_ui_open(),
-			"center": Vector2(1000.0, 34.0) if in_menu else Vector2(s.x - 132.0, s.y - 150.0),
-			"r": 28.0 if in_menu else 54.0},
+			"center": Vector2(s.x - 132.0, s.y - 150.0), "r": 54.0},
 	]
-	_menu_layout = in_menu
 	_ui.queue_redraw()
 
 
@@ -295,9 +291,7 @@ func _sync_context() -> void:
 		if not want_stick:
 			_release_stick_state()
 		changed = true
-	if _group_open("cq_menu") != _menu_layout:
-		_layout()
-	var want_btn := overlay and not DialogueSystem.is_busy()   # 室內對話時會蓋住對話框的字
+	var want_btn := overlay and not _group_open("cq_menu") and not DialogueSystem.is_busy()   # 室內對話時會蓋住對話框的字
 	for b in _buttons:
 		if b["visible"] != want_btn:
 			b["visible"] = want_btn

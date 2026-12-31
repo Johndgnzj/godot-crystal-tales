@@ -8,7 +8,6 @@ extends Resource
 @export var mp_base: float = 0.0
 @export var mp_per_int: float = 0.0
 @export var weapon_atk: float = 0.0
-@export var points_per_level: float = 0.0
 @export var skill_points_per_level: float = 0.0
 @export var skill_max_lv: float = 0.0
 @export var skill_power_per_lv: float = 0.0
@@ -39,7 +38,6 @@ static func from_dict(d: Dictionary) -> DerivedParams:
 	result.mp_base = float(d.get("mpBase", 0))
 	result.mp_per_int = float(d.get("mpPerInt", 0))
 	result.weapon_atk = float(d.get("weaponAtk", 0))
-	result.points_per_level = float(d.get("pointsPerLevel", 0))
 	result.skill_points_per_level = float(d.get("skillPointsPerLevel", 0))
 	result.skill_max_lv = float(d.get("skillMaxLv", 0))
 	result.skill_power_per_lv = float(d.get("skillPowerPerLv", 0))

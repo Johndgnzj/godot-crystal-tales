@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "bandage"
+display_name = "隨手包紮"
+char_class = "explorer"
+mp = 8
+desc = "替一位隊友止血，接下來三回合持續回復"
+tags = PackedStringArray("回復")
+tree = {"marin": [1, 2]}

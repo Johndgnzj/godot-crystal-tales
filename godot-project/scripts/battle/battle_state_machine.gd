@@ -79,7 +79,9 @@ var win_note := ""           ## 劇情戰的結語
 const SFX_LEAD := 0.2        ## 攻擊音效從起音到最響約 0.2 秒，提前這麼久播，聲音才會落在打中的瞬間
 const HIT_LEAD := 0.03       ## hit_*.mp3 與 att_monster_punch.mp3 一開始就最響，幾乎不用提前
 ## 我方技能的打擊畫面；沒列到的依屬性給魔法或重擊
-const SKILL_FX := {"power_strike": "heavy", "whirl": "slash_all", "flash": "heavy", "swift_stab": "gale"}
+const SKILL_FX := {"power_strike": "heavy", "whirl": "slash_all", "flash": "heavy", "swift_stab": "gale", "double_stab": "stab", "weak_mark": "stab", "leaf_slash": "gale"}
+## 沒有專屬動作的技能借用的動作；沒列到的物理技能用 skill、其餘用 cast
+const SKILL_ANIM := {"cover_blade": "guard", "riposte": "guard", "weak_mark": "attack"}
 ## 敵人普攻的打擊畫面；沒列到的用 blunt
 const FOE_FX := {"wolf": "claw", "bear": "claw", "bear_dire": "claw", "bird": "claw", "worm": "claw", "goblin": "slash", "goblin_chief": "heavy", "skeleton": "slash", "orc": "heavy", "wogol": "stab", "necro": "dark", "shadow_demon": "claw"}
 const FOE_RANGED := ["necro"]                ## 站在原地施法攻擊的敵人
@@ -92,9 +94,13 @@ var stage: BattleStage
 var hud: BattleHud
 var _performer: BattleUnit = null    ## 正在行動的單位（打中瞬間停格用）
 var _pending_hits: Array = []        ## [{t, dmg, crit, fx} / {t, miss} / {t, heal, kind}]
+var _hit_sound := ""
 var _hit_in := 0.0                   ## 再幾秒打中
 var _act_time := 0.0                 ## 這次演出的總長
 var _sounds: Array = []
+var _next_hits: Array = []           ## 連續技還沒打出的後幾下
+var _counter: Variant = null         ## 等敵人收招後要還手的 {by, to}
+const MULTI_GAP := 0.22              ## 連續技每下的間隔
 
 # 點選測試與除錯工具會用到的節點
 var _cmd_labels: Array:
@@ -119,7 +125,12 @@ func _process(delta: float) -> void:
 		if _hit_in <= (HIT_LEAD if _sounds.any(func(f): return f.begins_with("hit_") or f == "att_monster_punch.mp3") else SFX_LEAD):
 			for f in _sounds: AudioManager.sfx(f)
 			_sounds = []
-		if _hit_in <= 0.0: _apply_pending_hits()
+		if _hit_in <= 0.0:
+			_apply_pending_hits()
+			if not _next_hits.is_empty():
+				_pending_hits = [_next_hits.pop_front()]
+				_hit_in = MULTI_GAP
+				_sounds = [_hit_sound]
 	_handle_auto_toggle()
 	match state:
 		"run":
@@ -255,6 +266,10 @@ func _process_run(delta: float) -> void:
 
 func _open_cmd(h: Dictionary) -> void:
 	h["defending"] = false
+	# 援護只撐到自己下次行動（see specs/BATTLE_FORMULAS.md F-12）
+	h.erase("guard")
+	for u in heroes:
+		if u.get("cover", -1) == h["slot"]: u.erase("cover")
 	if AutoBattle.is_enabled() and _auto_attack(h):
 		return
 	state = "menu"
@@ -286,6 +301,8 @@ func _process_anim(delta: float) -> void:
 		if story_end:
 			_sync_party_to_game_state()
 			SceneRouter.battle_result("story")
+			return
+		if _counter != null and _do_counter():
 			return
 		if not _check_end():
 			state = "run"
@@ -372,7 +389,12 @@ func _confirm_skill() -> void:
 	if sk.target == "enemy":
 		state = "target"
 	elif sk.target == "ally":
+		if ally_pool().is_empty():
+			_banner("沒有可以選的隊友！")
+			return
 		state = "target_ally"
+	elif sk.target == "self":
+		_apply_one([actor])
 	else:
 		_apply_all(sk)
 
@@ -468,8 +490,14 @@ func _process_target() -> void:
 		_apply_one([chosen])
 
 
+## 可以選的同伴；援護與加速不能選自己。
+func ally_pool() -> Array:
+	var not_self: bool = pend != null and pend["t"] == "skill" and pend["sk"].kind in ["cover", "haste"]
+	return heroes.filter(func(u): return bool(u.get("alive", false)) and not (not_self and is_same(u, actor)))
+
+
 func _process_target_ally() -> void:
-	var alive: Array = heroes.filter(func(u): return bool(u.get("alive", false)))
+	var alive := ally_pool()
 	if alive.is_empty():
 		if InputBridge.is_action_hit("ui_cancel"):
 			state = "menu"
@@ -536,7 +564,7 @@ func _on_unit_gui_input(event: InputEvent, u: Dictionary) -> void:
 	if state == "target":
 		pool = foes
 	elif state == "target_ally":
-		pool = heroes
+		pool = ally_pool()
 	if not pool.has(u):
 		return
 	var alive: Array = pool.filter(func(x): return bool(x.get("alive", false)))
@@ -563,6 +591,7 @@ func _apply_one(ts: Array) -> void:
 			_perform(a, "attack", [{"t": t, "miss": true}], true, ["att_miss.mp3"])
 		else:
 			var r := DamageCalc.phys_damage(a, t)
+			r["dmg"] = _use_mark(t, r["dmg"])
 			_banner(who + " 攻擊 " + whom + "，造成 " + str(r["dmg"]) + " 傷害" + ("（會心！）" if r["crit"] else ""))
 			_perform(a, "attack", [{"t": t, "dmg": float(r["dmg"]), "crit": bool(r["crit"]), "fx": fx}], true, [HIT_SFX[fx]])
 
@@ -571,9 +600,19 @@ func _apply_one(ts: Array) -> void:
 		a["mp"] = float(a.get("mp", 0)) - float(sk.mp)
 		hud.caption(sk.display_name)
 		if sk.kind == "damage":
-			var dmg := DamageCalc.skill_damage(a, t, sk)
+			var hits: Array = []
+			var dmg := 0
+			for i in sk.hits:
+				var one := _use_mark(t, DamageCalc.skill_damage(a, t, sk), sk.vs_mark)
+				dmg += one
+				hits.append({"t": t, "dmg": float(one), "fx": _skill_fx(sk)})
+			if sk.mark > 0.0: t["mark"] = sk.mark
 			_banner(who + _skill_tag(a, sk) + "！" + whom + " 受到 " + str(dmg) + " 傷害")
-			_perform(a, _skill_anim(sk), [{"t": t, "dmg": float(dmg), "fx": _skill_fx(sk)}], sk.attr != "int", [_skill_sfx(a, sk)])
+			_perform(a, _skill_anim(sk), [hits.pop_front()], sk.attr != "int", [_skill_sfx(a, sk)])
+			_next_hits = hits
+			_act_time += MULTI_GAP * hits.size()
+		elif sk.kind != "heal":
+			_support(a, t, sk)
 		else:
 			var gain := _room(t, "hp", DamageCalc.skill_heal(a, sk))
 			_banner(who + _skill_tag(a, sk) + "！" + whom + " 恢復 " + str(gain) + " HP")
@@ -601,12 +640,80 @@ func _apply_all(sk: SkillDef) -> void:
 	var tot := 0
 	var hits: Array = []
 	for f in foes.filter(func(u): return bool(u.get("alive", false))):
-		var dmg := DamageCalc.skill_damage(a, f, sk)
+		var dmg := _use_mark(f, DamageCalc.skill_damage(a, f, sk))
 		tot += dmg
 		hits.append({"t": f, "dmg": float(dmg), "fx": _skill_fx(sk)})
 	_banner(String(a.get("name", "")) + _skill_tag(a, sk) + "橫掃全體敵人！共 " + str(tot) + " 傷害")
 	_perform(a, _skill_anim(sk), hits, sk.attr != "int", [_skill_sfx(a, sk)])
 	_end_action(_act_time + 0.15)
+
+
+## 援護、反擊、加速、掩護（see specs/BATTLE_FORMULAS.md F-12）。
+func _support(a: Dictionary, t: Dictionary, sk: SkillDef) -> void:
+	var pw := DamageCalc.skill_power(a, sk)
+	var note := ""
+	var run: Callable
+	match sk.kind:
+		"cover":
+			note = "援護"
+			run = func():
+				t["cover"] = a["slot"]
+				a["guard"] = sk.mult / pw
+		"counter":
+			note = "反擊架式"
+			run = func(): a["counter"] = sk.mult * pw
+		"haste":
+			note = "加速"
+			run = func(): for u in [a, t]: u["atb"] = minf(100.0, float(u["atb"]) + sk.flat * pw)
+		"evade":
+			note = "掩護"
+			run = func(): t["evade"] = DamageCalc.evade_count(a, sk)
+	_banner(String(a["name"]) + _skill_tag(a, sk) + "！" + ("" if is_same(a, t) else String(t["name"]) + " 獲得" + note))
+	_perform(a, _skill_anim(sk), [{"t": t, "note": note, "run": run}], false, [sk.sfx if sk.sfx != "" else "learn.mp3" if sk.kind in ["cover", "counter"] else "heal.wav"])
+
+
+## 目標有破綻就加傷，並用掉破綻。
+func _use_mark(t: Dictionary, dmg: int, extra := 0.0) -> int:
+	if not t.has("mark"): return dmg
+	var k: float = 1.0 + t["mark"] + extra
+	t.erase("mark")
+	return int(roundf(dmg * k))
+
+
+## 敵人的單體攻擊實際打到誰：有人援護就由他承受；有掩護的人自己會閃開。
+func _cover_for(t: Dictionary) -> Dictionary:
+	if t.has("cover") and int(t.get("evade", 0)) <= 0:
+		for u in heroes:
+			if u["slot"] == t["cover"] and u["alive"]: return u
+	return t
+
+
+func _foe_misses(a: Dictionary, t: Dictionary) -> bool:
+	if int(t.get("evade", 0)) > 0:
+		t["evade"] = int(t["evade"]) - 1
+		return true
+	return DamageCalc.is_dodge(a, t)
+
+
+## 敵人單體攻擊的傷害：架著刀的人減傷，並記下要不要還手。
+func _foe_blow(a: Dictionary, t: Dictionary, r: Dictionary, melee: bool) -> void:
+	if t.has("guard"): r["dmg"] = maxi(1, int(roundf(r["dmg"] * float(t["guard"]))))
+	if melee and t.has("counter"): _counter = {"by": t, "to": a}
+
+
+func _do_counter() -> bool:
+	var a: Dictionary = _counter["by"]
+	var t: Dictionary = _counter["to"]
+	_counter = null
+	if not a["alive"] or not t["alive"]: return false
+	var r := DamageCalc.phys_damage(a, t)
+	var dmg := _use_mark(t, maxi(1, int(roundf(r["dmg"] * float(a["counter"])))))
+	a.erase("counter")
+	hud.caption("反擊")
+	_banner(String(a["name"]) + " 還手反擊！" + String(t["name"]) + " 受到 " + str(dmg) + " 傷害")
+	_perform(a, "attack", [{"t": t, "dmg": float(dmg), "crit": r["crit"], "fx": "slash"}], true, [HIT_SFX["slash"]])
+	anim_t = _act_time + 0.15
+	return true
 
 
 ## 還能補多少（不超過上限）。
@@ -621,7 +728,7 @@ func _skill_tag(a: Dictionary, sk: SkillDef) -> String:
 
 func _skill_anim(sk: SkillDef) -> String:
 	if stage.unit(actor).has_anim(sk.id): return sk.id
-	return "cast" if sk.attr == "int" else "skill"
+	return SKILL_ANIM.get(sk.id, "skill" if sk.kind == "damage" and sk.attr != "int" else "cast")
 
 
 func _skill_fx(sk: SkillDef) -> String:
@@ -645,6 +752,8 @@ func _perform(a: Dictionary, anim: String, hits: Array, melee: bool, sounds: Arr
 	_hit_in = time[0]
 	_act_time = time[1]
 	_sounds = sounds.map(func(f): return _sfx_or(f, "att_sword.mp3"))
+	_hit_sound = _sounds[0]
+	_next_hits = []
 
 
 ## 打中的瞬間：扣血或補血、數字、受擊動作、倒下。
@@ -659,11 +768,15 @@ func _apply_pending_hits() -> void:
 		if h.get("miss", false):
 			stage.dodge(b)
 			hud.popup(b, "MISS", Color(0.85, 0.92, 1.0))
+		elif h.has("note"):
+			h["run"].call()
+			stage.hit(b, "buff")
+			hud.popup(b, h["note"], PixelUI.GOLD)
 		elif h.has("heal"):
 			t[h["kind"]] = minf(float(t["max" + h["kind"]]), float(t.get(h["kind"], 0)) + h["heal"])
 			stage.hit(b, "heal")
 			if h["heal"] > 0: hud.popup(b, "+%d" % h["heal"], PixelUI.GOOD if h["kind"] == "hp" else PixelUI.MP)
-		else:
+		elif t["alive"]:
 			hurt = true
 			power = maxi(power, int(h.get("crit", false) or h["fx"] in ["heavy", "gale"]))
 			t["hp"] = float(t.get("hp", 0)) - h["dmg"]
@@ -720,11 +833,12 @@ func _foe_act(a: Dictionary) -> void:
 		if String(fsk.get("target", "")) == "all":
 			_foe_sweep(a, alive, func(h): return DamageCalc.foe_named_skill_damage(a, h, mult), who + " 使出【" + title + "】！", "dark" if fx in ["dark", "claw"] and a["big"] else fx, "skill", false)
 			return
-		var t3: Dictionary = alive[randi() % alive.size()]
-		if DamageCalc.is_dodge(a, t3):
+		var t3 := _cover_for(alive[randi() % alive.size()])
+		if _foe_misses(a, t3):
 			_foe_miss(a, t3, " 閃開了 " + who + " 的【" + title + "】！", melee)
 			return
 		var r2 := DamageCalc.foe_named_skill_damage(a, t3, mult)
+		_foe_blow(a, t3, r2, melee)
 		var hfx := "heavy" if fx in ["slash", "blunt"] else fx
 		_perform(a, "skill" if not melee else "attack", [{"t": t3, "dmg": float(r2["dmg"]), "crit": bool(r2["crit"]), "fx": hfx}], melee, [HEAVY_SWORD if fx == "slash" else HIT_SFX.get(hfx, "att_monster_punch.mp3")])
 		_banner(who + " 使出【" + title + "】，對 " + String(t3.get("name", "")) + " 造成 " + str(r2["dmg"]) + " 傷害" + ("（會心！）" if r2["crit"] else ""))
@@ -737,11 +851,12 @@ func _foe_act(a: Dictionary) -> void:
 		return
 
 	# 第 4 段：一般單體攻擊（fallback）
-	var t: Dictionary = alive[randi() % alive.size()]
-	if DamageCalc.is_dodge(a, t):
+	var t := _cover_for(alive[randi() % alive.size()])
+	if _foe_misses(a, t):
 		_foe_miss(a, t, " 靈巧地閃開了 " + who + " 的攻擊！", melee)
 		return
 	var r4 := DamageCalc.phys_damage(a, t)
+	_foe_blow(a, t, r4, melee)
 	_perform(a, "attack", [{"t": t, "dmg": float(r4["dmg"]), "crit": bool(r4["crit"]), "fx": fx}], melee, [HIT_SFX.get(fx, "att_monster_punch.mp3")])
 	_banner(who + " 攻擊 " + String(t.get("name", "")) + "，造成 " + str(r4["dmg"]) + " 傷害" \
 		+ ("（會心！）" if r4["crit"] else "") + ("（防禦中）" if bool(t.get("defending", false)) else ""))
@@ -841,12 +956,11 @@ func _settle_win() -> void:
 			attrs["int"] = float(attrs.get("int", 0)) + float(growth.get("int", 0))
 			attrs["luck"] = float(attrs.get("luck", 0)) + float(growth.get("luck", 0))   # v4.0
 			m["attrs"] = attrs
-			m["pts"] = int(m.get("pts", 0)) + int(d.points_per_level)
 			m["spts"] = int(m.get("spts", 0)) + int(d.skill_points_per_level)
 			var sk_table: Dictionary = m.get("sk", {})
 			for skill in ContentDB.get_all_skills():
 				var sd: SkillDef = skill
-				if sd.char_class == String(m.get("cls", "")) and sd.unlock_lv == int(m["lv"]) and not sk_table.get(sd.id, 0):
+				if sd.tree.is_empty() and sd.char_class == String(m.get("cls", "")) and sd.unlock_lv == int(m["lv"]) and not sk_table.get(sd.id, 0):
 					sk_table[sd.id] = 1
 					learned.append(sd.display_name)
 			m["sk"] = sk_table
@@ -918,7 +1032,7 @@ func _settle_win() -> void:
 	if not gain.is_empty():
 		win_msg += "\n" + "\n".join(PackedStringArray(gain))
 	if any_up:
-		win_msg += "\n（獲得屬性點與技能點——在選單→角色 分配）"
+		win_msg += "\n（獲得技能點，可到選單的角色→技能使用）"
 
 	# 勝利短曲（bgm/ 底下）：停掉 battle BGM、播一次不循環；升級時用專屬版本。
 	# 原版是 sfx(levelup/win) 疊在戰鬥音樂上（L3325），這裡改成 John 提供的專屬勝利小段。
@@ -942,7 +1056,7 @@ func _settle_lose() -> void:
 	state = "lose"
 
 
-## 對應 saveParty()（L3073-3083）：只把 hp/mp/lv/exp/pts/spts/sk/eq/attrs 這 9 個欄位寫回
+## 對應 saveParty()（L3073-3083）：只把 hp/mp/lv/exp/spts/sk/eq/attrs 這 8 個欄位寫回
 ## GameState.party 裡 id 相同的既有項目，**不寫回**衍生屬性（maxhp/patk/...），維持
 ## 「GameState.party 不內建衍生屬性」的既有約定（見 game_state.gd 檔頭）。
 func _sync_party_to_game_state() -> void:
@@ -955,7 +1069,6 @@ func _sync_party_to_game_state() -> void:
 				m["mp"] = hero.get("mp", 0)
 				m["lv"] = hero.get("lv", 1)
 				m["exp"] = hero.get("exp", 0)
-				m["pts"] = hero.get("pts", 0)
 				m["spts"] = hero.get("spts", 0)
 				m["sk"] = hero.get("sk", {})
 				m["eq"] = hero.get("eq", {})

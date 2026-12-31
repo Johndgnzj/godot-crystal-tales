@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "grit"
+display_name = "咬牙撐住"
+char_class = "explorer"
+desc = "替隊友擋下攻擊時，受到的傷害再降低，並回復少量 MP"
+tags = PackedStringArray("被動")
+tree = {"ludo": [1, 3]}

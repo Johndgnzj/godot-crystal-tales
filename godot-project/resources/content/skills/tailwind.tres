@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "tailwind"
+display_name = "順風"
+char_class = "explorer"
+mp = 4
+kind = "haste"
+attr = "agi"
+mult = 0.0
+flat = 55.0
+target = "ally"
+desc = "自己和一位隊友都更快行動"
+tags = PackedStringArray("增益")
+tree = {"ludo": [2, 1]}

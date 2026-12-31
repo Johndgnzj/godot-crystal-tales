@@ -18,7 +18,7 @@ base = {
 growth = {
 "agi": 1.0,
 "int": 1.0,
-"str": 2.0
+"str": 5.0
 }
 start_eq = {
 "armor": "traveler_garb",

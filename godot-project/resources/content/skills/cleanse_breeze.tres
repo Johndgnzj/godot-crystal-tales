@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "cleanse_breeze"
+display_name = "淨化微風"
+char_class = "explorer"
+mp = 8
+desc = "解除一位隊友的異常狀態。劇情中的黑咒印除外"
+tags = PackedStringArray("回復")
+tree = {"ludo": [2, 2]}

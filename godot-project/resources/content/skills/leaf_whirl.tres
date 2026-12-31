@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "leaf_whirl"
+display_name = "落葉迴旋"
+char_class = "explorer"
+mp = 14
+desc = "對全部敵人各刺兩下，流血中的敵人受傷更重"
+tags = PackedStringArray("群體")
+tree = {"marin": [0, 4]}

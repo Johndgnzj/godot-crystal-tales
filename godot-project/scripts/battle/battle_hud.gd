@@ -499,6 +499,8 @@ func _unit_node(u: Dictionary) -> Dictionary:
 	var hit := _touch(Rect2(), b._on_unit_gui_input.bind(u))
 	add_child(hit)
 	var n := {"unit": u, "sprite": hit, "body": b.stage.unit(u)}
+	n.tag = _put(_text("", 17, GOLD), Rect2(0, 0, 220, 26), HORIZONTAL_ALIGNMENT_CENTER)
+	add_child(n.tag)
 	if u.side == "foe" and not u.big:
 		n.bar = _bar(FOE_COL, Vector2(92, 11))
 		add_child(n.bar.node)
@@ -519,7 +521,7 @@ func refresh(delta: float) -> void:
 	var choosing: bool = mine and st in ["menu", "skill", "item", "target", "target_ally"]
 	var aim: Variant = null
 	if st in ["target", "target_ally"]:
-		var pool: Array = (b.foes if st == "target" else b.heroes).filter(func(u): return u.alive)
+		var pool: Array = b.foes.filter(func(u): return u.alive) if st == "target" else b.ally_pool()
 		if not pool.is_empty(): aim = pool[b.t_sel % pool.size()]
 	for n in foe_nodes + hero_nodes:
 		var body: BattleUnit = n.body
@@ -529,6 +531,9 @@ func refresh(delta: float) -> void:
 		n.sprite.position = Vector2(foot.x - half, head.y)
 		n.sprite.size = Vector2(half * 2, foot.y - head.y + 16)
 		n.sprite.visible = n.unit.alive and not over
+		n.tag.visible = n.sprite.visible
+		n.tag.text = _tags(n.unit)
+		n.tag.position = Vector2(foot.x - 110, head.y - 26)
 		if n.has("bar"):
 			n.bar.node.visible = n.sprite.visible
 			n.bar.node.position = Vector2(foot.x - 46, foot.y + 12)
@@ -643,8 +648,18 @@ func _refresh_aim(st: String, aim: Variant, delta: float) -> void:
 	_set_bar(aim_bar, aim.hp, aim.maxhp, delta)
 
 
-## 技能沒有說明欄位，由資料組出「對象・類型・倍率」。
+## 單位頭上的狀態字。
+func _tags(u: Dictionary) -> String:
+	var out := PackedStringArray()
+	for k in [["cover", "受援護"], ["guard", "架刃"], ["counter", "反擊"], ["mark", "破綻"]]:
+		if u.has(k[0]): out.append(k[1])
+	if int(u.get("evade", 0)) > 0: out.append("掩護 %d" % u.evade)
+	return "・".join(out)
+
+
+## 技能清單的說明；沒寫說明的由資料組出「對象・類型・倍率」。
 func _skill_note(sk: SkillDef) -> String:
+	if sk.desc != "": return sk.desc
 	var who: String = {"enemy": "敵方單體", "all_enemies": "敵方全體", "ally": "我方單體"}.get(sk.target, "")
 	var what := "回復" if sk.kind == "heal" else "魔法" if sk.attr == "int" else "物理"
 	return "%s・%s・威力 %s 倍" % [who, what, MenuLogic.num(sk.mult)]
@@ -676,7 +691,7 @@ func _refresh_list(st: String, mine: bool) -> void:
 		rows[i].position = Vector2((i % cols) * ROW.x, 110 + (i / cols) * (ROW.y + 2))
 		if skills:
 			var sk: SkillDef = data[i]
-			var art := "gem_item.png" if sk.kind == "heal" else "gem_skill.png" if sk.attr == "int" else "gem_atk.png"
+			var art := "gem_item.png" if sk.kind == "heal" else "gem_atk.png" if sk.kind == "damage" and sk.attr != "int" else "gem_skill.png"
 			_fill_row(rows[i], i == b.s_sel, load(ART + art), "%s  Lv %d" % [sk.display_name, b.actor.sk.get(sk.id, 1)], _skill_note(sk), "%d MP" % sk.mp, b.actor.mp >= sk.mp)
 		else:
 			var it: ItemDef = data[i].meta
@@ -810,7 +825,7 @@ func _fill_result() -> void:
 			if u.sk[id] and not was.sk.get(id, 0): learned.append(ContentDB.get_skill(id).display_name)
 		if not learned.is_empty(): result_page.add_child(_note("習得　" + "、".join(learned), GOLD))
 		result_page.add_child(_space(Vector2(0, 12)))
-	if points: result_page.add_child(_note("可到選單分配新的屬性點與技能點", PALE))
+	if points: result_page.add_child(_note("可到選單使用新的技能點", PALE))
 	var things := GridContainer.new()
 	things.columns = 2
 	things.add_theme_constant_override("h_separation", 0)

@@ -503,9 +503,15 @@ const FORMULAS=[
  {no:"F-9",t:"EXP 取得與分配",code:"實得 EXP = max(1, 敵方資料表 EXP 總和)　← 不再有任何地圖縮放係數（v4.2 移除）\n每名非客座隊員得 = ceil(實得 EXP ÷ 非客座隊員數)",d:"設定集各魔物標示的 EXP 就是實際入帳的值（全隊合計）。舊版 EXPSCALE 地圖係數（0.15~0.57 倍）已於 spec v4.2 移除，pacing 的進場/目標等級與預計戰鬥數自此只是節奏參考、不影響數值。"},
  {no:"F-10",t:"掉落機率（Godot 端新增，v2.0）",code:"對每個敵人的每筆 drops 元素獨立擲骰：\n最終掉率 = clamp( 道具 base_drop_rate × 怪物 drops[].rate, 0, 1 )\n基數分級：普通素材 0.20／優良素材 0.12／稀有素材 0.05／0＝不從戰鬥掉落",d:"敵方 rate 語意自 v2.0 起是「加成倍率」，不再是絕對機率。base_drop_rate 是各物品獨立欄位——稀有度本身不參與計算；drops 內物品 id 查不到時基數以 1.0 計。伴隨再平衡：一般怪 HP ×約1.7、頭目 ×約1.3；一般素材淨掉率降到 20~30%。"}
 ];
-const DERL={hpBase:"HP 基底",hpPerStr:"每點 STR 加 HP",mpBase:"MP 基底",mpPerInt:"每點 INT 加 MP",weaponAtk:"物攻基底",pointsPerLevel:"每級屬性點",skillPointsPerLevel:"每級技能點",skillMaxLv:"技能等級上限",skillPowerPerLv:"技能每級威力加成",expBase:"經驗基底",expCoef:"經驗係數",expPow:"經驗次方",matkPerInt:"每點 INT 加魔攻",mdefPerInt:"每點 INT 加魔防",dodgePerAgi:"每點 AGI 加閃避",dodgeCap:"閃避上限%",critBase:"會心基底%",critPerAgi:"每點 AGI 加會心"};
+const DERL={hpBase:"HP 基底",hpPerStr:"每點 STR 加 HP",mpBase:"MP 基底",mpPerInt:"每點 INT 加 MP",weaponAtk:"物攻基底",skillPointsPerLevel:"每級技能點",skillMaxLv:"技能等級上限",skillPowerPerLv:"技能每級威力加成",expBase:"經驗基底",expCoef:"經驗係數",expPow:"經驗次方",matkPerInt:"每點 INT 加魔攻",mdefPerInt:"每點 INT 加魔防",dodgePerAgi:"每點 AGI 加閃避",dodgeCap:"閃避上限%",critBase:"會心基底%",critPerAgi:"每點 AGI 加會心"};
+const ROUTES={ludo:["劍術","守護","風之祈願"],marin:["疾刃","照應","破綻"]};
+const SKK={damage:"傷害",heal:"治療",cover:"援護",counter:"反擊",haste:"加速",evade:"掩護"};
+const skWhere=(s,id)=>s.tree[id]?ROUTES[id][s.tree[id][0]]+" 第"+(s.tree[id][1]+1)+"層":"Lv"+s.lv+" 習得";
+const skFx=s=>!s.kind?s.tags.join("・")+"｜"+s.desc+"（尚未開放）":s.kind==="damage"||s.kind==="heal"
+  ?SKK[s.kind]+" = "+(s.attr==="int"?"魔攻":"物攻")+"×"+s.mult+" + "+s.flat+(s.hits>1?"，連續 "+s.hits+" 下":"")+(s.mark?"，留下破綻（下一擊 +"+Math.round(s.mark*100)+"%）":"")+(s.vsMark?"，對破綻再 +"+Math.round(s.vsMark*100)+"%":"")
+  :s.desc;
 const GSTATE=[
- ["party","Array","隊伍成員 {id, lv, exp, attrs, hp, mp, eq, sk, spts, pts}；衍生值由 derive() 補算","✓"],
+ ["party","Array","隊伍成員 {id, lv, exp, attrs, hp, mp, eq, sk, spts}；衍生值由 derive() 補算","✓"],
  ["flags","Dictionary","劇情旗標（整數，未定義視為 0）","✓"],
  ["eq_inv","Array","裝備袋（未裝備的裝備 id 清單）","✓"],
  ["item_inv","Dictionary","背包 {itemId: count}，存取走 invAdd/invUse 介面","✓"],
@@ -632,7 +638,7 @@ function render(){
     const dv2=[["HP",dv.maxhp,"c-hp"],["MP",dv.maxmp,"c-mp"],["物攻",dv.patk,""],["魔攻",dv.matk,""],["物防",dv.pdef,""],["魔防",dv.mdef,""],["閃避",dv.dodge,""],["會心%",dv.crit,"c-gold"],["速度",dv.spd,""]]
       .map(([k,v,c])=>`<div class="tile"><div class="k">${k}</div><div class="v ${c}">${fmt(v)}</div></div>`).join("");
     const eqs=Object.entries(p.eq||{}).map(([sl,id])=>{const e=eqById[id];return`<span class="chip" title="${esc(e?statTxt(e.stats):"")}">${SLOTL[sl]||sl}｜${esc(e?e.name:id)}</span>`;}).join("");
-    const skills=g.skills.filter(s=>s.cls===p.cls).map(s=>`<div class="skline"><span class="id">Lv${s.lv}</span><b class="c-ink">${esc(s.name)}</b><span class="c-mp mono" style="font-size:10.5px">MP ${s.mp}</span><span class="c-mut mono" style="font-size:11px">${(s.kind==="heal"?"治療":"傷害")+" = "+(s.attr==="int"?"魔攻":"物攻")+"×"+s.mult+" + "+fmt(s.flat)}</span></div>`).join("");
+    const skills=g.skills.filter(s=>s.tree[p.id]||(!Object.keys(s.tree).length&&s.cls===p.cls)).map(s=>`<div class="skline"><span class="id">${skWhere(s,p.id)}</span><b class="c-ink">${esc(s.name)}</b><span class="c-mp mono" style="font-size:10.5px">MP ${s.mp}</span><span class="c-mut mono" style="font-size:11px">${esc(skFx(s))}</span></div>`).join("");
     const story=(p.story||[]).map(l=>`<div class="${l.indexOf("「")===0?"c-ink":"c-mut"}">${esc(l)}</div>`).join("");
     const biW=Math.round(100*(pm.frameAspect||0.9));
     const biCell=battle
@@ -763,12 +769,12 @@ function render(){
   }).filter(Boolean);
 
   /* ── skills ── */
-  const TGT={enemy:"敵單體",ally:"我方單體",all_enemies:"敵全體"};
+  const TGT={enemy:"敵單體",ally:"我方單體",self:"自己",all_enemies:"敵全體"};
   const skills=g.skills.map(s=>{
     const hay=[s.id,s.name,s.cls,s.attr].join(" ").toLowerCase();
     if(!mm(hay))return null; hits++;
-    const chips=chip(CLSN[s.cls]||s.cls,"acc")+chip("Lv"+s.lv+" 習得")+chip("MP "+s.mp,"mp")+chip((s.kind==="heal"?"治療":"傷害")+"・"+(TGT[s.target]||s.target),s.kind==="heal"?"hp":"bad")+chip(s.attr.toUpperCase()+" 系","pur");
-    const f=(s.kind==="heal"?"治療量":"傷害")+" = "+(s.attr==="int"?"魔攻":"物攻")+" × "+s.mult+" + "+fmt(s.flat)+(s.kind==="damage"?" − 敵防×0.6":"")+"（每級 +15%）";
+    const chips=chip(CLSN[s.cls]||s.cls,"acc")+(Object.keys(s.tree).length?Object.keys(s.tree).map(id=>chip(((g.party.find(p=>p.id===id)||{}).name||id)+"・"+skWhere(s,id))).join(""):chip(skWhere(s)))+chip("MP "+s.mp,"mp")+chip(s.kind?(SKK[s.kind]||s.kind)+"・"+(TGT[s.target]||s.target):"尚未開放",s.kind==="damage"?"bad":"hp")+chip(s.attr.toUpperCase()+" 系","pur");
+    const f=!s.kind?skFx(s):skFx(s)+(s.kind==="damage"?" − 敵防×0.6":"")+(s.kind==="evade"?"（Lv3、Lv5 各多閃一次）":"（每級效果 +15%）");
     return `<div class="card"><div class="nm" style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap"><b class="mono" style="font-family:var(--serif);font-weight:900;font-size:15px">${esc(s.name)}</b><span class="id">${s.id}</span></div>
       <div class="tags" style="margin:8px 0">${chips}</div>
       <p class="mono c-mut" style="margin:0;font-size:11.5px">${esc(f)}</p></div>`;
@@ -925,7 +931,7 @@ function render(){
     <h3 class="sub">技術規格</h3><div class="surface"><div class="tw"><table class="tbl"><tbody>${TECH.map(([k,v])=>`<tr><td style="width:160px;white-space:nowrap" class="c-mut">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></div></section>`);
 
   if(show("party"))P.push(`<section class="sec" id="sec_party">${secHead("party","主角隊伍",party.length+" 名")}
-    <p class="lead">衍生數值由公式 F-1 計算（含初始裝備）。屬性點：每級 +3 自由分配；技能點：每級 +1，技能上限 Lv10（每級威力 +15%）。點列展開完整檔案。</p>
+    <p class="lead">衍生數值由公式 F-1 計算（含初始裝備）。升級時屬性照各角色的成長表增加，不用配點；技能點每級 +1，用來在技能樹學新招或升級，每招上限 Lv5（每級威力 +15%）。點列展開完整檔案。</p>
     ${IMG["party_height_comparison"]?`<div class="height-board"><img src="${IMG["party_height_comparison"]}" alt="瑪琳、莉莉、路德、潔絲與亞倫的同比例身高比較" loading="lazy"><p class="note">正式立繪以共同鞋底線與同一像素比例排列；身高取頭頂至鞋底，武器、法杖與髮飾不計入。</p></div>`:""}
     <div class="rows">${party.join("")}</div></section>`);
 
@@ -996,7 +1002,7 @@ function render(){
       <div class="surface" style="margin-bottom:20px"><div class="tw"><table class="tbl" style="font-size:12.5px"><tbody>
         <tr><td style="width:190px;white-space:nowrap" class="c-mut">實得 EXP</td><td>＝敵方資料表 EXP 總和（無地圖縮放係數；設定集各魔物標示的值就是實際入帳的全隊合計）</td></tr>
         <tr><td class="c-mut">每人分配</td><td>ceil(實得 EXP ÷ 非客座隊員數)——客座（guest）不分經驗</td></tr>
-        <tr><td class="c-mut">升級獲得</td><td>屬性點 +${fmt(g.derived.pointsPerLevel)}／級、技能點 +${fmt(g.derived.skillPointsPerLevel)}／級，並依 class／unlockLv 自動習得新技能</td></tr>
+        <tr><td class="c-mut">升級獲得</td><td>屬性照成長表增加、技能點 +${fmt(g.derived.skillPointsPerLevel)}／級，由玩家在技能樹學習或升級</td></tr>
         <tr><td class="c-mut">滿級</td><td>Lv${et.maxLevel} 之後 required_exp = 0，升級迴圈以此為終止條件（選單經驗列顯示 MAX）</td></tr>
       </tbody></table></div></div>
       <h3 class="sub">經驗曲線（Lv1–10 全列，之後每 5 級）</h3>

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "decoy"
+display_name = "牽引掩護"
+char_class = "explorer"
+mp = 4
+kind = "evade"
+attr = "agi"
+mult = 1.0
+flat = 0.0
+target = "ally"
+desc = "幫一位隊友閃開下一擊"
+tags = PackedStringArray("防護")
+tree = {"marin": [1, 1]}

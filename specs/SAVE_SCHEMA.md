@@ -1,11 +1,14 @@
 # 規格：存檔／全域狀態 Schema
 
-- Spec 版本: v2.3
+- Spec 版本: v3.0
 - 對應 GDevelop 原始碼快照: `scripts/build_cq2.py` L1275-1296（存檔）、L1608-1618（openChest 寫入
   g_chests）、L1425-1440/L2812-2821/L3366-3393（SceneRouter 交握機制）、DEV_開發指南.md L65-71
   （跨場景狀態）
 - 狀態: 定案
 - 用途: CORE-3（存檔系統）、CORE-4（全域狀態 Autoload）、CORE-5（場景轉場）實作依據
+- v3.0 變更（2026-12-31）：**破壞性變動——隊員不再有 `pts`（屬性點）**。讀到還有 `pts` 的舊存檔時，主屬性依等級
+  重算，技能回到入隊時的樣子並全額退還技能點（`SkillTree.upgrade_save()`，規則見 BATTLE_FORMULAS F-12）。
+  等級、經驗、裝備、道具與劇情進度不變；`v` 仍為 1。
 - v2.3 變更（2026-12-29）：**迷宮不能手動存檔**——場景 `enc_group` 非空（會隨機遇敵）時，選單的「存檔」頁不提供
   任何可存的列（`world_scene.can_manual_save()`）。自動存檔、讀檔、刪檔不變，既有的迷宮存檔仍可讀；`v` 仍為 1。
 - v2.2 變更（2026-12-28）：`flags` 新增可缺省的字串值 `q_track`（任務頁選定追蹤的任務 id）。任務進度全由既有
@@ -34,7 +37,7 @@
 
 | 變數 | 型別 | 內容 | 備註 |
 |---|---|---|---|
-| `g_party` | JSON array | 隊伍成員：`{id, lv, exp, attrs:{str,agi,int}, hp, mp, eq:{slot:eqId}, sk:{skillId:1}, spts, pts, ...}` | `derive()` 會補算 maxhp/maxmp/patk/matk/pdef/mdef/dodgeV/critV/spd |
+| `g_party` | JSON array | 隊伍成員：`{id, lv, exp, attrs:{str,agi,int}, hp, mp, eq:{slot:eqId}, sk:{skillId:技能等級}, spts, ...}` | `derive()` 會補算 maxhp/maxmp/patk/matk/pdef/mdef/dodgeV/critV/spd |
 | `g_flags` | JSON object | 劇情旗標，key 是自由字串（`step`/`reg`/`ch1`/`ch2`/`relic`/`herb`/`mira2`/`gotXxx`/`c_*`…），value 是整數 | 未定義視為 0；`matchWhen` 用 `==`/`>=` 比對 |
 | `g_eqInv` | JSON array | 裝備袋，裝備 id 陣列（未裝備的庫存） | |
 | `g_itemInv` | JSON object | 背包 `{itemId: count}` | 存取一律走 `invAll/invGet/invAdd/invUse`，Godot 端要保留同樣的介面收斂點 |

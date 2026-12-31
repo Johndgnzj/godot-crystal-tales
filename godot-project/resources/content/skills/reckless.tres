@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "reckless"
+display_name = "不顧一切"
+char_class = "explorer"
+mp = 14
+desc = "打出極重的一劍，但下次行動前自己受到的傷害增加"
+tags = PackedStringArray("單體")
+tree = {"ludo": [0, 4]}

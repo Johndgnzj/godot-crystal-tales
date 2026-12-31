@@ -4,8 +4,8 @@ extends RefCounted
 ## 選單的「模型層」——從舊 menu_root.gd 原樣搬出的常數＋純邏輯，供重設後的各 page 共用。
 ##
 ## 全部對照 build_cq2.py（行號見各函式），是已驗證的算法：換裝環 cycle_eq、飾品槽 acc_slot_for、
-## 裝備屬性描述 eq_desc、技能清單 skill_list/威力 sk_pow、建議等級 lv_range、整數化顯示 num。
-## 重設只換「畫法」（view，見 pixel_ui.gd 與各 page），這裡的「算什麼」不動，避免行為飄移。
+## 裝備屬性描述 eq_desc、技能清單 skill_list/威力 sk_pow、整數化顯示 num。
+## 重設只換「畫法」（view，見 menu_ui.gd 與各 page），這裡的「算什麼」不動，避免行為飄移。
 ##
 ## 依賴（皆唯讀，除 cycle_eq 會就地 mutate 傳入的 member 與 GameState.eq_inv）：
 ## ContentDB / GameState / Derive。呼叫端需自行確保 ContentDB.is_loaded。
@@ -24,9 +24,6 @@ const DIFFK := [["patk", "物攻"], ["matk", "魔攻"], ["pdef", "物防"], ["md
 
 # 衍生格（屬性子頁；對應 derive 後欄位）：key → 顯示名。v4.0 增命中/抗爆/爆傷，格數 6→9（GridContainer 自動換行）。
 const DERIVED6 := [["patk", "物攻"], ["matk", "魔攻"], ["pdef", "物防"], ["mdef", "魔防"], ["dodgeV", "閃避"], ["critV", "會心"], ["accV", "命中"], ["critresV", "抗爆"], ["critdmg", "爆傷"]]
-# 佔位系統（設計稿有版面、遊戲無資料）。
-const WEAPON_TYPES := ["劍", "槍", "斧", "盾", "投射", "杖", "鎚"]
-const ELEMENTS := ["土", "火", "風", "水", "冰", "雷", "光", "暗"]
 const PRIMARY := [["str", "力量"], ["agi", "敏捷"], ["int", "智力"], ["luck", "幸運"]]   # v4.0 新增幸運
 
 
@@ -55,17 +52,6 @@ static func skill_list(m: Dictionary) -> Array:
 	return out
 
 
-## 該成員同職、尚未習得（unlock_lv > 目前等級 或 未在 sk 表）的技能——屬性/技能頁灰階顯示用。
-static func locked_skills(m: Dictionary) -> Array:
-	var out: Array = []
-	var sk: Dictionary = m.get("sk", {})
-	var cls := String(m.get("cls", ""))
-	for s in ContentDB.get_all_skills():
-		if s.char_class == cls and int(sk.get(s.id, 0)) <= 0:
-			out.append(s)
-	return out
-
-
 static func skill_max_lv() -> int:
 	return int(ContentDB.get_derived().skill_max_lv)
 
@@ -73,6 +59,22 @@ static func skill_max_lv() -> int:
 ## 對應 skPow()（L1848）：1 + skillPowerPerLv*((slv||1)-1)。
 static func sk_pow(slv: int) -> float:
 	return 1.0 + ContentDB.get_derived().skill_power_per_lv * float(max(slv, 1) - 1)
+
+
+## 某一級的實際效果，例「威力 ×2.30，連打 2 下」。see specs/BATTLE_FORMULAS.md F-12
+static func skill_effect(s: SkillDef, slv: int) -> String:
+	var pw := sk_pow(slv)
+	match s.kind:
+		"cover": return "隊友被單體攻擊時由自己承受，傷害減為 %d%%，撐到自己下次行動" % roundi(100.0 * s.mult / pw)
+		"counter": return "以普通攻擊 %d%% 的威力還手一次" % roundi(100.0 * s.mult * pw)
+		"haste": return "隊友和自己的行動條各前進 %d%%" % roundi(s.flat * pw)
+		"evade": return "必定閃開接下來 %d 次單體攻擊" % DamageCalc.evade_count({"sk": {s.id: slv}}, s)
+		"heal": return "恢復力 ×%.2f" % (s.mult * pw)
+	var out := "威力 ×%.2f" % (s.mult * pw)
+	if s.hits > 1: out += "，連打 %d 下" % s.hits
+	if s.mark > 0.0: out += "，留下破綻：下一擊傷害 +%d%%" % roundi(100 * s.mark)
+	if s.vs_mark > 0.0: out += "，對有破綻的敵人再 +%d%%" % roundi(100 * s.vs_mark)
+	return out
 
 
 static func slot_type(slot: String) -> String:
@@ -208,11 +210,20 @@ static func bag_for_slot(slot_type_: String) -> Array:
 	return out
 
 
-static func lv_range(k: String) -> String:
-	var mp: Dictionary = ContentDB.get_pacing().get_map(k)
-	if mp.is_empty():
-		return "—"
-	return "Lv" + str(mp.get("entryLv", 0)) + "-" + str(mp.get("targetLv", 0))
+## 場景 id 前綴 -> 區域。painted 主線場景（NM*＝北方礦山、EF*＝東之森）沒有逐張地名時用這個。
+const AREA_PREFIX := [["NM", "北方礦山"], ["EFD", "東之森深處"], ["EF", "東之森"], ["Town", "芳蕾鎮"], ["H", "芳蕾鎮"]]
+
+
+static func place_name(id: String) -> String:
+	return LOC.get(id, region_name(id))
+
+
+## 地圖分頁的四個地點之一；查不到就回原始 id。
+static func region_name(id: String) -> String:
+	if LOC.has(id): return String(LOC[id]).get_slice("・", 0)
+	for p in AREA_PREFIX:
+		if id.begins_with(p[0]): return p[1]
+	return id if id != "" else "旅途中"
 
 
 ## 整數化顯示（build_cq2 數值多為整數；float 剛好整數時去掉小數點）。

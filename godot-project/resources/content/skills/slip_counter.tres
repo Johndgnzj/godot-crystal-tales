@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/content/skill_def.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "slip_counter"
+display_name = "脫離反擊"
+char_class = "explorer"
+desc = "閃開攻擊後，立刻還手一次"
+tags = PackedStringArray("被動")
+tree = {"marin": [1, 3]}

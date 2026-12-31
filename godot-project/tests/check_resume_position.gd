@@ -28,7 +28,7 @@ func _run() -> void:
 	# --- 迷宮不能手動存檔，但打完一場回到地圖會自動存、讀檔照常 ---
 	_expect(await _save_rows() == 0, "迷宮：存檔頁沒有可存的列")
 	var count: int = sm.list_slots().size()
-	current_scene._menu._pages[5]._on_row(0)
+	current_scene._menu._pages["系統"]._on_row(0)
 	_expect(sm.list_slots().size() == count, "迷宮：點存檔頁不會寫出存檔")
 	gs.party[0]["exp"] = 7
 	gs.encounter = "forest"
@@ -84,10 +84,10 @@ func _run() -> void:
 func _save_rows() -> int:
 	var menu: Node = current_scene._menu
 	menu._open_menu()
-	menu._set_tab(5)
-	menu._pages[5]._on_menu(0)
+	menu._set_tab("系統")
+	menu._pages["系統"]._on_menu(0)
 	await process_frame
-	return menu._pages[5]._row_count()
+	return menu._pages["系統"]._row_count()
 
 
 func _go(scene: String, spawn: String) -> void:
