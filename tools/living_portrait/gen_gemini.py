@@ -24,7 +24,7 @@ def prompts(cid):
     common = re.search(r"\*\*共通\*\*：(.+)", s)[1]
     desc = dict(re.findall(r"^\| `(\d\d_\w+)` \| (.+?) \|$", s, re.M))
     c = [x.strip() for x in re.search(r"^\|[^|]*`%s` \|(.+)\|$" % cid, s, re.M)[1].split("|")]
-    extra = {"03_closed": "指定嘴型：" + c[0], "04_noarms": "還要移除：" + c[1], "05_under": "要移除的外層衣物：" + c[2]}
+    extra = {"03_closed": "指定嘴型：" + c[0], "08_shut": "指定嘴型：" + c[0], "04_noarms": "還要移除：" + c[1], "05_under": "要移除的外層衣物：" + c[2]}
     note = "。補充（只看和這張有關的）：" + c[3] if c[3] else ""
     out = {k: f"{common}\n這次的修改：{v}。{extra.get(k, '')}{note}" for k, v in desc.items()}
     out["06_layers"] = LAYERS
@@ -55,14 +55,15 @@ def call(key, src, text, name, retry=True):
 def main():
     cid, want = sys.argv[1], sys.argv[2:]
     live = glob.glob(f"{ROOT}/assets-source/role/*/{cid}/live")[0]
-    p = prompts(cid); want = want or [k for k in p if k != "06_layers"]
+    p = prompts(cid); want = want or [k for k in p if k not in ("03_closed", "06_layers")]
     os.makedirs(live + "/gemini", exist_ok=True)
     key = find_key(); src = live + "/codex/00_input.png"
-    with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda k: call(key, src, p[k], f"{live}/gemini/{k}"), [k for k in want if k != "05_under"]))
-    if "05_under" in want:   # 05 以 04 為底
-        b = live + "/gemini/04_noarms.png"
-        call(key, b if os.path.exists(b) else src, p["05_under"], f"{live}/gemini/05_under")
+    base = {"05_under": "04_noarms", "08_shut": "07_eyes"}   # 以另一張產好的圖為底
+    def run(k):
+        b = f"{live}/gemini/{base.get(k)}.png"
+        call(key, b if os.path.exists(b) else src, p[k], f"{live}/gemini/{k}")
+    with ThreadPoolExecutor(5) as ex:
+        list(ex.map(run, [k for k in want if k not in base])); list(ex.map(run, [k for k in want if k in base]))
 
 
 if __name__ == "__main__": main()
