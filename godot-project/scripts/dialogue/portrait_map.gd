@@ -27,6 +27,7 @@ const FACE := {
 	"羅素隊長": "rossel",
 	"死靈術士": "necro",
 	"哥布林頭目": "goblin_chief",
+	"守衛": "warden",
 }
 
 
