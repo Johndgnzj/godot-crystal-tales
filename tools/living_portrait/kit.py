@@ -126,7 +126,7 @@ class Char:
         ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,np.clip(s.G,cv2.erode(eyes,np.ones((3,3))),cv2.dilate(eyes,np.ones((3,3)))),24,60))*ez   # 眼睛附近容許 1 像素的線條誤差，免得睫毛混進頭髮
         f=poly(facep,1.2); ft=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]+[poly(p,2) for p in list(brows.values())+[mouth]])
         vis=blur(shrink(((hair<.05)&(s.A>.95)&(ft<.02)&(np.abs(s.col-bald).max(2)<70)&(f>.99)).astype(np.float32),3),2)   # 露出來的皮膚用原圖，保留雀斑、疤痕
-        s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; old=s.col; s.col=eyes
+        s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; s.bare=eyes; old=s.col; s.col=eyes
         for k,(op,ce,ra,zo) in eyedef.items(): 
             s.eye(k,op,ce,ra,zo,bald,shut); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
             low=np.clip((Y-np.interp(X,[l[0],q[0]],[l[1],q[1]])-4)/3,0,1); a=s.L["lash_"+k][...,3]/255   # 下眼線留在臉上，眨眼時只有上眼皮動
@@ -137,9 +137,11 @@ class Char:
         s.put("mouth_open",o,matte(o,bald,8,26)*m); s.put("mouth_shut",c,matte(c,bald,8,26)*m); s.col=old; return hair
     def stack(s,layers,base=None,n=30,over=None):
         """layers 由後到前：(層名, 範圍, 補畫圖或 None)。看得到的部分歸最上層，被上層蓋住的內側再補 n 像素。範圍可以畫得寬，只有最上層的邊要準。"""
-        base=s.col if base is None else base; up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
+        base=s.col if base is None else base; A=s.A
+        if hasattr(s,"bare"): h=grow(s.hair,2); base=mix(base,s.bare,h); A=A*(1-h)+key(s.bare)*h   # 頭髮、鬍子後面的身體用沒有頭髮的那張
+        up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
         for name,p,fill in reversed(layers):
-            p=p if isinstance(p,np.ndarray) else poly(p,.8); p0=p; p=p*s.A; vis=p*(1-up); core=(vis>.9)
+            p=p if isinstance(p,np.ndarray) else poly(p,.8); p0=p; p=p*A; vis=p*(1-up); core=(vis>.9)
             ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)))
             if fill is None:
                 _,lb=cv2.distanceTransformWithLabels((~core).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); ys,xs=np.where(core); t=np.zeros((lb.max()+1,2),int); t[lb[ys,xs]]=np.stack([ys,xs],1); q=t[lb]; fl=cv2.GaussianBlur(base[q[...,0],q[...,1]],(0,0),1.2)
