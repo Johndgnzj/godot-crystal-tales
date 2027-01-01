@@ -42,6 +42,9 @@ const SPRITE_FEET_OFFSET := Vector2(0.0, -22.0)
 const TALK_RADIUS := 72.0
 ## 「調查」撿取物的容許距離（px）：撿取物有擋路體、玩家會貼著站，不需要 NPC 那麼寬。
 const INVESTIGATE_RADIUS := 56.0
+## 鎮民散步：離原位最遠的距離（小於 TALK_RADIUS，走到原位一定能對話）與速度（px/s）。
+const STROLL_RADIUS := 64.0
+const STROLL_SPEED := 38.0
 const PROMPT_SECONDS := 3.0
 const CHAR_DIR := "res://assets/char"
 ## 跟隨者可用的行走圖白名單，對應 WORLD_JS `FSPRITES={marin:1,aaron:1}`（L2282；aaron 本專案已改名 alan）。
@@ -89,7 +92,7 @@ var _tracker: EncounterTracker = null
 var _player_anim: AnimatedSprite2D = null
 var _leader_current: String = ""   # 目前領頭視覺用的 sprite（過場換隊伍時比對用，見 _on_cutscene_ended_refresh_leader）
 var _followers: Array = []      # [{node, anim}]
-var _npc_nodes: Array = []      # [{id, node}]
+var _npc_nodes: Array = []      # [{id, node, stroll}]
 var _chest_nodes: Array = []    # [{id, tx, ty, sprite}]
 var _pickup_zones: Array[PickupZone] = []   # 要按鍵「調查」才撿得到的撿取點（見 _find_near_pickup）
 var _prompt_timer: float = 0.0
@@ -218,6 +221,7 @@ func _physics_process(delta: float) -> void:
 	_trail.update_leader(_player.global_position, _player.facing)
 	_update_player_anim(walking)
 	_update_followers(walking)
+	_update_npcs(delta)
 	_update_interactions(delta)
 
 
@@ -310,7 +314,31 @@ func _spawn_npcs() -> void:
 		else:
 			_missing_textures += 1
 		$YSort.add_child(node)
-		_npc_nodes.append({"id": str(n["id"]), "node": node})
+		var home := node.position
+		var stroll := Stroll.new(home, STROLL_SPEED, func() -> Vector2: return home + Vector2.from_angle(randf() * TAU) * STROLL_RADIUS * sqrt(randf()), _stroll_clear)
+		_npc_nodes.append({"id": str(n["id"]), "node": node, "stroll": stroll})
+
+
+func _update_npcs(delta: float) -> void:
+	for e in _npc_nodes:
+		var node: Node2D = e["node"]
+		e["stroll"].tick(delta, world_state.lock or node.position.distance_to(_player.global_position) < TALK_RADIUS)
+		node.position = e["stroll"].at
+
+
+## 用玩家的碰撞外形試走；目的地不可靠近門口（對話優先於進屋，會擋住門）。
+func _stroll_clear(from: Vector2, to: Vector2) -> bool:
+	for d in door_list:
+		if d.has("entry_pos") and Geometry2D.get_closest_point_to_segment(d["entry_pos"], from, to).distance_to(d["entry_pos"]) <= TALK_RADIUS + float(d.get("entry_radius", 22.0)):
+			return false
+	var shape: CollisionShape2D = _player.get_node("Shape")
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = shape.shape
+	q.transform = Transform2D(0.0, from + shape.position)
+	q.motion = to - from
+	q.collision_mask = _player.collision_mask
+	q.exclude = [_player.get_rid()]
+	return get_world_2d().direct_space_state.cast_motion(q)[0] >= 1.0
 
 
 func _npc_shadow_texture(width: int) -> Texture2D:

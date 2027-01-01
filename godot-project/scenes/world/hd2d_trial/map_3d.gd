@@ -304,6 +304,13 @@ func _physics_process(delta: float) -> void:
 		if jumped: h.yaw = 0.0
 		h.pose(v if moved and not jumped and v.length() > .005 else Vector2.ZERO, delta)
 		h.position = to
-	for h in folk: h.pose(Vector2.ZERO, delta)
+	# folk 前面是鎮民（順序同 npc_list），後面是事件魔物
+	for i in folk.size():
+		if i >= world.npc_list.size():
+			folk[i].pose(Vector2.ZERO, delta)
+			continue
+		var node: Node2D = world._npc_nodes[i]["node"]
+		var talking := DialogueSystem.is_busy() and node.position.distance_to(player.global_position) < WorldScene.TALK_RADIUS
+		folk[i].stroll(_ground(node.position), at if talking else null, delta)
 	_sync_mirrors()
 	_follow(at, delta)
