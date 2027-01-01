@@ -50,6 +50,6 @@ script = ExtResource("2_entry")
 id = "s3_alan_fall"
 once = "c_s3_alan_fall"
 lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8")])
-transfer = PackedStringArray("Town", "home")
+transfer = PackedStringArray("Town", "fromMine")
 setstep = 7
 party = PackedStringArray("ludo")

@@ -1,39 +1,51 @@
 [gd_resource type="Resource" script_class="CutsceneEntry" format=3]
 
 [ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
-[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_entry"]
-
-[sub_resource type="Resource" id="L0"]
-script = ExtResource("1_line")
-speaker = ""
-text = "——幾天後。"
-style = "timecard"
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
 
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（傍晚。路德看見亞倫揹著繩索、火把和三天份的行囊，往鎮北走去。）"
+text = "（亞倫的背影出了北口，一次也沒有回頭。）"
+hold = 0.5
+stage = PackedStringArray("alan at 758 262", "alan walk 758 120", "player face 753 120")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = ""
-text = "公會給了亞倫一紙委託——調查北方礦山近來的異狀。二十年前封閉的礦坑，最近有人在夜裡聽見怪聲。"
+text = ""
+hold = 1.6
+stage = PackedStringArray("player face 640 940")
+bgm = "stop"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
-speaker = "路德"
-text = "（手搭上父親的舊劍）……跟上去。這次，我不會扯後腿。"
+speaker = ""
+text = "（路德回頭看了一眼。隔著幾排屋頂，家裡的煙囪正冒著煙，媽大概在煮晚飯了。）"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
+speaker = "路德"
+text = "……下次要走，先說一聲。"
+hold = 0.5
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（瑪莎的話在耳邊響了一下。他握緊舊劍，終究沒有走回去。）"
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
 speaker = ""
 text = "（熊留下的瘀青還沒退。他把那份不甘，錯認成了準備充分。）"
+stage = PackedStringArray("player face 753 120")
+bgm = "resume"
 
 [resource]
-script = ExtResource("2_entry")
+script = ExtResource("2_cut")
 id = "s2_follow"
 once = "c_s2_follow"
-lines = Array[ExtResource("1_line")]([SubResource("L0"), SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6")])
 transfer = PackedStringArray()
 setstep = 5
 party = PackedStringArray()

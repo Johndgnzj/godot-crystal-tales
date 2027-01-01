@@ -15,7 +15,7 @@ const SLOTN := {"weapon": "武器", "armor": "防具", "boots": "靴子", "wrist
 const EQSTAT_N := {"patk": "物攻", "matk": "魔攻", "pdef": "物防", "mdef": "魔防", "dodge": "閃避", "crit": "會心", "hp": "生命", "mp": "法力",
 	"str": "力量", "agi": "敏捷", "int": "智力", "luck": "幸運", "spd": "行動", "acc": "命中", "critres": "抗爆", "critdmg": "爆傷"}   # v4.0 裝備可加主屬性/新戰鬥維度
 const CLS_NAME := {"explorer": "探索者", "veteran": "A級冒險者"}
-const LOC := {"Town": "芳蕾鎮",
+const LOC := {"Town": "芳蕾鎮", "Home": "路德家",
 	"EFA": "東之森・入口", "EFB": "東之森・岔路", "EFC": "東之森・南林", "EFD": "東之森・南林深處", "EFE": "東之森・林間十字路",
 	"EFF": "東之森・廢棄營地", "EFG": "東之森・熊徑", "EFH": "東之森・深林", "EFI": "東之森・老樹",
 	"NMA": "北方礦山・山口", "NMB": "北方礦山・外圍", "NMC": "北方礦山・東坑道", "NMD": "北方礦山・西坑道", "NME": "北方礦山・會合處", "NMF": "北方礦山・採礦場"}

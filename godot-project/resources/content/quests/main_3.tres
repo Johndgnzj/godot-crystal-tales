@@ -20,9 +20,9 @@ targets = PackedStringArray("NMF")
 [sub_resource type="Resource" id="s3"]
 script = ExtResource("2")
 text = "回鎮上向公會回報"
-hint = "完成大哥的委託。"
+hint = "公會在鎮南。緹娜在門口就看得到你。"
 done_when = "ch1_step>=8"
-targets = PackedStringArray("Town")
+targets = PackedStringArray("Town/TriggerReport")
 
 [resource]
 script = ExtResource("1")

@@ -6,5 +6,8 @@
 script = ExtResource("1_script")
 map_id = "bear_forced"
 formations = [{"weight": 1.0, "members": [{"id": "bear_dire", "min": 1, "max": 1}]}]
-scripted_survive = 1
+scripted_survive = 3
+scripted_hits = PackedFloat32Array(0.2, 0.45, 2)
+scripted_lines = PackedStringArray("熊只是揮了揮掌，路德就被震退了好幾步。", "熊壓低身子，第二掌又快又重——路德的手臂麻得抬不起來！", "熊人立而起，影子整個蓋住了路德——！")
+open_msg = "巨熊抬起頭，緩緩轉向路德……"
 story_cut = "s1_bear"

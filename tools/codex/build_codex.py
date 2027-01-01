@@ -24,7 +24,7 @@ def godot_value(raw: str):
     raw = raw.strip()
     if raw in ("true", "false"):
         return raw == "true"
-    if raw.startswith(("ExtResource", "SubResource", "Array[", "PackedStringArray")):
+    if raw.startswith(("ExtResource", "SubResource", "Array[", "Packed")):
         return raw
     if raw.startswith(("[", "{", '"')):
         return json.loads(raw)  # 本檔的 dict/array/字串字面量皆為 JSON 相容格式

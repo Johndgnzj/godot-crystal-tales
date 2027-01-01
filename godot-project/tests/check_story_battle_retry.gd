@@ -26,7 +26,7 @@ func _run() -> void:
 	await _check_boss("死靈術士", "NMF", 12, "necro", "c_necro_intro", 13)
 	await _check_boss("熊複戰", "EFI", 10, "bear_rematch", "c_s5_bear", 11)
 	await _check_quit("魔影必敗戰", "NMF", 6, "prologue_demon", 7)
-	await _check_quit("森林熊必敗戰", "EFG", 1, "bear_forced", 3)
+	await _check_quit("森林熊必敗戰", "EFG", 1, "bear_forced", 2)
 
 	print("=== %s ===" % ("STORY_BATTLE_RETRY OK" if _fail == 0 else "STORY_BATTLE_RETRY FAIL（%d）" % _fail))
 	quit(0 if _fail == 0 else 1)

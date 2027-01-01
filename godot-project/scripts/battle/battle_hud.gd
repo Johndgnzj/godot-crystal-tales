@@ -700,14 +700,14 @@ func _refresh_list(st: String, mine: bool) -> void:
 
 # --- 飄字與字幕 ----------------------------------------------------------
 
-func caption(text: String) -> void:
+func caption(text: String, hold := .85) -> void:
 	cap_text.text = text
 	if cap_tween: cap_tween.kill()
 	cap_box.scale = Vector2(.7, 1)
 	cap_tween = create_tween()
 	cap_tween.tween_property(cap_box, "modulate:a", 1.0, .1)
 	cap_tween.parallel().tween_property(cap_box, "scale:x", 1.0, .22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	cap_tween.tween_interval(.85)
+	cap_tween.tween_interval(hold)
 	cap_tween.tween_property(cap_box, "modulate:a", 0.0, .25)
 
 

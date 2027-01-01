@@ -26,7 +26,26 @@ func _run() -> void:
 	_at("開場", 1, "Town")
 	await _travel(["EFA", "EFB", "EFE", "EFG"])
 	await _battle("bear_forced", "story")
-	_at("熊的必敗戰，被送回家", 4, "Town")
+	_at("熊的必敗戰，亞倫救場", 2, "EFG")
+	_expect(current_scene.is_led() and _cast("alan"), "亞倫在前面帶路")
+	_expect(not current_scene._is_enc_at(Vector2(400, 656)), "帶路途中不遇敵")
+	await _walk_to(_zone("TriggerTalk"))
+	_expect(gs.flag_get("c_s1_walk_talk") == 1, "途中的對話")
+	await _walk_to(_zone("TriggerHome"))
+	_at("回到家", 4, "Home")
+	_expect(not current_scene._npc_nodes[0].node.visible, "漢克已經離開")
+	await _walk_to(_zone("TriggerBed"))
+	_at("還沒和瑪莎說話，不能上樓", 4, "Home")
+	await _talk("marin")
+	await _talk("martha")
+	_expect(gs.flag_get("gotRing") == 1, "瑪莎交出戒指")
+	await _walk_to(_zone("TriggerBed"))
+	_at("隔天", 4, "Town")
+	_expect(gs.flag_get("gotSword") == 1 and gs.eq_inv.has("hank_blade"), "漢克把劍交給路德")
+	await _walk_to(_zone("TriggerFollow"))
+	_at("委託還沒出現，不會提早跟蹤", 4, "Town")
+	await _walk_to(_zone("TriggerCommission"))
+	_expect(gs.flag_get("c_s2_commission") == 1 and current_scene.is_led() and _cast("alan"), "亞倫接下委託，往北走")
 	await _walk_to(_zone("TriggerFollow"))
 	_at("偷跟亞倫", 5, "Town")
 	await _travel(["NMA"])
@@ -34,7 +53,10 @@ func _run() -> void:
 	_expect(_shown() == ["ludo", "alan"], "3D 畫面有路德與亞倫（%s）" % [_shown()])
 	await _travel(["NMB", "NMC", "NME", "NMF"])
 	await _battle("prologue_demon", "story")
-	_at("魔影必敗戰，回公會回報", 8, "Town")
+	_at("魔影必敗戰，逃回鎮上", 7, "Town")
+	await _walk_to(_zone("TriggerReport"))
+	_at("向公會回報", 8, "Town")
+	_expect(current_scene._npc_nodes.any(func(n): return n.id == "marin" and n.node.visible), "瑪琳站在等路德的地方")
 	await _walk_to(_zone("TriggerJoin"))
 	_at("瑪琳入隊", 9, "Town")
 	_expect(_shown() == ["ludo", "marin"], "3D 畫面有路德與瑪琳（%s）" % [_shown()])
@@ -54,6 +76,8 @@ func _run() -> void:
 	gs.flags["fq"] = 3        # 狼牙與打聽兩件委託不牽涉地圖
 	await _talk("gray")
 	_at("老葛雷的私託", 10, "Town")
+	await _talk("warden")
+	_expect(gs.flag_get("ask_warden") == 1, "先問過守衛")
 	await _travel(["EFA", "EFB", "EFE", "EFG", "EFDA"])
 	sr.go_to("EFDM", "from_j")
 	await _settle()
@@ -120,6 +144,7 @@ func _walk_to(zone: Node, settle := true) -> void:
 	_expect(not path.is_empty(), "%s：走得到 %s" % [here.scene_id, zone.name])
 	for p in path:
 		if current_scene != here or ds.is_busy(): break
+		if here.world_state.inside: here._exit_building()   # 路過門口會自動進屋
 		player.global_position = p
 		await physics_frame
 	for i in 4: await physics_frame
@@ -204,6 +229,10 @@ func _pick(prefix: String) -> void:
 	current_scene._try_interact()
 	await _settle()
 	_expect(gs.flag_get("herb") == before + 1, "%s：採到鏡草" % current_scene.scene_id)
+
+
+func _cast(who: String) -> bool:
+	return current_scene.actors.has(who) and current_scene.actors[who].node.visible
 
 
 func _shown() -> Array:

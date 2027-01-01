@@ -13,16 +13,23 @@ cmd = "talk"
 
 [sub_resource type="Resource" id="thanks"]
 script = ExtResource("1_gray_e")
+when = "ch1_step>=13"
+speaker = "老葛雷"
+lines = PackedStringArray("那些孩子……總算能讓我有個交代了。", "謝謝你們。活著的人，終於能好好道別了。")
+cmd = "talk"
+
+[sub_resource type="Resource" id="go"]
+script = ExtResource("1_gray_e")
 when = "ch1_step>=12"
 speaker = "老葛雷"
-lines = PackedStringArray("那些孩子……總算能讓我有個交代了。", "深處那股邪氣的源頭，就拜託你們了。萬事小心。")
+lines = PackedStringArray("守衛放行了？……好，好。", "礦坑深處有股說不出的邪氣。找得到他們最好，找不到，也要平安回來。")
 cmd = "talk"
 
 [sub_resource type="Resource" id="remind"]
 script = ExtResource("1_gray_e")
 when = "ch1_step>=10"
 speaker = "老葛雷"
-lines = PackedStringArray("那守衛啊，就好一口酒。", "聽說東之森深處有棵老樹，樹上的『烈火蜂蜜』最對味——採回來交給道具店的吉德，他自有辦法。")
+lines = PackedStringArray("那守衛啊，就好一口酒。", "去鎮北口跟他聊聊。酒的事，再問道具店的吉德，他最懂。")
 cmd = "talk"
 
 [sub_resource type="Resource" id="request"]
@@ -40,13 +47,20 @@ speaker = "老葛雷"
 lines = PackedStringArray("（叼著菸斗打量兩人）公會派來的新人？", "先把緹娜給你們的三件委託辦妥——採藥、討伐取證、打聽消息。", "都辦妥了再來找我，我有正經事要託付。")
 cmd = "talk"
 
+[sub_resource type="Resource" id="after"]
+script = ExtResource("1_gray_e")
+when = "ch1_step>=7"
+speaker = "老葛雷"
+lines = PackedStringArray("那礦坑二十年前就封了……最近夜裡卻有聲音。", "唉，可憐的亞倫先生。")
+cmd = "talk"
+
 [sub_resource type="Resource" id="generic"]
 script = ExtResource("1_gray_e")
 speaker = "老葛雷"
-lines = PackedStringArray("那礦坑二十年前就封了……最近夜裡卻有聲音。", "唉，可憐的亞倫先生。")
+lines = PackedStringArray("那礦坑二十年前就封了……最近夜裡卻有聲音。", "老頭子我睡得淺，不會聽錯的。")
 cmd = "talk"
 
 [resource]
 script = ExtResource("2_gray_n")
 id = "gray"
-entries = Array[ExtResource("1_gray_e")]([SubResource("relic"), SubResource("thanks"), SubResource("remind"), SubResource("request"), SubResource("nag"), SubResource("generic")])
+entries = Array[ExtResource("1_gray_e")]([SubResource("relic"), SubResource("thanks"), SubResource("go"), SubResource("remind"), SubResource("request"), SubResource("nag"), SubResource("after"), SubResource("generic")])

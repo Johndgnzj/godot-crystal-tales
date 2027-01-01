@@ -34,6 +34,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - `heroes/{tina,dora,shea,barton,gid,don}{,_normal}.png`、`*_shadow.glb`（2026-12-29）：六位屋主（緹娜、朵拉、席雅、巴頓、吉德、唐恩），做法同上，依各自核准立繪建模。待 John 驗收。
   ※ 2027-01-01（鎮民與屋主地圖圖重畫）：`heroes/{martha,gray,mira,rossel,hank,warden,tina,dora,shea,barton,gid,don}.png` 改由 OpenAI 內建 imagegen（Codex）依各自立繪與協作 Agent 的姿勢底稿（由上述舊圖變形）重畫，再轉成像素圖，經 John 驗收；法線圖由舊圖的法線變形而來，投影模型沿用。
 - 野外與礦坑（2026-12-29，待 John 驗收）：`tex/{cobble,gravel,forest,minefloor,fern,tuft3,tuft4,tuft5}.png` 地面與草叢、`trees/` 的灌木、枯木、老樹、`buildings/` 的岩壁、石柱、樹樁、倒木、營帳、祭壇、水晶、礦車、軌道、碎石、木板、工具、法陣、寶箱、鏡草、頭盔等，以及 `buildings/room_*.glb` 六間室內與其 `buildings/tex/oak.png` 木紋、`tex/flame.png`。協作 Agent 以程式繪製貼圖、以 Blender 程式建模，未使用第三方素材。
+  ※ 2027-01-01：`buildings/room_home.glb`（路德家一樓）以同一套房間零件與 Blender 程式建模（腳本 `assets-source/hd2d/room_home.py`，零件庫未收入 repo），未使用第三方素材。待 John 驗收。
 - `maps/*.json`（31 張地圖的地形高低、擺放、碰撞）由 `tools/hd2d_wild_data.py` 依 `assets-source/map/map-def.json` 的地格藍圖產生。
 
 ## 地形圖磚（LPC Terrain）

@@ -50,7 +50,10 @@ size = Vector2(64, 28)
 size = Vector2(250, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_join"]
-size = Vector2(600, 120)
+size = Vector2(300, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guild"]
+size = Vector2(260, 110)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3aicu"]
 size = Vector2(22, 14)
@@ -76,14 +79,11 @@ cut_on_enter = [{
 "cut": "s1_open",
 "step": 0
 }, {
-"cut": "s2_home",
+"cut": "s1_walk_home",
 "step": 3
 }, {
-"cut": "s3_report",
-"step": 7
-}, {
-"cut": "s4_join",
-"step": 8
+"cut": "s2_morning",
+"step": 4
 }, {
 "cut": "s6_report",
 "step": 13
@@ -136,7 +136,23 @@ npc_list = [{
 "sprite": "warden",
 "x": 23,
 "y": 9
+}, {
+"face": "Down",
+"id": "marin",
+"pos": Vector2(592, 656),
+"shadow_width": 27,
+"sprite": "marin",
+"still": true,
+"when": "ch1_step==8",
+"x": 18,
+"y": 20
 }]
+lead_walk = {
+"actor": "alan",
+"glance": false,
+"path": PackedVector2Array(640, 1050, 758, 626, 758, 194),
+"when": ["ch1_step==4", "c_s2_commission>=1"]
+}
 door_list = [{
 "entry_pos": Vector2(384, 1150),
 "entry_radius": 16.0,
@@ -291,6 +307,7 @@ shape = SubResource("RectangleShape2D_qft43")
 [node name="TriggerFollow" type="Area2D" parent="Zones" unique_id=737763090]
 position = Vector2(768, 336)
 script = ExtResource("5_8qvey")
+when = "c_s2_commission>=1"
 cut_id = "s2_follow"
 cut_once_flag = "c_s2_follow"
 has_step = true
@@ -309,6 +326,29 @@ step = 8
 
 [node name="Shape" type="CollisionShape2D" parent="Zones/TriggerJoin" unique_id=1164070998]
 shape = SubResource("RectangleShape2D_join")
+
+[node name="TriggerCommission" type="Area2D" parent="Zones"]
+position = Vector2(384, 1215)
+script = ExtResource("5_8qvey")
+when = "gotSword>=1"
+cut_id = "s2_commission"
+cut_once_flag = "c_s2_commission"
+has_step = true
+step = 4
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerCommission"]
+shape = SubResource("RectangleShape2D_guild")
+
+[node name="TriggerReport" type="Area2D" parent="Zones"]
+position = Vector2(384, 1215)
+script = ExtResource("5_8qvey")
+cut_id = "s3_report"
+cut_once_flag = "c_s3_report"
+has_step = true
+step = 7
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerReport"]
+shape = SubResource("RectangleShape2D_guild")
 
 [node name="YSort" type="Node2D" parent="." unique_id=231956104]
 y_sort_enabled = true

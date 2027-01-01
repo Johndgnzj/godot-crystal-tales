@@ -310,15 +310,28 @@ func _start_cutscene(cut_id: String) -> void:
 		AudioManager.play_bgm(cut.bgm)   # 過場指定 BGM（如 necro 對話切 bgm_nm_conversation）
 	cutscene_started.emit(cut_id)
 	if cut.lines.size() > 0:
-		var line: CutsceneLine = cut.lines[0]
-		cutscene_line_changed.emit(line.speaker, line.text)
+		_show_cut_line()
+
+
+func _show_cut_line() -> void:
+	var line: CutsceneLine = _current_cut.lines[_cut_idx]
+	match line.bgm:
+		"":
+			pass
+		"stop":
+			AudioManager.hush()
+		"resume":
+			AudioManager.unhush()
+		_:
+			AudioManager.play_bgm(line.bgm)
+	AudioManager.sfx(line.sfx)
+	cutscene_line_changed.emit(line.speaker, line.text)
 
 
 func _advance_cutscene() -> void:
 	_cut_idx += 1
 	if _cut_idx < _current_cut.lines.size():
-		var line: CutsceneLine = _current_cut.lines[_cut_idx]
-		cutscene_line_changed.emit(line.speaker, line.text)
+		_show_cut_line()
 		return
 
 	var cut := _current_cut
@@ -340,7 +353,10 @@ func _finish_cutscene(cut: CutsceneEntry, cut_id: String) -> void:
 		GameState.flag_set("ch1_step", cut.setstep)
 	if cut.party.size() > 0:
 		_apply_party(cut.party)
-	if once_now or cut.setstep >= 0 or cut.party.size() > 0:
+	if cut.action != "":
+		_run_action(cut.action)
+	AudioManager.unhush()
+	if once_now or cut.setstep >= 0 or cut.party.size() > 0 or cut.action != "":
 		_try_save()
 
 	# 事件演出：帶 transfer 且最後一行是黑幕字卡（style="timecard"）時，先把遮罩瞬間補滿——
@@ -529,6 +545,10 @@ func _run_action(action: String) -> void:
 				GameState.inv_add("fire_honey", -1)
 				GameState.inv_add("honey_mead", 1)
 				GameState.flag_set("honey_wine", 1)
+		"warden_ask":
+			GameState.flag_set("ask_warden", 1)
+		"gid_ask":
+			GameState.flag_set("ask_gid", 1)
 		"warden_pass":
 			if GameState.flag_get("honey_wine") == 1:
 				GameState.inv_add("honey_mead", -1)

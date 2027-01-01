@@ -21,6 +21,7 @@ const PICKUPS := {"herb": "mirror_herb", "relic": "miner_helmet"}
 var map: Dictionary
 var party := {}                  ## sprite 名 -> Hero
 var folk: Array[Hero] = []       ## 鎮民
+var cast := {}                   ## 過場臨時人物：名字 -> Hero（位置跟著 WorldScene.actors）
 var mirrors := []                ## [2D 節點, 3D 節點]：顯示與否跟著 2D 節點（採集點、事件魔物）
 var chests := []               ## [寶箱 id, 關著的模型, 打開的模型]
 var trail: Array[Vector3] = []
@@ -253,6 +254,10 @@ func _build_view() -> void:
 	layer.add_child(r)
 
 
+func _turn(h: Hero, toward: Vector2, delta: float) -> void:
+	h.yaw = lerp_angle(h.yaw, atan2(toward.x / TS - h.position.x, toward.y / TS - h.position.z), 1.0 - exp(-12.0 * delta))
+
+
 func _follow(hero: Vector3, delta: float) -> void:
 	var goal := Vector3(clampf(hero.x, 6.5, 33.5), hero.y + .9, clampf(hero.z, 5.0, 36.0)) + Vector3(0, sin(PITCH), cos(PITCH)) * 21.0
 	cam.position = goal if delta == 0.0 else cam.position.lerp(goal, 1.0 - exp(-9.0 * delta))
@@ -302,6 +307,7 @@ func _physics_process(delta: float) -> void:
 		var to := trail[mini(i * GAP, trail.size() - 1)]
 		var v := Vector2(to.x - h.position.x, to.z - h.position.z)
 		if jumped: h.yaw = 0.0
+		if i == 0 and world.player_look != null and not moved: _turn(h, world.player_look, delta)
 		h.pose(v if moved and not jumped and v.length() > .005 else Vector2.ZERO, delta)
 		h.position = to
 	# folk 前面是鎮民（順序同 npc_list），後面是事件魔物
@@ -309,8 +315,22 @@ func _physics_process(delta: float) -> void:
 		if i >= world.npc_list.size():
 			folk[i].pose(Vector2.ZERO, delta)
 			continue
-		var node: Node2D = world._npc_nodes[i]["node"]
+		var npc: Dictionary = world._npc_nodes[i]
+		var node: Node2D = npc["node"]
+		folk[i].visible = node.visible
 		var talking := DialogueSystem.is_busy() and node.position.distance_to(player.global_position) < WorldScene.TALK_RADIUS
-		folk[i].stroll(_ground(node.position), at if talking else null, delta)
+		var look: Variant = _ground(npc["look"]) if npc["look"] != null else (at if talking and npc["goal"] == null and not DialogueSystem.is_in_cutscene() else null)
+		folk[i].stroll(_ground(node.position), look, delta)
+	for who in world.actors:
+		var a: Dictionary = world.actors[who]
+		if not cast.has(who):
+			cast[who] = _model(who, _ground(a["node"].position))
+			cast[who].mat.set_shader_parameter("tint", party.ludo.mat.get_shader_parameter("tint"))
+		var to := _ground(a["node"].position)
+		if cast[who].position.distance_to(to) > 1.0: cast[who].position = to   # 剛上場，不算走路
+		cast[who].stroll(to, _ground(a["look"]) if a["look"] != null else null, delta)
+		cast[who].visible = a["node"].visible
+	for who in cast:
+		if not world.actors.has(who): cast[who].visible = false
 	_sync_mirrors()
 	_follow(at, delta)

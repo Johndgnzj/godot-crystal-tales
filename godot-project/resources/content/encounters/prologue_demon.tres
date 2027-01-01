@@ -7,4 +7,5 @@ script = ExtResource("1_script")
 map_id = "prologue_demon"
 formations = [{"weight": 1.0, "members": [{"id": "shadow_demon", "min": 1, "max": 1}]}]
 scripted_survive = 3
+open_msg = "魔影從黑暗裡站了起來。連亞倫握劍的手，都緊了一下。"
 story_cut = "s3_alan_fall"

@@ -83,6 +83,17 @@ func walk_to(target: Vector2) -> void:
 	_walk_time = 0.0
 
 
+## 立刻走完（過場被快速跳過時）。
+func finish_walk() -> void:
+	if _walk_target == null:
+		return
+	global_position = _walk_target
+	_walk_target = null
+	velocity = Vector2.ZERO
+	is_moving = false
+	walk_finished.emit()
+
+
 func _process_walk(delta: float) -> void:
 	_walk_time += delta
 	var to_target: Vector2 = (_walk_target as Vector2) - global_position

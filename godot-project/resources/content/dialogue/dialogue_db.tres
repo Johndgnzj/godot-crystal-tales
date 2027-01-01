@@ -42,9 +42,15 @@
 [ext_resource type="Resource" path="res://resources/content/dialogue/npc/rossel.tres" id="20_koq7g"]
 [ext_resource type="Resource" path="res://resources/content/dialogue/npc/don.tres" id="22_don00"]
 [ext_resource type="Resource" path="res://resources/content/dialogue/npc/warden.tres" id="37_ward"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/cuts/s1_walk_talk.tres" id="50_s1_walk_talk"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/cuts/s1_walk_home.tres" id="51_s1_walk_home"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/cuts/s2_night.tres" id="52_s2_night"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/cuts/s2_morning.tres" id="53_s2_morning"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/cuts/s2_commission.tres" id="54_s2_commission"]
+[ext_resource type="Resource" path="res://resources/content/dialogue/npc/marin.tres" id="55_marin"]
 [ext_resource type="Script" path="res://scripts/dialogue/dialogue_database.gd" id="21_oivy1"]
 
 [resource]
 script = ExtResource("21_oivy1")
-npcs = Array[ExtResource("10_j0vgd")]([ExtResource("11_xwnol"), ExtResource("12_ksmd7"), ExtResource("13_6521e"), ExtResource("14_0cqli"), ExtResource("15_pimf7"), ExtResource("16_bc6eq"), ExtResource("17_ldcmo"), ExtResource("18_pjvw3"), ExtResource("19_0akta"), ExtResource("20_koq7g"), ExtResource("22_don00"), ExtResource("37_ward")])
-cutscenes = Array[ExtResource("1_mheqe")]([ExtResource("2_jnunl"), ExtResource("3_0hvef"), ExtResource("4_jvhwk"), ExtResource("5_mfmo3"), ExtResource("6_movar"), ExtResource("7_o0ytv"), ExtResource("8_pmyqt"), ExtResource("9_yo858"), ExtResource("23_nec00"), ExtResource("24_s1o"), ExtResource("25_s1bp"), ExtResource("26_s1b"), ExtResource("27_s2h"), ExtResource("28_s2f"), ExtResource("29_s3mi"), ExtResource("30_s3dp"), ExtResource("31_s3af"), ExtResource("32_s3r"), ExtResource("33_s4j"), ExtResource("34_s5bp"), ExtResource("35_s5bw"), ExtResource("38_s6c"), ExtResource("39_s6r"), ExtResource("40_hg1"), ExtResource("41_hg2"), ExtResource("42_hg3"), ExtResource("43_ecp"), ExtResource("44_ecw")])
+npcs = Array[ExtResource("10_j0vgd")]([ExtResource("11_xwnol"), ExtResource("12_ksmd7"), ExtResource("13_6521e"), ExtResource("14_0cqli"), ExtResource("15_pimf7"), ExtResource("16_bc6eq"), ExtResource("17_ldcmo"), ExtResource("18_pjvw3"), ExtResource("19_0akta"), ExtResource("20_koq7g"), ExtResource("22_don00"), ExtResource("37_ward"), ExtResource("55_marin")])
+cutscenes = Array[ExtResource("1_mheqe")]([ExtResource("2_jnunl"), ExtResource("3_0hvef"), ExtResource("4_jvhwk"), ExtResource("5_mfmo3"), ExtResource("6_movar"), ExtResource("7_o0ytv"), ExtResource("8_pmyqt"), ExtResource("9_yo858"), ExtResource("23_nec00"), ExtResource("24_s1o"), ExtResource("25_s1bp"), ExtResource("26_s1b"), ExtResource("27_s2h"), ExtResource("28_s2f"), ExtResource("29_s3mi"), ExtResource("30_s3dp"), ExtResource("31_s3af"), ExtResource("32_s3r"), ExtResource("33_s4j"), ExtResource("34_s5bp"), ExtResource("35_s5bw"), ExtResource("38_s6c"), ExtResource("39_s6r"), ExtResource("40_hg1"), ExtResource("41_hg2"), ExtResource("42_hg3"), ExtResource("43_ecp"), ExtResource("44_ecw"), ExtResource("50_s1_walk_talk"), ExtResource("51_s1_walk_home"), ExtResource("52_s2_night"), ExtResource("53_s2_morning"), ExtResource("54_s2_commission")])

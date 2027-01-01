@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDialogue" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_entry.gd" id="1_entry"]
+[ext_resource type="Script" path="res://scripts/dialogue/npc_dialogue.gd" id="2_npc"]
+
+[sub_resource type="Resource" id="home"]
+script = ExtResource("1_entry")
+when = "ch1_step==4"
+speaker = "瑪琳"
+lines = PackedStringArray("（壓低聲音）爸講話就是那樣。你沒回來的時候，他在門口站了一個下午，你知道嗎？", "……下次真的要去，至少叫上我。你一個人，我才不放心。")
+cmd = "talk"
+
+[sub_resource type="Resource" id="generic"]
+script = ExtResource("1_entry")
+speaker = "瑪琳"
+lines = PackedStringArray("哥，過來一下。")
+cmd = "talk"
+
+[resource]
+script = ExtResource("2_npc")
+id = "marin"
+entries = Array[ExtResource("1_entry")]([SubResource("home"), SubResource("generic")])

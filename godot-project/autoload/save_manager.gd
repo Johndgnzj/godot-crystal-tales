@@ -97,7 +97,7 @@ const NO_COORD := -1.0
 ## 待 CH1-15 封存，故白名單換成 painted 主線場景名。仍**不含** Title/Battle（讀檔不直接 resume 進戰鬥/標題）。
 ## 場景名對齊 SceneRouter.SCENE_PATHS 的 scene_id。
 const VALID_RESUME_SCENES := [
-	"Town",
+	"Town", "Home",
 	"NMA", "NMB", "NMC", "NMD", "NME", "NMF",
 	"EFA", "EFB", "EFC", "EFD", "EFE", "EFF", "EFG", "EFH", "EFI",
 	"EFDA", "EFDB", "EFDC", "EFDD", "EFDE", "EFDF", "EFDG",

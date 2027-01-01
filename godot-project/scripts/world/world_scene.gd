@@ -74,7 +74,10 @@ const PLAYER_SPRITE_SCALE := 2.0 / 3.0
 ## 鍵：cut(觸發此流程的過場 id)／encounter(定點戰 id)／x,y(走向的目標點)／once(該過場的 once 旗標，
 ## 用來判斷事件是否已發生以決定 actor 顯示)／actor(事件美術節點名，如站在路中央的熊 sprite；事件後隱藏)。
 @export var approach_battle: Dictionary = {}
-@export var npc_list: Array = []             ## [{"id","sprite","x","y","face","shadow_width"}]；手繪圖可用 pos: Vector2 覆寫 tile 座標
+@export var npc_list: Array = []             ## [{"id","sprite","x","y","face","shadow_width"}]；手繪圖可用 pos: Vector2 覆寫 tile 座標；when＝成立才出現（語法同 FlagMatcher）；still: true＝不散步
+## 帶路：when（條件陣列，全部成立）期間，actor 沿 path（像素）走在玩家前面，玩家落後就停下來等。
+## glance: false＝等的時候不回頭（玩家是偷偷跟著）；走到最後一點時 glance 的人原地等，不回頭的人離場。
+@export var lead_walk: Dictionary = {}
 @export var prop_list: Array = []            ## [{"tex","x","y","w","h"}]（x/y=GDevelop 左上像素；w/h=0 用原生尺寸）
 @export var chest_list: Array = []           ## [{"id","tx","ty"}]（loot 資料查 ContentDB.get_chest()）
 @export var door_list: Array = []            ## [{"tx","ty","key","label","owners":[id...]}]（僅 Town 有；立繪選單式室內進屋資料）
@@ -93,6 +96,9 @@ var _player_anim: AnimatedSprite2D = null
 var _leader_current: String = ""   # 目前領頭視覺用的 sprite（過場換隊伍時比對用，見 _on_cutscene_ended_refresh_leader）
 var _followers: Array = []      # [{node, anim}]
 var _npc_nodes: Array = []      # [{id, node, stroll}]
+var actors: Dictionary = {}     # 過場臨時上場的人物：名字 -> {id, node, goal, look}（Map3D 照著擺 3D 角色）
+var player_look: Variant = null # 過場指定玩家面向的點；null＝照移動方向
+var _lead: Dictionary = {}      # 帶路中的 actors 元素，另有 at（下一個路徑點）、waiting
 var _chest_nodes: Array = []    # [{id, tx, ty, sprite}]
 var _pickup_zones: Array[PickupZone] = []   # 要按鍵「調查」才撿得到的撿取點（見 _find_near_pickup）
 var _prompt_timer: float = 0.0
@@ -128,6 +134,9 @@ func _ready() -> void:
 	_setup_camera_limits()
 	_wire_zones()
 	_setup_ui()
+	AudioManager.play_bgm(bgm)   # CFG.bgm；空字串＝維持現況。要在過場之前，過場才能自己停曲、換曲
+	DialogueSystem.cutscene_line_changed.connect(_on_cut_line)
+	DialogueSystem.cutscene_ended.connect(_on_cut_stage_ended)
 	_apply_entry_state()
 	_trail.reset(_player.global_position)
 	_setup_encounter_tracker()
@@ -139,7 +148,6 @@ func _ready() -> void:
 	# 進場自動存檔（specs/SAVE_SCHEMA.md「存檔時機」）。過場播放中不存：旗標要等過場結束才寫入，那時會自己存。
 	if get_tree().current_scene == self and not DialogueSystem.is_busy():
 		SaveManager.save_game()
-	AudioManager.play_bgm(bgm)   # CFG.bgm；空字串＝維持現況（見 AudioManager.play_bgm）
 	if _missing_textures > 0:
 		push_warning(
 			"WorldScene(%s): %d 張貼圖尚未就位（MOD-I 資產複製未合併？），先以隱形方式運作"
@@ -222,6 +230,9 @@ func _physics_process(delta: float) -> void:
 	_update_player_anim(walking)
 	_update_followers(walking)
 	_update_npcs(delta)
+	_update_lead(delta)
+	for a: Dictionary in actors.values():
+		_step_actor(a, delta)
 	_update_interactions(delta)
 
 
@@ -316,12 +327,21 @@ func _spawn_npcs() -> void:
 		$YSort.add_child(node)
 		var home := node.position
 		var stroll := Stroll.new(home, STROLL_SPEED, func() -> Vector2: return home + Vector2.from_angle(randf() * TAU) * STROLL_RADIUS * sqrt(randf()), _stroll_clear)
-		_npc_nodes.append({"id": str(n["id"]), "node": node, "stroll": stroll})
+		_npc_nodes.append({"id": str(n["id"]), "node": node, "stroll": stroll, "goal": null, "look": null, "when": str(n.get("when", "")), "still": bool(n.get("still", false))})
+		node.visible = QuestLog.ok(str(n.get("when", "")))
 
 
 func _update_npcs(delta: float) -> void:
 	for e in _npc_nodes:
 		var node: Node2D = e["node"]
+		if not DialogueSystem.is_busy():   # 過場中不變，免得人在眼前消失
+			node.visible = QuestLog.ok(e["when"])
+		if e["goal"] != null:
+			_step_actor(e, delta)
+			e["stroll"].halt(node.position)
+			continue
+		if e["still"]:
+			continue
 		e["stroll"].tick(delta, world_state.lock or node.position.distance_to(_player.global_position) < TALK_RADIUS)
 		node.position = e["stroll"].at
 
@@ -339,6 +359,140 @@ func _stroll_clear(from: Vector2, to: Vector2) -> bool:
 	q.collision_mask = _player.collision_mask
 	q.exclude = [_player.get_rid()]
 	return get_world_2d().direct_space_state.cast_motion(q)[0] >= 1.0
+
+
+# =========================================================================
+# 過場走位與帶路
+# =========================================================================
+
+const ACTOR_SPEED := 110.0
+const LEAD_SPEED := 150.0
+const LEAD_WAIT := 170.0     ## 玩家落後超過這個距離，帶路的人停下來等
+const LEAD_RESUME := 95.0
+
+
+## CutsceneLine.stage，一行一個動作。名字＝player、npc_list 的 id，或角色圖名（臨時上場）：
+##   「alan at 585 660」放到該處　「alan walk 300 650」走過去　「alan face player」「alan face 300 650」面向
+##   「alan hide」離場
+func _on_cut_line(_speaker: String, _text: String) -> void:
+	var line := DialogueSystem.current_cutscene_line()
+	if line == null:
+		return
+	_finish_walks()
+	for cmd in line.stage:
+		_run_stage(cmd)
+
+
+func _run_stage(cmd: String) -> void:
+	var w := cmd.split(" ", false)
+	var who := w[0]
+	var to := Vector2(float(w[2]), float(w[3])) if w.size() == 4 else (_spot_of(w[2]) if w.size() == 3 else Vector2.ZERO)
+	if who == "player":
+		match w[1]:
+			"at": _player.global_position = to
+			"walk": _player.walk_to(to)
+			"face": player_look = to
+		return
+	var a := _actor(who)
+	match w[1]:
+		"at":
+			a["node"].position = to
+			a["node"].visible = true
+			a["goal"] = null
+		"walk":
+			a["goal"] = to
+			a["look"] = null
+		"face":
+			a["look"] = to
+		"hide":
+			a["node"].visible = false
+
+
+func _spot_of(who: String) -> Vector2:
+	return _player.global_position if who == "player" else _actor(who)["node"].position
+
+
+func _actor(who: String) -> Dictionary:
+	for e in _npc_nodes:
+		if e["id"] == who:
+			return e
+	if not actors.has(who):
+		var node := Node2D.new()
+		$YSort.add_child(node)
+		actors[who] = {"id": who, "node": node, "goal": null, "look": null}
+	return actors[who]
+
+
+func _step_actor(a: Dictionary, delta: float, speed := ACTOR_SPEED) -> void:
+	if a["goal"] == null:
+		return
+	a["node"].position = a["node"].position.move_toward(a["goal"], speed * delta)
+	if a["node"].position == a["goal"]:
+		a["goal"] = null
+
+
+## 玩家按得比走位快：直接到位，下一句的站位才對。
+func _finish_walks() -> void:
+	for a: Dictionary in _npc_nodes + actors.values():
+		if a["goal"] != null:
+			a["node"].position = a["goal"]
+			a["goal"] = null
+			if a.has("stroll"):
+				a["stroll"].halt(a["node"].position)
+	_player.finish_walk()
+
+
+func _on_cut_stage_ended(_cut_id: String) -> void:
+	_finish_walks()
+	player_look = null
+	for e in _npc_nodes:
+		e["look"] = null
+	for who in actors.keys():
+		if not is_same(actors[who], _lead):
+			_drop_actor(who)
+
+
+func _drop_actor(who: String) -> void:
+	actors[who]["node"].queue_free()
+	actors.erase(who)
+
+
+func is_led() -> bool:
+	return not lead_walk.is_empty() and lead_walk["when"].all(QuestLog.ok)
+
+
+func _update_lead(delta: float) -> void:
+	if DialogueSystem.is_busy():
+		return
+	if not is_led():
+		if not _lead.is_empty():
+			_drop_actor(_lead["id"])
+			_lead = {}
+		return
+	var path: PackedVector2Array = lead_walk["path"]
+	var me := _player.global_position
+	if _lead.is_empty():
+		# 從離玩家最近的路徑點接著走（讀檔時不會從頭來）
+		var near := 0
+		for i in path.size():
+			if path[i].distance_to(me) < path[near].distance_to(me):
+				near = i
+		_lead = _actor(lead_walk["actor"])
+		_lead.merge({"at": near, "waiting": false}, true)
+		_lead["node"].position = path[near]
+	if world_state.lock or _lead["at"] >= path.size():
+		return
+	var gap: float = _lead["node"].position.distance_to(me)
+	_lead["waiting"] = gap > (LEAD_RESUME if _lead["waiting"] else LEAD_WAIT)
+	if _lead["waiting"]:
+		_lead["look"] = me if lead_walk.get("glance", true) else null
+		return
+	_lead["look"] = null
+	_lead["node"].position = _lead["node"].position.move_toward(path[_lead["at"]], LEAD_SPEED * delta)
+	if _lead["node"].position == path[_lead["at"]]:
+		_lead["at"] += 1
+		if _lead["at"] == path.size() and not lead_walk.get("glance", true):
+			_lead["node"].visible = false
 
 
 func _npc_shadow_texture(width: int) -> Texture2D:
@@ -713,6 +867,8 @@ func _resolve_encounter_group() -> String:
 
 ## encounter_tracker.gd 檔頭「ENC 地形判定介面」接法 (b)：CFG.ENC 字串陣列逐字元查表。
 func _is_enc_at(pos: Vector2) -> bool:
+	if is_led():
+		return false   # 有人帶路的路段不遇敵
 	var tx := int(pos.x / TS)
 	var ty := int(pos.y / TS)
 	if ty < 0 or ty >= enc_rows.size() or tx < 0 or tx >= enc_rows[ty].length():
@@ -860,14 +1016,18 @@ func _clear_prompt() -> void:
 
 
 func _find_near_npc() -> String:
-	# 對應 WORLD_JS L1712-1719：逐一比距離，取第一個 < TALK_RADIUS。
+	# 對應 WORLD_JS L1712-1719；幾個人站得近時取最近的一個。
+	var best := ""
+	var best_d := TALK_RADIUS
 	for e in _npc_nodes:
 		var node: Node2D = e["node"]
 		if not node.visible:
 			continue
-		if node.position.distance_to(_player.global_position) < TALK_RADIUS:
-			return e["id"]
-	return ""
+		var d := node.position.distance_to(_player.global_position)
+		if d < best_d:
+			best_d = d
+			best = e["id"]
+	return best
 
 
 ## 需要「調查」才撿得到的撿取點（`PickupZone.require_interact`）：取最近且在 INVESTIGATE_RADIUS 內的一個。

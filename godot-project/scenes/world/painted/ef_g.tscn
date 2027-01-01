@@ -10,7 +10,11 @@
 [ext_resource type="TileSet" uid="uid://tffllkuxmw7m" path="res://resources/map/collision_tileset_16.tres" id="8_cdt16"]
 [ext_resource type="Texture2D" path="res://assets/char/bear_Field_0.png" id="9_bear"]
 [ext_resource type="Script" path="res://scripts/world/field_actor.gd" id="10_field_actor"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="trig"]
 [ext_resource type="Script" path="res://scenes/world/hd2d_trial/wild_3d.gd" id="view3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_band"]
+size = Vector2(40, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6b3we"]
 size = Vector2(51, 90)
@@ -39,6 +43,11 @@ cut_on_enter = [{
 "cut": "s1_bear_pre",
 "step": 1
 }]
+lead_walk = {
+"actor": "alan",
+"path": PackedVector2Array(585, 660, 150, 645),
+"when": ["ch1_step==2", "c_s1_bear>=1"]
+}
 approach_battle = {
 "actor": "BearField",
 "cut": "s1_bear_pre",
@@ -101,6 +110,29 @@ spawn_id = "from_g"
 [node name="Shape" type="CollisionShape2D" parent="Zones/west" unique_id=1837731133]
 position = Vector2(14, 2)
 shape = SubResource("RectangleShape2D_j25ff")
+
+[node name="TriggerTalk" type="Area2D" parent="Zones"]
+position = Vector2(400, 656)
+script = ExtResource("trig")
+when = "c_s1_bear>=1"
+cut_id = "s1_walk_talk"
+cut_once_flag = "c_s1_walk_talk"
+has_step = true
+step = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerTalk"]
+shape = SubResource("RectangleShape2D_band")
+
+[node name="TriggerHome" type="Area2D" parent="Zones"]
+position = Vector2(170, 656)
+script = ExtResource("trig")
+when = "c_s1_bear>=1"
+cut_id = "s1_walk_home"
+has_step = true
+step = 2
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerHome"]
+shape = SubResource("RectangleShape2D_band")
 
 [node name="BearField" type="Sprite2D" parent="." unique_id=1516126441]
 texture_filter = 1

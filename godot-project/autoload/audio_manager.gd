@@ -25,6 +25,9 @@ var _oneshot_active := false   # 目前播的是一次性短曲（勝利 fanfare
 var _cache: Dictionary = {}   ## 檔名 → AudioStream，避免重複 load
 
 
+var _hush: Tween = null   ## 非 null＝音樂被過場停住
+
+
 func _ready() -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS)
@@ -99,6 +102,7 @@ func sfx_length(sfx_name: String) -> float:
 ## 場景續播）在戰鬥後會變全靜音——戰鬥 BGM 與勝利短曲把循環曲停掉了，沒人再起曲。改成：沒在播就接回
 ## 最後一首場景循環曲。（勝利短曲還在播的情況由 _on_bgm_finished() 接手。）
 func play_bgm(bgm_name: String, transient: bool = false) -> void:
+	unhush()
 	var name_ := bgm_name
 	if name_ == "":
 		if _bgm_player.playing or _scene_bgm == "":
@@ -152,7 +156,26 @@ func play_bgm_overlay(bgm_name: String) -> void:
 	_bgm_overlay.play()
 
 
+## 過場的「音樂停」：淡出後暫停，unhush() 從原處接回。播任何新曲也會自動解除。
+func hush(seconds: float = 0.6) -> void:
+	if _hush != null:
+		return
+	_hush = create_tween()
+	_hush.tween_property(_bgm_player, "volume_db", -60.0, seconds)
+	_hush.tween_callback(func() -> void: _bgm_player.stream_paused = true)
+
+
+func unhush() -> void:
+	if _hush == null:
+		return
+	_hush.kill()
+	_hush = null
+	_bgm_player.stream_paused = false
+	_bgm_player.volume_db = linear_to_db(0.65)
+
+
 func stop_bgm() -> void:
+	unhush()
 	_bgm_player.stop()
 	_bgm_overlay.stop()
 	_current_bgm = ""

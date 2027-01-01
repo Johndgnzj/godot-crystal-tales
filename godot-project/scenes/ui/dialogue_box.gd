@@ -27,6 +27,12 @@ const PORTRAIT_H := 380.0
 const PORTRAIT_MAX_W := 470.0
 const PORTRAIT_X := 14.0
 const PORTRAIT_BASELINE_Y := 540.0
+const TIMECARD_HOLD := 1.8       ## 字卡沒指定 hold 時的最短停留
+
+var _hold := 0.0                 ## 還要幾秒才能按下一句
+var _auto := false               ## 停留結束後自動往下（無聲停頓、指定了 hold 的字卡）
+var _box_fade: Tween = null
+var _cg_fade: Tween = null
 
 
 func _ready() -> void:
@@ -38,6 +44,14 @@ func _ready() -> void:
 	DialogueSystem.cutscene_started.connect(_on_cutscene_started)
 	DialogueSystem.cutscene_line_changed.connect(_on_line_changed)
 	DialogueSystem.cutscene_ended.connect(_on_cutscene_ended)
+
+
+func _process(delta: float) -> void:
+	if _hold <= 0.0:
+		return
+	_hold -= delta
+	if _hold <= 0.0 and _auto and DialogueSystem.is_in_cutscene():
+		DialogueSystem.advance()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -52,7 +66,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventScreenTouch and event.pressed:
 		confirm = true
 	if confirm:
-		DialogueSystem.advance()
+		if _hold <= 0.0:
+			DialogueSystem.advance()
 		# advance() 可能觸發轉場（過場的 transfer 欄位），本節點會連同舊場景一起被移出樹，
 		# 這時 get_viewport() 是 null——不能無條件呼叫。
 		var vp := get_viewport()
@@ -60,14 +75,30 @@ func _unhandled_input(event: InputEvent) -> void:
 			vp.set_input_as_handled()
 
 
+func _stop(t: Tween) -> void:
+	if t != null:
+		t.kill()
+
+
 func _on_started(_npc_id: String, _entry: DialogueEntry) -> void:
+	_stop(_box_fade)
+	_box.modulate.a = 1.0
 	_box.visible = true
 
 
 func _on_cutscene_started(_cut_id: String) -> void:
 	_box.visible = true
+	# 0.3 秒淡入；第一行就是黑畫面時不淡，免得場景先露出來
+	var first := DialogueSystem.current_cutscene_line()
+	var dark := first != null and (first.style == "timecard" or first.image == "black")
+	_stop(_box_fade)
+	_box.modulate.a = 1.0 if dark else 0.0
+	if not dark:
+		_box_fade = create_tween()
+		_box_fade.tween_property(_box, "modulate:a", 1.0, 0.3)
 	_speaker_label.visible = false  # 過場旁白（speaker==""）常見，line_changed 會再依內容切回顯示
 	_timecard.visible = false
+	_stop(_cg_fade)
 	_cg.visible = false             # CG 只活在單一過場內，開場先重置
 
 
@@ -83,17 +114,44 @@ func _on_line_changed(speaker: String, text: String) -> void:
 ## NPC 對話（DLG）沒有這兩欄，current_cutscene_line() 回 null → 只確保字卡收起。
 func _apply_cutscene_visual() -> void:
 	var line: CutsceneLine = DialogueSystem.current_cutscene_line()
+	_hold = 0.0
+	_auto = false
+	_show_panel(true)
 	if line == null:
 		_timecard.visible = false
 		return
+	_hold = line.hold
+	if line.text == "":
+		_auto = true
+		_show_panel(false)
 	if line.style == "timecard":
 		_timecard_label.text = line.text
 		_timecard.visible = true
 		_portrait.visible = false
+		_auto = line.hold > 0.0
+		if not _auto:
+			_hold = TIMECARD_HOLD
 	else:
 		_timecard.visible = false
-	if line.image != "":
+	if line.image == "none":
+		_hide_cg()
+	elif line.image == "black":
+		_stop(_cg_fade)
+		_cg.texture = GradientTexture2D.new()
+		_cg.texture.gradient = Gradient.new()
+		_cg.texture.gradient.colors = PackedColorArray([Color.BLACK, Color.BLACK])
+		_cg.modulate.a = 1.0
+		_cg.visible = true
+	elif line.image != "":
 		_show_cg(line.image)
+	if _cg.visible and _cg.texture is GradientTexture2D:
+		_portrait.visible = false   # 黑幕中只聽見聲音，不顯示立繪
+
+
+func _show_panel(on: bool) -> void:
+	$Box/Frame.visible = on
+	$Box/Accent.visible = on
+	_text_label.visible = on
 
 
 func _show_cg(path: String) -> void:
@@ -108,8 +166,9 @@ func _show_cg(path: String) -> void:
 	if not _cg.visible:
 		_cg.visible = true
 		_cg.modulate.a = 0.0
-		var tw := create_tween()
-		tw.tween_property(_cg, "modulate:a", 1.0, 0.5)   # 首張淡入（規格 B 層）
+		_stop(_cg_fade)
+		_cg_fade = create_tween()
+		_cg_fade.tween_property(_cg, "modulate:a", 1.0, 0.5)   # 首張淡入（規格 B 層）
 	else:
 		_cg.modulate.a = 1.0                              # 同過場換圖＝直接切
 
@@ -117,9 +176,10 @@ func _show_cg(path: String) -> void:
 func _hide_cg() -> void:
 	if not _cg.visible:
 		return
-	var tw := create_tween()
-	tw.tween_property(_cg, "modulate:a", 0.0, 0.3)
-	tw.tween_callback(func() -> void: _cg.visible = false)
+	_stop(_cg_fade)
+	_cg_fade = create_tween()
+	_cg_fade.tween_property(_cg, "modulate:a", 0.0, 0.3)
+	_cg_fade.tween_callback(func() -> void: _cg.visible = false)
 
 
 ## 依當前說話者顯示名切換半身立繪（NPC 對話與過場共用；比照 build_cq2.py setFace L1410-1421）。
