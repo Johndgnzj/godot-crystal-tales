@@ -13,20 +13,31 @@ extends CanvasLayer
 ## 對話推進在 GDevelop 版本來就吃「點畫面任一處」，故保留 _unhandled_input 事件式判斷。
 
 @onready var _box: Control = $Box
-@onready var _portrait: TextureRect = $Box/Portrait
+@onready var _portrait: Control = $Box/Portrait      # 左右兩個立繪位置的容器
 @onready var _speaker_label: Label = $Box/SpeakerLabel
 @onready var _text_label: Label = $Box/TextLabel
 # 事件演出（docs/design/事件演出規格.md）：全螢幕事件 CG（畫在對話框下）＋黑幕時間字卡（蓋住一切）
 @onready var _cg: TextureRect = $Box/Cg
 @onready var _timecard: ColorRect = $Box/Timecard
 @onready var _timecard_label: Label = $Box/Timecard/TimecardLabel
+@onready var _slots: Array[TextureRect] = [$Box/Portrait/Left, $Box/Portrait/Right]
+var _who: Array[String] = ["", ""]   # 左右各站著誰（立繪 id）
+var _spoke: Array[int] = [0, 0]      # 各自最後一次開口的順序
+var _turn := 0
+var _side := {}                      # 這段對話中每個人固定站的邊，換人時不左右跳
+var _live: LivingPortrait            # 正在說話的會動立繪
+var _lives := {}                     # 這個場景用過的會動立繪，換回同一人時不重建
 
-# 立繪幾何（換算自 build_cq2.py setFace L1417-1420，座標系與 GDevelop 相同＝1280x720）：
-# 目標高 380；等比換寬，過寬（拖擺長袍等）限 470；貼近左緣 x=14；底邊固定在 y=540（對話框上緣附近）。
-const PORTRAIT_H := 380.0
+# 立繪幾何（1280x720）：與屋內立繪同大（畫面高×0.82），左右各一個位置、下半身在對話框後面。
+# 有事件 CG 時縮小、擱在對話框上緣，免得蓋住 CG。
+const PORTRAIT_H := 590.0
+const PORTRAIT_CG_H := 380.0
 const PORTRAIT_MAX_W := 470.0
-const PORTRAIT_X := 14.0
-const PORTRAIT_BASELINE_Y := 540.0
+const PORTRAIT_X := 14.0            # 離左右邊緣的距離
+const PORTRAIT_DIM := Color(0.5, 0.5, 0.56)
+const PORTRAIT_BASELINE_Y := 720.0
+const PORTRAIT_BOX_Y := 540.0
+const PORTRAIT_BUST := ["goblin_chief"]   # 只有半身圖，沒有下半身
 
 
 func _ready() -> void:
@@ -61,10 +72,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_started(_npc_id: String, _entry: DialogueEntry) -> void:
+	_clear_portraits()
 	_box.visible = true
 
 
 func _on_cutscene_started(_cut_id: String) -> void:
+	_clear_portraits()
 	_box.visible = true
 	_speaker_label.visible = false  # 過場旁白（speaker==""）常見，line_changed 會再依內容切回顯示
 	_timecard.visible = false
@@ -76,6 +89,7 @@ func _on_line_changed(speaker: String, text: String) -> void:
 	_speaker_label.text = speaker
 	_text_label.text = text
 	_set_portrait(speaker)
+	if _live: _live.talk(text)
 	_apply_cutscene_visual()
 
 
@@ -122,43 +136,85 @@ func _hide_cg() -> void:
 	tw.tween_callback(func() -> void: _cg.visible = false)
 
 
-## 依當前說話者顯示名切換半身立繪（NPC 對話與過場共用；比照 build_cq2.py setFace L1410-1421）。
-## 對照走 PortraitMap（顯示名→立繪 id）；查不到（旁白/無立繪角色）或素材缺檔一律隱藏，不擋對話。
+## 立繪站位（2027-01-01 John：「一左一右，如果有第三人那也是一樣一左一右，讓有對白的人保留出現」）：
+## 路德在左、對方在右；開過口的人留在畫面上，沒在說話的變暗；第三人開口時換掉最久沒說話的那位，
+## 同一段對話裡每個人固定站同一邊。
+## 對照走 PortraitMap（顯示名→立繪 id）；旁白、沒有立繪的人說話時兩邊都變暗。
 func _set_portrait(speaker: String) -> void:
-	# 立繪＋選單式室內：室內已有右下角的大型主人立繪（interior.gd），對話框不再重複顯示小頭像
+	_live = null
+	# 立繪＋選單式室內：室內已有右下角的大型主人立繪（interior.gd），對話框不再重複顯示
 	# （對應 build_cq2.py setFace L1414：intMode==="menu" 時 hide DlgArt）。
 	var interior := get_tree().get_first_node_in_group("cq_interior")
 	if interior != null and interior.has_method("is_open") and interior.is_open():
 		_portrait.visible = false
 		return
 	var pid := PortraitMap.portrait_id(speaker)
-	if pid == "":
-		_portrait.visible = false
-		return
-	var path := "res://assets/ui/portrait_%s.png" % pid
-	if not ResourceLoader.exists(path):
-		push_warning("dialogue_box: 找不到立繪 %s（speaker=%s），改為不顯示" % [path, speaker])
-		_portrait.visible = false
-		return
-	var tex := load(path) as Texture2D
-	if tex == null:
-		push_warning("dialogue_box: 立繪載入失敗 %s（speaker=%s），改為不顯示" % [path, speaker])
-		_portrait.visible = false
-		return
-	# 等比換算尺寸（see build_cq2.py L1417-1420）：先以高 380 算寬，過寬則改以寬 470 回算高。
-	var native := tex.get_size()
-	var h := PORTRAIT_H
-	var w := PORTRAIT_H
-	if native.y > 0.0:
-		var nr: float = native.x / native.y
-		w = round(h * nr)
-		if w > PORTRAIT_MAX_W:
-			w = PORTRAIT_MAX_W
-			h = round(w / nr)
-	_portrait.texture = tex
-	_portrait.size = Vector2(w, h)
-	_portrait.position = Vector2(PORTRAIT_X, PORTRAIT_BASELINE_Y - h)  # 底邊對齊 y=540
-	_portrait.visible = true
+	var line := DialogueSystem.current_cutscene_line()
+	var cg: bool = line != null and (line.image.begins_with("res://") or (line.image == "" and _cg.visible))
+	# 旁白配事件 CG、無聲停頓時讓出畫面
+	_portrait.visible = pid != "" or not (cg or (line != null and line.text == ""))
+	var now := -1
+	if pid != "":
+		now = _slot_for(pid)
+		_turn += 1
+		_spoke[now] = _turn
+		if _who[now] != pid: _enter(now, pid)
+		_live = _lives[pid]
+	for i in 2:
+		_slots[i].visible = _who[i] != "" and (i == now or not cg)   # CG 上只留說話的人
+		if _slots[i].visible:
+			_place(i, cg)
+			create_tween().tween_property(_slots[i], "modulate", Color.WHITE if i == now else PORTRAIT_DIM, 0.15)
+
+
+func _slot_for(pid: String) -> int:
+	if not _side.has(pid):
+		var side := 0 if pid == "ludo" else 1
+		if _who[side] != "":
+			side = 1 - side if _who[1 - side] == "" or _spoke[1 - side] < _spoke[side] else side
+		_side[pid] = side
+	return _side[pid]
+
+
+func _enter(i: int, pid: String) -> void:
+	_leave(i)
+	_who[i] = pid
+	if not _lives.has(pid): _lives[pid] = LivingPortrait.make(pid)
+	if _lives[pid]: _slots[i].add_child(_lives[pid])
+	else: _slots[i].texture = load("res://assets/ui/portrait_%s.png" % pid)
+	_slots[i].modulate = Color(PORTRAIT_DIM, 0.0)
+
+
+func _leave(i: int) -> void:
+	if _who[i] != "" and _lives[_who[i]]: _slots[i].remove_child(_lives[_who[i]])
+	_who[i] = ""
+	_slots[i].texture = null
+	_slots[i].visible = false
+
+
+func _clear_portraits() -> void:
+	_live = null
+	_side.clear()
+	for i in 2: _leave(i)
+
+
+func _exit_tree() -> void:
+	for p in _lives.values():
+		if p and p.get_parent() == null: p.queue_free()
+
+
+func _place(i: int, cg: bool) -> void:
+	var tex := _slots[i].texture
+	var ratio := 0.75 if tex == null else tex.get_size().aspect()   # 分層立繪都是 3:4
+	var h := minf(PORTRAIT_CG_H if cg else PORTRAIT_H, PORTRAIT_MAX_W / ratio)
+	var w := h * ratio
+	_slots[i].size = Vector2(w, h)
+	# 半身圖擱在對話框上緣，免得臉被遮住；再往內移到框的範圍內，不露出底邊
+	var bust: bool = _who[i] in PORTRAIT_BUST
+	var x := 62.0 if bust else PORTRAIT_X
+	_slots[i].position = Vector2(x if i == 0 else _portrait.size.x - x - w, \
+			(PORTRAIT_BOX_Y if cg or bust else PORTRAIT_BASELINE_Y) - h)
+	if tex == null: _lives[_who[i]].size = _slots[i].size
 
 
 func _on_ended(_npc_id: String) -> void:
