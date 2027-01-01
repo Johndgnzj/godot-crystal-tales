@@ -133,9 +133,9 @@ class Char:
         for k,p in brows.items(): s.feature("brow_"+k,eyes,p,bald)
         o,c=(eyes,shut); m=poly(mouth,1.5)
         s.put("mouth_open",o,matte(o,bald,8,26)*m); s.put("mouth_shut",c,matte(c,bald,8,26)*m); s.col=old; return hair
-    def stack(s,layers,base=None,n=30):
+    def stack(s,layers,base=None,n=30,over=None):
         """layers 由後到前：(層名, 範圍, 補畫圖或 None)。看得到的部分歸最上層，被上層蓋住的內側再補 n 像素。範圍可以畫得寬，只有最上層的邊要準。"""
-        base=s.col if base is None else base; up=np.zeros((H,W),np.float32)
+        base=s.col if base is None else base; up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
         for name,p,fill in reversed(layers):
             p=p if isinstance(p,np.ndarray) else poly(p,.8); p=p*s.A; vis=p*(1-up); core=(vis>.9)
             ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)))
