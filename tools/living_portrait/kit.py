@@ -143,10 +143,10 @@ class Char:
         up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
         for name,p,fill in reversed(layers):
             p=p if isinstance(p,np.ndarray) else poly(p,.8); p0=p; p=p*A; vis=p*(1-up); core=(vis>.9)
-            ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)))
+            ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)*shrink((s.A>.5).astype(np.float32),3)))
             if fill is None:
                 _,lb=cv2.distanceTransformWithLabels((~core).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); ys,xs=np.where(core); t=np.zeros((lb.max()+1,2),int); t[lb[ys,xs]]=np.stack([ys,xs],1); q=t[lb]; fl=cv2.GaussianBlur(base[q[...,0],q[...,1]],(0,0),1.2)
-            else: fl=fill
+            else: near=grow((vis>.5).astype(np.float32),2)>.5; ext*=np.maximum(key(fill),near); fl=np.where(near[...,None],base,fill)   # 交界 2 像素內用原圖，免得露出細線
             s.put(name,despill(np.where((vis>.9)[...,None],base,np.where((up>.02)[...,None],fl,base))),np.maximum(vis,ext)); up=np.maximum(up,p0)
     def hairs(s,parts,hair=None):
         """parts＝{層名: 範圍}；範圍互相重疊幾個像素，分開擺動時不會露縫。"""
