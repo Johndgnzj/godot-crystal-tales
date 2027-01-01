@@ -28,7 +28,7 @@ targets = PackedStringArray("Town/@gid!gotPotion", "Town/TriggerCommission")
 
 [sub_resource type="Resource" id="s4"]
 script = ExtResource("2")
-text = "跟上往鎮北走的亞倫"
+text = "到鎮北口，追上亞倫"
 hint = "別靠太近，也別跟丟了。他往北口走。"
 done_when = "ch1_step>=5"
 targets = PackedStringArray("Town/TriggerFollow")

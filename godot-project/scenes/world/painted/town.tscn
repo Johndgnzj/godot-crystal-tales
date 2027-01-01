@@ -147,12 +147,6 @@ npc_list = [{
 "x": 18,
 "y": 20
 }]
-lead_walk = {
-"actor": "alan",
-"glance": false,
-"path": PackedVector2Array(640, 1050, 758, 626, 758, 194),
-"when": ["ch1_step==4", "c_s2_commission>=1"]
-}
 door_list = [{
 "entry_pos": Vector2(384, 1150),
 "entry_radius": 16.0,

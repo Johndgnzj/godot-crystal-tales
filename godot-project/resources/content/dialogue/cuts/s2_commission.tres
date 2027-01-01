@@ -31,27 +31,34 @@ text = "（把委託書摺好塞進懷裡，掂了掂背上的繩索和火把）
 script = ExtResource("1_line")
 speaker = ""
 text = ""
-hold = 1.6
+hold = 0.7
 sfx = "story_footsteps.mp3"
-stage = PackedStringArray("alan walk 640 1050", "tina face alan")
+stage = PackedStringArray("alan walk 596 1060", "tina face alan")
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
-speaker = "緹娜"
-text = "……每次都這樣，連頭也不回。"
-stage = PackedStringArray("tina face alan")
+speaker = ""
+text = ""
+hold = 2.9
+stage = PackedStringArray("alan walk 590 740", "tina face 590 740", "player face 590 740")
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
+speaker = "緹娜"
+text = "……每次都這樣，連頭也不回。"
+stage = PackedStringArray("alan hide", "tina face 590 740")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
 speaker = "路德"
 text = "（手搭上父親的舊劍，躲在轉角）……跟上去。這次，我不會扯後腿。"
-stage = PackedStringArray("player face alan")
+stage = PackedStringArray("player face 590 740")
 
 [resource]
 script = ExtResource("2_cut")
 id = "s2_commission"
 once = "c_s2_commission"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8")])
 transfer = PackedStringArray()
 setstep = -1
 party = PackedStringArray()

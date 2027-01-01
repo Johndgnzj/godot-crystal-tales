@@ -46,7 +46,7 @@ func _run() -> void:
 	await _walk_to(_zone("TriggerFollow"))
 	_at("委託還沒出現，不會提早跟蹤", 4, "Town")
 	await _walk_to(_zone("TriggerCommission"))
-	_expect(gs.flag_get("c_s2_commission") == 1 and current_scene.is_led() and _cast("alan"), "亞倫接下委託，往北走")
+	_expect(gs.flag_get("c_s2_commission") == 1 and not current_scene.is_led() and not _cast("alan"), "亞倫接下委託，自己先走了")
 	await _walk_to(_zone("TriggerFollow"))
 	_at("偷跟亞倫", 5, "Town")
 	await _travel(["NMA"])

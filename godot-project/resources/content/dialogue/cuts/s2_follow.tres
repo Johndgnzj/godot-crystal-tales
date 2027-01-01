@@ -8,7 +8,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（亞倫大哥出鎮了……再不走，就跟丟了。）"
 hold = 0.5
-stage = PackedStringArray("alan at 758 262", "alan walk 758 120", "player face 753 120")
+stage = PackedStringArray("player face 753 120")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
