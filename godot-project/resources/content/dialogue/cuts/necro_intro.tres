@@ -3,32 +3,54 @@
 [ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_nec_l"]
 [ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_nec_e"]
 
-[sub_resource type="Resource" id="Resource_nec1"]
+[sub_resource type="Resource" id="L1"]
 script = ExtResource("1_nec_l")
 speaker = ""
-text = "（採礦場中央堆滿黑水晶。一個披兜帽的身影站在水晶前，骷髏像被無形的絲線牽引，緩緩轉過身來。）"
+text = ""
+hold = 3.5
+stage = PackedStringArray("necro face 640 200", "skeleton1 at 565 385", "skeleton2 at 715 385", "player walk 600 490")
 
-[sub_resource type="Resource" id="Resource_nec2"]
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_nec_l")
+speaker = ""
+text = ""
+hold = 0.9
+stage = PackedStringArray("player face necro", "necro face 900 384")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_nec_l")
+speaker = "瑪琳"
+text = "（壓低聲音）哥……那個人後面，全是骷髏。"
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_nec_l")
+speaker = ""
+text = ""
+hold = 1.1
+stage = PackedStringArray("necro walk 650 418")
+
+[sub_resource type="Resource" id="L5"]
 script = ExtResource("1_nec_l")
 speaker = "死靈術士"
 text = "又有活人闖進來……走吧。我還用得到這些水晶，不想把時間浪費在你們身上。"
+stage = PackedStringArray("necro face player")
 
-[sub_resource type="Resource" id="Resource_nec3"]
+[sub_resource type="Resource" id="L6"]
 script = ExtResource("1_nec_l")
 speaker = "路德"
 text = "（指著那些戴礦工帽的骷髏）這些礦工——是你把他們變成這樣的嗎！他們有家人在等！"
 
-[sub_resource type="Resource" id="Resource_nec4"]
+[sub_resource type="Resource" id="L7"]
 script = ExtResource("1_nec_l")
 speaker = "死靈術士"
-text = "（沉默片刻，聲音裡沒有得意，只有疲憊）家人再怎麼等，死人也不會回來。我沒打算傷害任何人——我只需要知道，這些水晶到底能做到什麼。"
+text = "（沉默片刻，聲音裡沒有得意，只有疲憊）家人再怎麼等，死人也不會回來。……所以，要趕在那之前。這些水晶到底能做到什麼，我非知道不可。"
 
-[sub_resource type="Resource" id="Resource_nec5"]
+[sub_resource type="Resource" id="L8"]
 script = ExtResource("1_nec_l")
 speaker = "路德"
 text = "所以別人的命，就可以拿來試嗎！"
 
-[sub_resource type="Resource" id="Resource_nec6"]
+[sub_resource type="Resource" id="L9"]
 script = ExtResource("1_nec_l")
 speaker = "死靈術士"
 text = "（第一次抬頭。兜帽下，一雙凹陷的眼睛）……你什麼都不懂。"
@@ -38,7 +60,7 @@ script = ExtResource("2_nec_e")
 id = "necro_intro"
 bgm = "bgm_nm_conversation.mp3"
 once = "c_necro_intro"
-lines = Array[ExtResource("1_nec_l")]([SubResource("Resource_nec1"), SubResource("Resource_nec2"), SubResource("Resource_nec3"), SubResource("Resource_nec4"), SubResource("Resource_nec5"), SubResource("Resource_nec6")])
+lines = Array[ExtResource("1_nec_l")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9")])
 battle = "necro"
 transfer = PackedStringArray()
 party = PackedStringArray()

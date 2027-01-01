@@ -23,7 +23,7 @@ done = "gotSword"
 [sub_resource type="Resource" id="Resource_talk"]
 script = ExtResource("1_x51ct")
 speaker = "漢克"
-lines = PackedStringArray("冒險者？哼，那可不是鬧著玩的。", "……你亞倫大哥那麼強的人都能出事。別走我們的老路。")
+lines = PackedStringArray("冒險者？哼，那可不是鬧著玩的。", "……柴劈完了沒？先把眼前的事做好。")
 cmd = "talk"
 
 [resource]

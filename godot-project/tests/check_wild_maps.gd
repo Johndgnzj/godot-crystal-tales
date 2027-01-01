@@ -16,7 +16,7 @@ func _run() -> void:
 	load("res://scripts/game_flow.gd").new_game()
 	var ids := OS.get_cmdline_user_args()
 	if ids.is_empty():
-		for f in DirAccess.get_files_at("res://scenes/world/hd2d_trial/maps"): ids.append(f.get_basename())
+		for f in DirAccess.get_files_at("res://scenes/world/hd2d_trial/maps"): if f not in ["HOME.json", "LOFT.json"]: ids.append(f.get_basename())   # 室內，沒有野外地形
 	for id in ids: await _check(id)
 	print("=== WILD_MAPS %s ===" % ("OK" if _fail == 0 else "FAIL（%d）" % _fail))
 	quit(0 if _fail == 0 else 1)

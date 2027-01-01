@@ -23,7 +23,7 @@ done = "gotRing"
 [sub_resource type="Resource" id="Resource_talk"]
 script = ExtResource("1_b7qdl")
 speaker = "瑪莎"
-lines = PackedStringArray("你這孩子……別讓你哥擔心了。")
+lines = PackedStringArray("你這孩子……別老讓你妹妹追著你跑。")
 cmd = "talk"
 
 [resource]

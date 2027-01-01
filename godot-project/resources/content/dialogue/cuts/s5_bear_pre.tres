@@ -6,24 +6,32 @@
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（老樹上的蜂巢，像一盞暗紅色的燈籠。路德剛把蜂蜜裝進罐子——樹叢傳來熟悉的低吼。）"
+text = ""
+hold = 1.5
+sfx = "story_bear_roar.mp3"
+stage = PackedStringArray("player face bear")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（那頭熊走出陰影。眼邊的舊傷還在，前肢多了一道亞倫留下的劍痕。早就痊癒的肩膀，在這一刻重新疼了起來。）"
+speaker = "路德"
+text = "（蜂蜜到手了。……這個聲音，我記得。）"
 
 [sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（前腳那道劍痕……是亞倫大哥留下的。肩膀早就好了，怎麼又痛起來了。）"
+
+[sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（壓低聲音）可以放下蜂蜜，慢慢退。"
 
-[sub_resource type="Resource" id="L4"]
+[sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "不。（拔劍，這次沒有往前衝）妳看左邊。我把牠引開——牠抬掌的時候，攻擊前腳。別追，牠退就讓牠退。"
 
-[sub_resource type="Resource" id="L5"]
+[sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（抽出武器）好。這次，我在。"
@@ -32,7 +40,7 @@ text = "（抽出武器）好。這次，我在。"
 script = ExtResource("2_entry")
 id = "s5_bear_pre"
 once = "c_s5_bear"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6")])
 battle = "bear_rematch"
 transfer = PackedStringArray()
 party = PackedStringArray()

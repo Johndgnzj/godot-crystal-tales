@@ -1,23 +1,37 @@
-[gd_resource type="Resource" script_class="QuestDef" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="QuestDef" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
 
 [sub_resource type="Resource" id="s1"]
 script = ExtResource("2")
+text = "去鎮北口找礦山守衛攀談"
+hint = "老葛雷說，他就好一口酒。"
+done_when = "ask_warden>=1"
+targets = PackedStringArray("Town/@warden")
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("2")
+text = "問問道具店的吉德有什麼好酒"
+hint = "進道具店選「交談」。"
+done_when = "ask_gid>=1"
+targets = PackedStringArray("Town/@gid")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
 text = "到東之森深處的老樹採「烈火蜂蜜」"
 hint = "老樹在森林最深處。先備好藥水，樹旁有老對手。"
 done_when = "got_honey>=1"
 targets = PackedStringArray("EFI")
 
-[sub_resource type="Resource" id="s2"]
+[sub_resource type="Resource" id="s4"]
 script = ExtResource("2")
 text = "把蜂蜜交給道具店的吉德"
 hint = "進道具店選「交談」。"
 done_when = "honey_wine>=1"
 targets = PackedStringArray("Town/@gid")
 
-[sub_resource type="Resource" id="s3"]
+[sub_resource type="Resource" id="s5"]
 script = ExtResource("2")
 text = "把蜂蜜酒送給礦山守衛"
 hint = "守衛站在鎮北口。"
@@ -32,4 +46,4 @@ kind = "main"
 summary = "礦山的守衛不肯放行，不過他就好一口酒。"
 start_when = "ch1_step>=10"
 done_when = "ch1_step>=12"
-steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5")])

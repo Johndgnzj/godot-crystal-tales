@@ -53,6 +53,7 @@ signal walk_finished
 ## 自動移動目標；null＝非自動移動狀態（吃玩家輸入）。由 walk_to() 設定。
 var _walk_target: Variant = null
 var _walk_time: float = 0.0
+var _walk_speed: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -78,9 +79,22 @@ func _physics_process(delta: float) -> void:
 
 
 ## 開始腳本化自動移動：走向 target；抵達（或 5s 逾時保底，避免路徑受阻軟鎖）emit walk_finished。
-func walk_to(target: Vector2) -> void:
+## speed：px/s，0＝一般走路速度。
+func walk_to(target: Vector2, speed := 0.0) -> void:
 	_walk_target = target
+	_walk_speed = speed if speed > 0.0 else max_speed
 	_walk_time = 0.0
+
+
+## 立刻走完（過場被快速跳過時）。
+func finish_walk() -> void:
+	if _walk_target == null:
+		return
+	global_position = _walk_target
+	_walk_target = null
+	velocity = Vector2.ZERO
+	is_moving = false
+	walk_finished.emit()
 
 
 func _process_walk(delta: float) -> void:
@@ -94,7 +108,7 @@ func _process_walk(delta: float) -> void:
 		walk_finished.emit()
 		return
 	var dir: Vector2 = to_target.normalized()
-	velocity = velocity.move_toward(dir * max_speed, acceleration * delta)
+	velocity = velocity.move_toward(dir * _walk_speed, acceleration * delta)
 	move_and_slide()
 	is_moving = velocity.length() > 1.0
 	facing = _direction_to_facing(dir)

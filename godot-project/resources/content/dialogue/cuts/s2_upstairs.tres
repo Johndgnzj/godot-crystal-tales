@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.3
+stage = PackedStringArray("marin walk 292 157", "player face marin")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "（壓低聲音）哥。爸講話就是那樣，你別往心裡去。"
+stage = PackedStringArray("marin face player")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "你沒回來的時候，他在門口站了一個下午。"
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "……一個下午？"
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "下次真的要去，至少叫上我。你一個人，我才不放心。"
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.4
+sfx = "story_footsteps.mp3"
+stage = PackedStringArray("player face 340 40")
+
+[resource]
+script = ExtResource("2_cut")
+id = "s2_upstairs"
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6")])
+transfer = PackedStringArray("Loft", "start")
+setstep = -1
+party = PackedStringArray()

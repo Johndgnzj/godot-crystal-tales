@@ -19,6 +19,7 @@ var anim: AnimationPlayer
 var yaw := 0.0
 var clock := 0.0
 var state := "Idle"
+var card: MeshInstance3D          ## 畫角色的那張圖
 
 
 func setup(who: String) -> void:
@@ -44,6 +45,7 @@ func setup(who: String) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.position = Vector3(0, (cell.y / 2.0 - fit[0]) * px * stretch + fit[1] * tan(PITCH), fit[1])
 	add_child(mi)
+	card = mi
 	pose(Vector2.ZERO, 0.0)
 
 
@@ -58,6 +60,14 @@ func stroll(to: Vector3, look: Variant, delta: float) -> void:
 	position = to
 	if look != null: yaw = lerp_angle(yaw, atan2(look.x - to.x, look.z - to.z), 1.0 - exp(-12.0 * delta))
 	pose(v if v.length() > .0005 else Vector2.ZERO, delta, .7)
+
+
+## 倒在地上：整張圖側放、貼近地面。
+func lie() -> void:
+	if card.rotation.z != 0.0: return
+	card.rotation.z = PI / 2
+	card.position.y = .55
+	model.hide()
 
 
 ## v：這一格的移動方向；零向量＝站著，保持原本面向。pace：走路動畫的速度。

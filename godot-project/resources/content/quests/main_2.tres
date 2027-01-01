@@ -5,32 +5,31 @@
 
 [sub_resource type="Resource" id="s1"]
 script = ExtResource("2")
-text = "和爸爸漢克說說話"
-hint = "漢克就在路德家附近。"
-done_when = "gotSword==1"
-optional = true
-targets = PackedStringArray("Town/@hank")
+text = "和媽媽瑪莎說說話"
+hint = "她還拿著藥布，在等你開口。"
+done_when = "gotRing>=1"
+targets = PackedStringArray("Home/@martha", "Town/@martha")
 
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("2")
-text = "和媽媽瑪莎說說話"
-hint = "瑪莎就在路德家附近。"
-done_when = "gotRing==1"
-optional = true
-targets = PackedStringArray("Town/@martha")
+text = "上樓休息"
+hint = "樓梯在屋子右邊。"
+done_when = "c_s2_morning>=1"
+targets = PackedStringArray("Home/TriggerBed")
 
 [sub_resource type="Resource" id="s3"]
 script = ExtResource("2")
-text = "去吉德的道具店看看"
-hint = "新客有見面禮。"
-done_when = "gotPotion==1"
-optional = true
-targets = PackedStringArray("Town/@gid")
+text = "做好出發準備，再去公會看看"
+hint = "道具店的吉德有新客見面禮。拿到的裝備要在「角色→裝備」換上。準備好了，就到鎮南的公會打聽亞倫的消息。"
+done_when = "c_s2_commission>=1"
+count_key = "gotSword,gotRing,gotPotion"
+need = 3
+targets = PackedStringArray("Town/@gid!gotPotion", "Town/TriggerCommission")
 
 [sub_resource type="Resource" id="s4"]
 script = ExtResource("2")
-text = "跟上往鎮北走的亞倫"
-hint = "準備好了就往鎮北走。拿到的裝備要先在「角色→裝備」換上。"
+text = "到鎮北口，追上亞倫"
+hint = "別靠太近，也別跟丟了。他往北口走。"
 done_when = "ch1_step>=5"
 targets = PackedStringArray("Town/TriggerFollow")
 

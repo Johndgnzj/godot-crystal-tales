@@ -1,0 +1,104 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world/world_scene.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/trigger_zone.gd" id="2_trig"]
+[ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="3_player"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/home_3d.gd" id="view3d"]
+
+[sub_resource type="RectangleShape2D" id="bed"]
+size = Vector2(52, 30)
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(22, 14)
+
+[node name="Home" type="Node2D"]
+script = ExtResource("1_world")
+scene_id = "Home"
+map_w = 12
+map_h = 8
+spawns = {
+"start": Vector2(203, 152)
+}
+bgm = "bgm_home.mp3"
+cut_on_enter = [{
+"cut": "s2_home",
+"step": 3
+}]
+npc_list = [{
+"face": "Down",
+"id": "hank",
+"pos": Vector2(266, 157),
+"shadow_width": 27,
+"sprite": "hank",
+"still": true,
+"when": "ch1_step==3",
+"x": 0,
+"y": 0
+}, {
+"face": "Down",
+"id": "martha",
+"pos": Vector2(242, 144),
+"shadow_width": 27,
+"sprite": "martha",
+"still": true,
+"when": "",
+"x": 0,
+"y": 0
+}, {
+"face": "Down",
+"id": "marin",
+"pos": Vector2(160, 154),
+"shadow_width": 27,
+"sprite": "marin",
+"still": true,
+"when": "",
+"x": 0,
+"y": 0
+}]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+
+[node name="CollisionPaint" type="TileMapLayer" parent="."]
+visible = false
+
+[node name="CollisionDetail" type="TileMapLayer" parent="."]
+visible = false
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="TriggerBed" type="Area2D" parent="Zones"]
+position = Vector2(331, 155)
+script = ExtResource("2_trig")
+when = "gotRing>=1"
+cut_id = "s2_upstairs"
+cut_once_flag = "c_s2_night"
+has_step = true
+step = 4
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerBed"]
+shape = SubResource("bed")
+
+[node name="TriggerBedEarly" type="Area2D" parent="Zones"]
+position = Vector2(331, 155)
+script = ExtResource("2_trig")
+when = "gotRing==0"
+msg = "媽還拿著藥布看著這邊……先和她說句話吧。"
+
+[node name="Shape" type="CollisionShape2D" parent="Zones/TriggerBedEarly"]
+shape = SubResource("bed")
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="YSort" groups=["player"]]
+position = Vector2(203, 152)
+script = ExtResource("3_player")
+
+[node name="Shape" type="CollisionShape2D" parent="YSort/Player"]
+position = Vector2(0, -1)
+shape = SubResource("foot")
+
+[node name="Camera2D" type="Camera2D" parent="YSort/Player"]
