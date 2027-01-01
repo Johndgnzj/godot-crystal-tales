@@ -6,40 +6,84 @@
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（死靈術士踉蹌後退，肩膀撞上水晶堆。清脆的碎裂聲——一枚黑水晶滾進術式中央，黑光瞬間淹沒整座採礦場。）"
-image = "res://assets/cg/cg_s6_curse.png"
+text = ""
+hold = 0.9
+stage = PackedStringArray("necro at 640 418", "necro face player", "player face necro", "marin at 530 510", "marin face necro", "skeleton1 at 565 385", "skeleton2 at 715 385")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
-speaker = "路德"
-text = "（胸口的記號驟然發燙，淡綠的光在他面前撐開一層薄薄的屏障）唔——這光、是……？"
+speaker = ""
+text = ""
+hold = 1.0
+sfx = "hit_blunt.mp3"
+stage = PackedStringArray("necro slide 640 368")
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（瑪琳沒有那層光。她只來得及叫一聲，就被黑色的波紋正面掃中，癱軟倒下。右手腕浮出一圈淡黑的紋路，像細小的根鬚在皮膚下蔓延。）"
+text = ""
+image = "black"
+hold = 1.9
+sfx = "story_crystal_shatter.mp3"
+bgm = "stop"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "瑪琳！瑪琳！——（猛然抬頭）你知道這是什麼對吧？救她！"
+text = "（胸口的記號驟然發燙，淡綠的光在他面前撐開一層薄薄的屏障）唔——這光、是……？"
+image = "res://assets/cg/cg_s6_curse.png"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
-speaker = "死靈術士"
-text = "（看見咒印的瞬間，準備反擊的手停住了）……我，無能為力。（望向路德胸前未熄的綠光）你有『加護』，她沒有。現在——她跟我一樣了。"
+speaker = ""
+text = ""
+image = "none"
+hold = 1.5
+stage = PackedStringArray("marin lie", "player face marin")
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
-speaker = "死靈術士"
-text = "在找到答案之前，我不會停手。等你走到我這一步，就會懂了。（退入黑暗。骷髏一具接一具癱倒。）"
+speaker = "路德"
+text = "瑪琳！！……妳的手腕……這黑色的是什麼？"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "（抱起瑪琳。採礦場另一端裂開一條向下的黑暗礦道，冷風從地底吹上來）……亞倫大哥的下落、救瑪琳的方法——答案都在下面、都在那個男人身上。我一定會查清楚。"
+text = "瑪琳！瑪琳！——（猛然抬頭）你知道這是什麼對吧？救她！"
+stage = PackedStringArray("player face necro")
 
 [sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "死靈術士"
+text = "（看見咒印的瞬間，準備反擊的手停住了）……我，無能為力。（望向路德胸前未熄的綠光）你有『加護』，她沒有。現在——她跟我一樣了。"
+bgm = "resume"
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "死靈術士"
+text = "在找到答案之前，我不會停手。等你走到我這一步，就會懂了。（退入黑暗。骷髏一具接一具癱倒。）"
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 0.7
+stage = PackedStringArray("necro walk 760 345", "skeleton1 lie")
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 0.9
+stage = PackedStringArray("skeleton2 lie")
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（抱起瑪琳。採礦場另一端裂開一條向下的黑暗礦道，冷風從地底吹上來）……亞倫大哥的下落、救瑪琳的方法——答案都在下面、都在那個男人身上。我一定會查清楚。"
+stage = PackedStringArray("necro hide", "player walk 560 505")
+
+[sub_resource type="Resource" id="L13"]
 script = ExtResource("1_line")
 speaker = ""
 text = "——當晚，芳蕾鎮。"
@@ -50,7 +94,7 @@ script = ExtResource("2_entry")
 id = "s6_curse"
 bgm = "bgm_nm_conversation.mp3"
 once = "c_s6_curse"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13")])
 transfer = PackedStringArray("Town", "home")
 setstep = 13
 party = PackedStringArray()

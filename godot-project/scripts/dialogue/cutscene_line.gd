@@ -11,7 +11,8 @@ extends Resource
 ##   - image：res:// 事件 CG 路徑。非空＝這一行起顯示／切換全螢幕 CG；空＝沿用當前狀態；
 ##     過場結束由 dialogue_box 自動收掉。
 ##   - style：""＝一般對話框；"timecard"＝黑幕置中字卡（時間跳躍／章名卡，蓋住對話框）；
-##     "scene"＝不放立繪，讓畫面自己演（例：s2_night）。
+##     "scene"＝不放立繪，讓畫面自己演（例：s2_night）；
+##     "dawn"＝CG 在 hold 秒數內由夜色轉成晨光（v3.6，例：s6_report）。
 ##     image 另有兩個保留字："black"＝整個畫面轉暗（對話框照常）；"none"＝收掉 CG 或黑幕，露出場景。
 ##
 ## v3.5（2027-01-01）演出節奏欄位：

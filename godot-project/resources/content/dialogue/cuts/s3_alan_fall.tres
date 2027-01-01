@@ -6,40 +6,75 @@
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（亞倫的劍壓不住那東西。他一次次把路德推到身後，直到單膝跪地，以劍撐住身體。）"
+text = ""
+hold = 0.8
+stage = PackedStringArray("view dim 0", "player at 235 668", "ludo at 235 668", "alan at 300 655", "demon at 430 640", "alan face demon", "ludo face demon")
 
 [sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 0.8
+sfx = "hit_heavy_sword.mp3"
+stage = PackedStringArray("alan walk 350 650")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.5
+sfx = "hit_heavy_blunt.mp3"
+stage = PackedStringArray("alan slide 285 655", "demon walk 385 645")
+
+[sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "——還愣著幹嘛！跑！"
 image = "res://assets/cg/cg_s3_alan_fall.png"
 
-[sub_resource type="Resource" id="L3"]
+[sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "我不能丟下你——！"
 
-[sub_resource type="Resource" id="L4"]
+[sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "你留在這裡，只會讓我多救一個人！"
 
-[sub_resource type="Resource" id="L5"]
+[sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "（難得認真地笑了一下）回鎮上，把這裡的事回報公會。這是大哥給你的最後一個委託——完成它。"
 
-[sub_resource type="Resource" id="L6"]
-script = ExtResource("1_line")
-speaker = ""
-text = "（路德被用力推進側道，跌倒，又爬起來。身後金鐵交擊、岩石崩裂，然後一聲更深的轟響——整條坑道都震了一下。之後，什麼都聽不見了。）"
-
-[sub_resource type="Resource" id="L7"]
-script = ExtResource("1_line")
-speaker = ""
-text = "（他沒有回頭。）"
-
 [sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+image = "black"
+hold = 1.3
+sfx = "story_sword_rescue.mp3"
+bgm = "stop"
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 4.0
+sfx = "story_mine_collapse.mp3"
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 2.0
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（……不能回頭。亞倫大哥說，不能回頭。）"
+
+[sub_resource type="Resource" id="L12"]
 script = ExtResource("1_line")
 speaker = ""
 text = "——三天後，芳蕾鎮。"
@@ -49,7 +84,7 @@ style = "timecard"
 script = ExtResource("2_entry")
 id = "s3_alan_fall"
 once = "c_s3_alan_fall"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12")])
 transfer = PackedStringArray("Town", "fromMine")
 setstep = 7
 party = PackedStringArray("ludo")

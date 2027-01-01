@@ -38,6 +38,7 @@ const PORTRAIT_DIM := Color(0.5, 0.5, 0.56)
 const PORTRAIT_BASELINE_Y := 720.0
 const PORTRAIT_BOX_Y := 540.0
 const PORTRAIT_BUST := ["goblin_chief"]   # 只有半身圖，沒有下半身
+const DAWN := Color(1.55, 1.38, 1.12)
 const TIMECARD_HOLD := 1.8       ## 字卡沒指定 hold 時的最短停留
 
 var _hold := 0.0                 ## 還要幾秒才能按下一句
@@ -147,7 +148,7 @@ func _apply_cutscene_visual() -> void:
 			_hold = TIMECARD_HOLD
 	else:
 		_timecard.visible = false
-		if line.style == "scene":
+		if line.style in ["scene", "dawn"]:
 			_portrait.visible = false
 	if line.image == "none":
 		_hide_cg()
@@ -160,6 +161,10 @@ func _apply_cutscene_visual() -> void:
 		_cg.visible = true
 	elif line.image != "":
 		_show_cg(line.image)
+	if line.style == "dawn":            # 天亮：這一行的停留時間內，CG 由夜色慢慢轉成晨光
+		_stop(_cg_fade)
+		_cg_fade = create_tween()
+		_cg_fade.tween_property(_cg, "modulate", DAWN, line.hold)
 	if _cg.visible and _cg.texture is GradientTexture2D:
 		_portrait.visible = false   # 黑幕中只聽見聲音，不顯示立繪
 
@@ -181,12 +186,12 @@ func _show_cg(path: String) -> void:
 	_cg.texture = tex
 	if not _cg.visible:
 		_cg.visible = true
-		_cg.modulate.a = 0.0
+		_cg.modulate = Color(Color.WHITE, 0.0)
 		_stop(_cg_fade)
 		_cg_fade = create_tween()
 		_cg_fade.tween_property(_cg, "modulate:a", 1.0, 0.5)   # 首張淡入（規格 B 層）
 	else:
-		_cg.modulate.a = 1.0                              # 同過場換圖＝直接切
+		_cg.modulate = Color.WHITE                        # 同過場換圖＝直接切
 
 
 func _hide_cg() -> void:

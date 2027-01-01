@@ -265,7 +265,7 @@ func play_cutscene(cut_id: String) -> bool:
 
 
 ## 對應 __lose__ 特例（L1439/L1623）：戰敗時的固定旁白，不在 CUTS 表裡、沒有 once/battle/transfer，
-## 只有一句話。呼叫端（戰鬥結算，屬於 MOD-E）在戰敗時呼叫這個，不用自己組 CutsceneEntry。
+## 由希雅修女開口（2027-01-02 起不用旁白）。呼叫端（戰鬥結算，屬於 MOD-E）在戰敗時呼叫這個，不用自己組 CutsceneEntry。
 func play_defeat_narration() -> bool:
 	if is_busy():
 		_cut_queue.append("__lose__")
@@ -276,14 +276,16 @@ func play_defeat_narration() -> bool:
 
 func _start_defeat_narration() -> void:
 	var cut := CutsceneEntry.new()
-	var line := CutsceneLine.new()
-	line.text = "你們在芳蕾鎮教堂的祭壇前醒來……蓋婭女神接住了倒下的旅人。（隊伍已完全恢復）"
-	cut.lines.append(line)
+	cut.lines.assign([
+		CutsceneLine.from_dict({"speaker": "希雅修女", "text": "你們醒了？是蓋婭女神接住了你們。",
+			"stage": ["shea at 872 568", "shea face player", "player face shea"]}),
+		CutsceneLine.from_dict({"text": "（隊伍已完全恢復）"}),
+	])
 	_current_cut_id = ""
 	_current_cut = cut
 	_cut_idx = 0
 	cutscene_started.emit("")
-	cutscene_line_changed.emit("", cut.lines[0].text)
+	cutscene_line_changed.emit(cut.lines[0].speaker, cut.lines[0].text)
 
 
 func _drain_cut_queue() -> void:

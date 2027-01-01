@@ -373,8 +373,11 @@ const LEAD_RESUME := 95.0
 
 ## CutsceneLine.stage，一行一個動作。名字＝player、npc_list 的 id，或角色圖名（臨時上場）：
 ##   「alan at 585 660」放到該處　「alan walk 300 650」走過去　「alan face player」「alan face 300 650」面向
+##   「alan slide 300 650」被逼退、後退：移動但不轉身　「marin lie」倒在地上
+##   隊員、地圖上的事件魔物（NecroField 等）點名後由過場接手，位置從「at」或原處開始；
+##   沒有 3D 角色圖的魔物用戰鬥圖上場，同種多隻在名字後加數字：「skeleton1 at 560 350」
 ##   「alan hide」離場　「player walk 300 650 60」路德可以指定走路速度（px/s）
-##   「view 鏡位 秒數」換鏡頭（3D 場景要有 view()，例：loft_3d.gd 的 SHOTS）
+##   「view 鏡位 秒數」換鏡頭或光線（各 3D 場景的 view()，例：loft_3d.gd 的 SHOTS、map_3d.gd 的 dim）
 func _on_cut_line(_speaker: String, _text: String) -> void:
 	var line := DialogueSystem.current_cutscene_line()
 	if line == null:
@@ -405,9 +408,13 @@ func _run_stage(cmd: String) -> void:
 			a["goal"] = null
 			if a.has("stroll"):
 				a["stroll"].halt(to)
-		"walk":
+		"walk", "slide":
 			a["goal"] = to
-			a["look"] = null
+			a["slide"] = w[1] == "slide"
+			if not a["slide"]:
+				a["look"] = null
+		"lie":
+			a["lie"] = true
 		"face":
 			a["look"] = to
 		"hide":
@@ -426,6 +433,10 @@ func _actor(who: String) -> Dictionary:
 		var node := Node2D.new()
 		$YSort.add_child(node)
 		actors[who] = {"id": who, "node": node, "goal": null, "look": null}
+		var field := find_child(who.to_pascal_case() + "Field", true, false) as Sprite2D
+		if field != null and field.visible:
+			node.position = field.global_position
+			field.visible = false
 	return actors[who]
 
 

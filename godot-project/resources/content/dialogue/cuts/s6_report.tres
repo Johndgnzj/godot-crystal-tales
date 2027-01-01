@@ -5,46 +5,49 @@
 
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（路德揹著瑪琳回到芳蕾鎮。希雅修女的祈禱壓住了咒印邊緣——但無法讓它消失。）"
+speaker = "希雅修女"
+text = "還很淺，暫時不會擴散。可是這不是普通的傷——我壓得住它，卻沒辦法讓它消失。（看向路德）……你身上女神的記號，比上次更亮了。"
+stage = PackedStringArray("view night", "marin hide", "player at 583 943", "shea at 668 952", "shea face player", "player face shea")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
-speaker = "希雅修女"
-text = "還很淺，暫時不會擴散。可是這不是普通的傷——我壓得住它，卻沒辦法讓它消失。（看向路德）……你身上女神的記號，比上次更亮了。"
+speaker = "路德"
+text = "（那道光保護了我……為什麼沒有保護瑪琳。）"
+stage = PackedStringArray("player face 583 1100")
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（路德沒有感到驕傲。那道光保護了他，卻沒有保護站在身旁的妹妹。）"
+speaker = "緹娜"
+text = "（聽完回報，神色凝重）礦工、黑水晶、還有那個術士……這已經超出芳蕾鎮分處能處理的範圍。我會把所有內容送往休斯城總部——這次，不能只等一封沒有回音的支援請求。"
+stage = PackedStringArray("tina at 540 945", "tina face player", "player face tina", "shea face tina")
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
-speaker = "緹娜"
-text = "（聽完回報，神色凝重）礦工、黑水晶、還有那個術士……這已經超出芳蕾鎮分處能處理的範圍。我會把所有內容送往休斯城總部——這次，不能只等一封沒有回音的支援請求。"
+speaker = "路德"
+text = "（邊寫邊念）找到亞倫大哥。解開瑪琳的咒印。查清黑水晶。"
+image = "res://assets/cg/cg_s6_report.png"
+style = "scene"
+hold = 0.8
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（當晚，路德在瑪琳床邊寫下三件事：找到亞倫。解開瑪琳的咒印。查清黑水晶。他把紙折好，收進父親舊劍的劍鞘內側。）"
-image = "res://assets/cg/cg_s6_report.png"
+text = ""
+style = "dawn"
+hold = 4.5
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（這一次，他沒有說自己要成為勇者。他只在妹妹床邊坐到天亮，等她睜開眼睛。）"
-
-[sub_resource type="Resource" id="L7"]
-script = ExtResource("1_line")
-speaker = ""
 text = "第一章　「被汙染的真相」\n——完——"
 style = "timecard"
+stage = PackedStringArray("view day")
 
 [resource]
 script = ExtResource("2_entry")
 id = "s6_report"
 once = "c_s6_report"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6")])
 transfer = PackedStringArray()
 setstep = -1
 party = PackedStringArray()

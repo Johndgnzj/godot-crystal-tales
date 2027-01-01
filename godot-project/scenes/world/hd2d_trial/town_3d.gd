@@ -157,6 +157,12 @@ func _build_props() -> void:
 	for id in ["fences", "stonework"]: _building(id, Vector3.ZERO)
 
 
+## 過場另有 night、day：換成夜晚或白天的燈光。
+func view(to: String, seconds: float) -> void:
+	if to in ["night", "day"]: set_night(to == "night")
+	else: super(to, seconds)
+
+
 func set_night(on: bool) -> void:
 	night = on
 	rig.set_look("lantern" if on else "coast")
