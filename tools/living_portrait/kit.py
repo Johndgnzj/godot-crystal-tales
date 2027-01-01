@@ -127,7 +127,7 @@ class Char:
         ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,np.clip(s.G,cv2.erode(eyes,np.ones((3,3))),cv2.dilate(eyes,np.ones((3,3)))),24,60))*ez   # 眼睛附近容許 1 像素的線條誤差，免得睫毛混進頭髮
         f=poly(facep,1.2); ft=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]+[poly(p,2) for p in list(brows.values())+[mouth]])
         vis=blur(shrink(((hair<.05)&(s.A>.95)&(ft<.02)&(np.abs(s.col-bald).max(2)<70)&(f>.99)).astype(np.float32),3),2)   # 露出來的皮膚用原圖，保留雀斑、疤痕
-        if keep is not None: vis=np.maximum(vis,poly(keep,1.5))   # 一定要用原圖的皮膚（明顯的疤）
+        if keep is not None: vis=np.maximum(vis,keep if isinstance(keep,np.ndarray) else poly(keep,1.5))   # 一定要用原圖的皮膚（明顯的疤）
         s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; s.bare=eyes; old=s.col; s.col=eyes
         for k,(op,ce,ra,zo) in eyedef.items(): 
             s.eye(k,op,ce,ra,zo,bald,shut); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
