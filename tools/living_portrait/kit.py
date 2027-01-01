@@ -119,13 +119,14 @@ class Char:
         i=cv2.imread(f"{os.path.dirname(src(s.id))}/gemini/{n}.png",-1).astype(np.float32); i=cv2.resize(i,(W,H),interpolation=cv2.INTER_AREA)
         if i.shape[2]==4: return i[...,:3],i[...,3]/255
         d=np.abs(i-s.G).mean(2); print(n,"和原圖相同的像素",round(float((d[s.A>.95]<12).mean()),3)); return i
-    def face7(s,facep,bald,eyes,shut,eyedef,brows,mouth,hairbox,lo=24,hi=70,rest="open"):
+    def face7(s,facep,bald,eyes,shut,eyedef,brows,mouth,hairbox,lo=24,hi=70,rest="open",keep=None):
         """eyedef＝{l/r: (開口, 眼珠中心, 半徑, 整眼範圍)}；brows＝{l/r: 範圍}；回傳頭髮遮罩。"""
         y=np.clip(poly(hairbox,0)*matte(s.G,eyes,lo,hi),0,1); k,lab,st,_=cv2.connectedComponentsWithStats((y>.3).astype(np.uint8),connectivity=8)
         y*=blur(grow(np.isin(lab,[i for i in range(1,k) if st[i,4]>150]).astype(np.float32),2),.6); hair=np.maximum(y,blur(close((y>.4).astype(np.float32),4),.6))*s.A
         ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,np.clip(s.G,cv2.erode(eyes,np.ones((3,3))),cv2.dilate(eyes,np.ones((3,3)))),24,60))*ez   # 眼睛附近容許 1 像素的線條誤差，免得睫毛混進頭髮
         f=poly(facep,1.2); ft=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]+[poly(p,2) for p in list(brows.values())+[mouth]])
         vis=blur(shrink(((hair<.05)&(s.A>.95)&(ft<.02)&(np.abs(s.col-bald).max(2)<70)&(f>.99)).astype(np.float32),3),2)   # 露出來的皮膚用原圖，保留雀斑、疤痕
+        if keep is not None: vis=np.maximum(vis,poly(keep,1.5))   # 一定要用原圖的皮膚（明顯的疤）
         s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; s.bare=eyes; old=s.col; s.col=eyes
         for k,(op,ce,ra,zo) in eyedef.items(): 
             s.eye(k,op,ce,ra,zo,bald,shut); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
