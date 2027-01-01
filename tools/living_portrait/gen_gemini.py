@@ -31,7 +31,7 @@ def prompts(cid):
     return out
 
 
-def call(key, src, text, name):
+def call(key, src, text, name, retry=True):
     img = base64.b64encode(open(src, "rb").read()).decode()
     body = {"model": MODEL, "input": [{"type": "image", "mime_type": "image/png", "data": img}, {"type": "text", "text": text}],
             "generation_config": {"thinking_level": "high"},
@@ -41,6 +41,7 @@ def call(key, src, text, name):
     try:
         d = json.load(urllib.request.urlopen(req, timeout=400))
     except urllib.error.HTTPError as e:
+        if retry and e.code in (400, 500, 503): return call(key, src, text, name, False)   # 偶爾會誤報輸入過長
         return print(name, "HTTP", e.code, e.read()[:400].decode("utf-8", "replace"))
     except OSError as e:
         return print(name, "連線失敗", e)
