@@ -30,7 +30,8 @@ text = "（把委託書摺好塞進懷裡，掂了掂背上的繩索和火把）
 script = ExtResource("1_line")
 speaker = ""
 text = ""
-hold = 1.0
+hold = 1.6
+sfx = "story_footsteps.mp3"
 stage = PackedStringArray("alan walk 640 1050", "tina face alan")
 
 [sub_resource type="Resource" id="L6"]

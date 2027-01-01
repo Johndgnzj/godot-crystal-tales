@@ -16,7 +16,6 @@ script = ExtResource("1_line")
 speaker = ""
 text = ""
 hold = 1.6
-sfx = "story_breath.mp3"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
