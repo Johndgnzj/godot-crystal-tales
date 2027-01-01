@@ -119,27 +119,33 @@ class Char:
         i=cv2.imread(f"{os.path.dirname(src(s.id))}/gemini/{n}.png",-1).astype(np.float32); i=cv2.resize(i,(W,H),interpolation=cv2.INTER_AREA)
         if i.shape[2]==4: return i[...,:3],i[...,3]/255
         d=np.abs(i-s.G).mean(2); print(n,"和原圖相同的像素",round(float((d[s.A>.95]<12).mean()),3)); return i
-    def face7(s,facep,bald,eyes,shut,eyedef,brows,mouth,hairbox,lo=24,hi=70):
+    def face7(s,facep,bald,eyes,shut,eyedef,brows,mouth,hairbox,lo=24,hi=70,rest="open"):
         """eyedef＝{l/r: (開口, 眼珠中心, 半徑, 整眼範圍)}；brows＝{l/r: 範圍}；回傳頭髮遮罩。"""
         y=np.clip(poly(hairbox,0)*matte(s.G,eyes,lo,hi),0,1); k,lab,st,_=cv2.connectedComponentsWithStats((y>.3).astype(np.uint8),connectivity=8)
         y*=blur(grow(np.isin(lab,[i for i in range(1,k) if st[i,4]>150]).astype(np.float32),2),.6); hair=np.maximum(y,blur(close((y>.4).astype(np.float32),4),.6))*s.A
-        ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,eyes,50,95))*ez   # 眼睛附近從嚴，免得睫毛混進頭髮
-        f=poly(facep,1.2); s.put("face",despill(bald),key(bald)*f); s.hair=hair; old=s.col; s.col=eyes
+        ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,np.clip(s.G,cv2.erode(eyes,np.ones((3,3))),cv2.dilate(eyes,np.ones((3,3)))),24,60))*ez   # 眼睛附近容許 1 像素的線條誤差，免得睫毛混進頭髮
+        f=poly(facep,1.2); ft=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]+[poly(p,2) for p in list(brows.values())+[mouth]])
+        vis=blur(shrink(((hair<.05)&(s.A>.95)&(ft<.02)&(np.abs(s.col-bald).max(2)<70)&(f>.99)).astype(np.float32),3),2)   # 露出來的皮膚用原圖，保留雀斑、疤痕
+        s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; old=s.col; s.col=eyes
         for k,(op,ce,ra,zo) in eyedef.items(): 
             s.eye(k,op,ce,ra,zo,bald,shut); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
             low=np.clip((Y-np.interp(X,[l[0],q[0]],[l[1],q[1]])-4)/3,0,1); a=s.L["lash_"+k][...,3]/255   # 下眼線留在臉上，眨眼時只有上眼皮動
             f0=s.L["face"]; f0[...,:3]=mix(f0[...,:3],eyes,a*low); s.L["lash_"+k][...,3]*=1-low
             s.put("shut_"+k,shut,poly(zo,3))
         for k,p in brows.items(): s.feature("brow_"+k,eyes,p,bald)
-        o,c=(eyes,shut); m=poly(mouth,1.5)
+        o,c=(eyes,shut) if rest=="open" else (shut,eyes); m=poly(mouth,1.5)
         s.put("mouth_open",o,matte(o,bald,8,26)*m); s.put("mouth_shut",c,matte(c,bald,8,26)*m); s.col=old; return hair
     def stack(s,layers,base=None,n=30,over=None):
         """layers 由後到前：(層名, 範圍, 補畫圖或 None)。看得到的部分歸最上層，被上層蓋住的內側再補 n 像素。範圍可以畫得寬，只有最上層的邊要準。"""
         base=s.col if base is None else base; up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
         for name,p,fill in reversed(layers):
-            p=p if isinstance(p,np.ndarray) else poly(p,.8); p=p*s.A; vis=p*(1-up); core=(vis>.9)
+            p=p if isinstance(p,np.ndarray) else poly(p,.8); p0=p; p=p*s.A; vis=p*(1-up); core=(vis>.9)
             ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)))
             if fill is None:
                 _,lb=cv2.distanceTransformWithLabels((~core).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); ys,xs=np.where(core); t=np.zeros((lb.max()+1,2),int); t[lb[ys,xs]]=np.stack([ys,xs],1); q=t[lb]; fl=cv2.GaussianBlur(base[q[...,0],q[...,1]],(0,0),1.2)
             else: fl=fill
-            s.put(name,despill(np.where((vis>.9)[...,None],base,np.where((up>.02)[...,None],fl,base))),np.maximum(vis,ext)); up=np.maximum(up,p)
+            s.put(name,despill(np.where((vis>.9)[...,None],base,np.where((up>.02)[...,None],fl,base))),np.maximum(vis,ext)); up=np.maximum(up,p0)
+    def hairs(s,parts,hair=None):
+        """parts＝{層名: 範圍}；範圍互相重疊幾個像素，分開擺動時不會露縫。"""
+        h=s.hair if hair is None else hair
+        for n,p in parts.items(): s.put(n,s.col,h*(p if isinstance(p,np.ndarray) else poly(p,.8)))
