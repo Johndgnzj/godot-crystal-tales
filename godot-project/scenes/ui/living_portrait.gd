@@ -58,6 +58,7 @@ func _pivot(layer: String) -> Vector2:
 
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree(): return
 	_t += delta
 	_talk = maxf(_talk - delta, 0.0)
 	var breath := _breath(_t)
