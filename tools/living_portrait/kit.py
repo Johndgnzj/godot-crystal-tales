@@ -26,10 +26,11 @@ def grid(i,b,s,st=20):
     for x in range(-(-x0//st)*st,x1,st): cv2.line(c,(int((x-x0)*s),0),(int((x-x0)*s),9999),(0,0,255) if x%(st*5)==0 else (255,255,255),1);cv2.putText(c,str(x),(int((x-x0)*s),10),0,.38,(0,0,255))
     for y in range(-(-y0//st)*st,y1,st): cv2.line(c,(0,int((y-y0)*s)),(9999,int((y-y0)*s)),(0,0,255) if y%(st*5)==0 else (255,255,255),1);cv2.putText(c,str(y),(0,int((y-y0)*s)),0,.38,(0,0,255))
     return c
-MAIN=("ludo","marin","alan"); src=lambda id: f"{REPO}/assets-source/role/{'main' if id in MAIN else 'enemies' if id=='necro' else 'npc'}/{id}/live/codex"
+MAIN=("ludo","marin","alan"); src=lambda id: f"{REPO}/assets-source/role/{'main' if id in MAIN else 'enemies' if id in('necro','goblin_chief') else 'npc'}/{id}/live/codex"
 class Char:
     def __init__(s,id):
         s.id=id; o=cv2.imread(f"{REPO}/godot-project/assets/ui/portrait_{id}.png",-1).astype(np.float32); o[...,:3]*=o[...,3:]/255
+        if o.shape[0]==o.shape[1]: o=np.vstack([np.zeros((o.shape[1]*H//W-o.shape[0],o.shape[1],4),np.float32),o])   # 方形半身圖：上面補空白成 3:4
         O=np.clip(cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC),0,255); a=O[...,3:]/255; s.A=a[...,0]; s.col=np.where(a>.02,np.clip(O[...,:3]/np.maximum(a,.02),0,255),0)
         s.G=s.col*a+CY*(1-a); s.C={}; s.L=OrderedDict()
     def load(s,name,box,move=True):
