@@ -37,6 +37,7 @@ const PORTRAIT_X := 14.0            # 離左右邊緣的距離
 const PORTRAIT_DIM := Color(0.5, 0.5, 0.56)
 const PORTRAIT_BASELINE_Y := 720.0
 const PORTRAIT_BOX_Y := 540.0
+const PORTRAIT_BUST := ["goblin_chief"]   # 只有半身圖，沒有下半身
 
 
 func _ready() -> void:
@@ -208,9 +209,11 @@ func _place(i: int, cg: bool) -> void:
 	var h := minf(PORTRAIT_CG_H if cg else PORTRAIT_H, PORTRAIT_MAX_W / ratio)
 	var w := h * ratio
 	_slots[i].size = Vector2(w, h)
-	# 方形的半身圖（哥布林頭目）沒有下半身，改成擱在對話框上緣
-	_slots[i].position = Vector2(PORTRAIT_X if i == 0 else _portrait.size.x - PORTRAIT_X - w, \
-			(PORTRAIT_BOX_Y if cg or ratio > 0.9 else PORTRAIT_BASELINE_Y) - h)
+	# 半身圖擱在對話框上緣，免得臉被遮住；再往內移到框的範圍內，不露出底邊
+	var bust: bool = _who[i] in PORTRAIT_BUST
+	var x := 62.0 if bust else PORTRAIT_X
+	_slots[i].position = Vector2(x if i == 0 else _portrait.size.x - x - w, \
+			(PORTRAIT_BOX_Y if cg or bust else PORTRAIT_BASELINE_Y) - h)
 	if tex == null: _lives[_who[i]].size = _slots[i].size
 
 
