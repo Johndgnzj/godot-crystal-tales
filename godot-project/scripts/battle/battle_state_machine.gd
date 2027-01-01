@@ -228,18 +228,13 @@ func _init_battle() -> void:
 	anim_t = 1.0
 	story_end = false
 	win_msg = ""
-	msg = "強敵當前，實力懸殊……" if scripted else "遭遇敵人！行動條蓄滿即可下令"
-	if encounter_def != null and encounter_def.open_msg != "":
-		msg = encounter_def.open_msg
-		anim_t = 2.6
+	msg = "遭遇敵人！行動條蓄滿即可下令"
 	sel = 0
 	s_sel = 0
 	i_sel = 0
 	t_sel = 0
 
 	_build_view()
-	if encounter_def != null and encounter_def.open_msg != "":
-		hud.caption(msg, 2.0)
 
 
 # =========================================================================
@@ -880,10 +875,8 @@ func _scripted_blow(a: Dictionary) -> void:
 	var dmg := roundf(float(t["maxhp"]) * scripted_def.scripted_hits[acted - 1] * (0.5 if bool(t.get("defending", false)) else 1.0))
 	_foe_blow(a, t, {"dmg": int(dmg), "crit": false}, true)
 	_perform(a, "attack", [{"t": t, "dmg": dmg, "crit": false, "fx": "claw"}], true, [HIT_SFX.get("heavy" if acted > 1 else "claw", "att_monster_punch.mp3")])
-	_banner(scripted_def.scripted_lines[acted - 1])
-	hud.caption(msg, 1.8)
+	_banner(String(a.get("name", "")) + " 攻擊 " + String(t.get("name", "")) + "，造成 " + str(int(dmg)) + " 傷害")
 	_finish_foe()
-	anim_t = maxf(anim_t, 2.3)
 
 
 func _foe_miss(a: Dictionary, t: Dictionary, line: String, melee: bool) -> void:

@@ -8,7 +8,7 @@
 
 ## 版本紀錄
 
-- **v6.3（2027-01-01，必敗戰演出）**：F-11 新增 `scripted_hits`／`scripted_lines`／`open_msg`；`bear_forced` 的
+- **v6.3（2027-01-01，必敗戰演出）**：F-11 新增 `scripted_hits`（戰鬥中不放旁白，劇情描述留在戰前、戰後過場）；`bear_forced` 的
   `scripted_survive` 2→3，三次受傷固定為 20%／45%／打到剩 1 HP。一般戰鬥公式不變。
 - **v6.2（2026-12-31，拉平路德 1、2 級的落差；John 試玩回饋）**：路德起始力量 4→6，前三次升級的力量改為 +2／+5／+6
   （`growth_early`），4 級起與 v6.1 完全相同。F-11 小節 1 的「最多 2 隻」只套用在 1 級。主屬性一律由
@@ -429,7 +429,7 @@ chance    = clamp(baseRate * mult + luckBonus, 0, 1)
 （小節1 熊必敗、小節6 necro 於 CH1-07/CH1-12 各自設定）。
 
 **必敗戰演出（v6.3 新增）**：`scripted_hits[i]` 為第 i 次敵方行動造成的傷害，占我方 `maxhp` 的比例，必中、防禦時減半，取代傷害公式（仍受 hp 保底 1 限制，
-所以 ≥1 等於打到剩 1）；超出陣列長度的行動照一般公式。`scripted_lines[i]` 為該次攻擊的畫面字幕，`open_msg` 為開場字幕。
+所以 ≥1 等於打到剩 1）；超出陣列長度的行動照一般公式。畫面文字與一般戰鬥相同，只報攻擊與傷害，不放旁白。
 
 **與 GDevelop 差異**：GDevelop 端 encounter 是固定編成、均勻隨機、無數量範圍與權重；此為遷移期刻意重構。
 種子 JSON（`sync_content.py`）不含新結構，`region_generator._make_formations()` 已同步產出 v2 格式。

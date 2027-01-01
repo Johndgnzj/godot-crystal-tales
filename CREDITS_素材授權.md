@@ -95,6 +95,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - 授權：Pixabay Content License（免費商用、毋須標註；仍列出以示感謝）。
 - bgm_title.mp3 — "Calm Ambient Music – Wizard's Road (Fantasy Background)" by Clavier-Music（標題；1:58。2026-07-16 換入，原為 "Fantasy Adventure Quest" by alex-morgan）
 - bgm_town.mp3 — "Fantasy RPG Exploration V2" by RubyZephyr（芳蕾鎮；3:23。2026-07-16 換入，原為 "Medieval Folk Music" by watermelon_beats。Pixabay 標記為 AI 生成，授權仍為 Pixabay Content License）
+- bgm_home.mp3 — "O Herbologista" by Composiia（路德家 `Home`；1:56，吉他與長笛。2027-01-01 新增，來源 https://pixabay.com/music/solo-piano-o-herbologista-171843/ ，原檔 `assets-source/sound/bgm/home_bgm.mp3`，只剪掉開頭 1 秒空白）
 - bgm_forest.mp3 — "Adventure Forest Exploration" by nathan-180（東之森）
 - bgm_dungeon.mp3 — "Dark Fantasy Ambient Dungeon Synth" by deuslower（原礦山/洞穴，2026-07-28 已被 bgm_nm.mp3 取代）
 - bgm_battle.mp3 — 戰鬥循環 BGM（loop）。2026-07-27 換入 John 從 Pixabay 抓的新曲（原為 "Powerful Epic Orchestral History Loop" by sonican）。Pixabay Content License（可商用毋須標註）；曲名/作者待補。

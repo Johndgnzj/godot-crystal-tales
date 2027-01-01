@@ -19,7 +19,7 @@ map_h = 8
 spawns = {
 "start": Vector2(203, 152)
 }
-bgm = "bgm_town.mp3"
+bgm = "bgm_home.mp3"
 cut_on_enter = [{
 "cut": "s2_home",
 "step": 3

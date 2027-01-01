@@ -19,10 +19,6 @@ const MAX_FOES := 5   ## 一場戰鬥的敵人硬上限（＝battle_state_machin
 @export var scripted_survive: int = 0
 ## scripted 專用：第 N 次敵方行動必中，傷害＝目標最大 HP 的這個比例（防禦減半）。空＝照一般敵人行動。
 @export var scripted_hits: PackedFloat32Array = PackedFloat32Array()
-## scripted_hits 各次的戰鬥訊息。
-@export var scripted_lines: PackedStringArray = PackedStringArray()
-## 開場訊息，空＝預設。
-@export var open_msg: String = ""
 ## 戰後過場：本場以 story 結果（scripted 撐過）收場時要播的 cutscene id（空＝無）。
 @export var story_cut: String = ""
 ## 戰後過場：本場以 win 結果收場時要播的 cutscene id（空＝無）。
