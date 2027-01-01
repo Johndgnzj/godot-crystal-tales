@@ -116,7 +116,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
   2026-07-13：全 13 位角色皆產 `portrait_<id>`（一般對話的大型去背立繪 DlgArt＋公會室內前景 IntArt 共用）；
   另 `menuart_<id>`（三主角全身，選單「故事」頁 MenuArt）同法產生（裁邊去浮水印→去背→正規化畫布）。
   ※ 2026-12-29（屋內對話分層立繪）：`assets/ui/portrait_live/{dora,tina,shea,barton,don,gid}/*.png` 由各自的 `portrait_<id>.png` 拆層而成；看得到的部分是原立繪，被頭髮、手臂、衣服遮住的部分與閉眼、另一種嘴型由 OpenAI 內建 imagegen（Codex）補畫。補畫底圖存 `assets-source/role/npc/<id>/live/codex/`，拆層程式為 `tools/living_portrait/`，做法見 `docs/pipeline/對話立繪分層流程.md`。John 於 2026-12-29 核可朵拉並同意其他五位比照。提示詞作者 協作 Agent。
-  ※ 2027-01-01（一般對話分層立繪）：`assets/ui/portrait_live/{ludo,marin,alan,martha,hank}/*.png` 同上由各自的立繪拆層而成；被遮住的部分、閉眼與另一種嘴型由 Google Gemini（Nano Banana 3，模型 `gemini-nano-banana-3`，付費 API）補畫，屬 AI 生成。補畫底圖存 `assets-source/role/<main|npc>/<id>/live/gemini/`。John 於 2027-01-01 指定先用 Gemini。提示詞作者 協作 Agent。
+  ※ 2027-01-01（一般對話分層立繪）：`assets/ui/portrait_live/{ludo,marin,alan,martha,hank,gray,mira,rossel,necro}/*.png` 同上由各自的立繪拆層而成；被遮住的部分、閉眼與另一種嘴型由 Google Gemini（Nano Banana 3，模型 `gemini-nano-banana-3`，付費 API）補畫，屬 AI 生成。補畫底圖存 `assets-source/role/<main|npc|enemies>/<id>/live/gemini/`。John 於 2027-01-01 指定先用 Gemini。提示詞作者 協作 Agent。
   ※ 2026-07-18：**路德 ludo** 的 face／portrait／menuart 三張改「日系動漫精緻」風重生＋乾淨去背——一張螢光綠底全身圖經
   `tools/role_slicer/`（瀏覽器 chroma-key 去螢光底＋框選）切出 a `face_ludo`(144²)／b `portrait_ludo`(768×1024)／c `menuart_ludo`(768×1024)；
   portrait 由舊 16:9 改為 **3:4 直幅**（依 角色立繪產圖規格 v1.1）。原圖保留於 `assets-source/role/main/ludo/`。AI 生成、提示詞作者 John。
