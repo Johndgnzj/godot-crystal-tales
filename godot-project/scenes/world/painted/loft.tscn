@@ -1,0 +1,48 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/world/world_scene.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/player_controller.gd" id="3_player"]
+[ext_resource type="Script" path="res://scenes/world/hd2d_trial/loft_3d.gd" id="view3d"]
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(22, 14)
+
+[node name="Loft" type="Node2D"]
+script = ExtResource("1_world")
+scene_id = "Loft"
+map_w = 12
+map_h = 8
+spawns = {
+"start": Vector2(124, 140)
+}
+bgm = "bgm_home.mp3"
+cut_on_enter = [{
+"cut": "s2_night",
+"step": 4
+}]
+
+[node name="View3D" type="Node3D" parent="."]
+script = ExtResource("view3d")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+
+[node name="CollisionPaint" type="TileMapLayer" parent="."]
+visible = false
+
+[node name="CollisionDetail" type="TileMapLayer" parent="."]
+visible = false
+
+[node name="Zones" type="Node2D" parent="."]
+
+[node name="YSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="YSort" groups=["player"]]
+position = Vector2(124, 140)
+script = ExtResource("3_player")
+
+[node name="Shape" type="CollisionShape2D" parent="YSort/Player"]
+position = Vector2(0, -1)
+shape = SubResource("foot")
+
+[node name="Camera2D" type="Camera2D" parent="YSort/Player"]

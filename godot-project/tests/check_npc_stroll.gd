@@ -47,6 +47,7 @@ func _run() -> void:
 				if Rect2(shape.global_position - shape.shape.size / 2.0, shape.shape.size).has_point(at): bad["%s 走進 %s" % [town.npc_list[i].id, z.name]] = 1
 	_expect(bad.is_empty(), "一分鐘內沒有人擋住門口或出入口 %s" % str(bad.keys()))
 	for i in home.size():
+		if town.npc_list[i].get("still", false): continue
 		_expect(walked[i] and far[i] > 25.0 and far[i] <= town.STROLL_RADIUS + .1, "%s 在範圍內走動（最遠 %d）" % [town.npc_list[i].id, far[i]])
 
 	# 走到漢克旁邊說話

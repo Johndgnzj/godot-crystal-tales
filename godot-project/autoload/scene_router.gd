@@ -40,6 +40,8 @@ const SCENE_PATHS := {
 	"CALA": "res://scenes/world/painted/calib_a.tscn",  # MZ 碰撞校正場（實機走一遍確認擋人範圍；非遊戲內容）
 	"Title": "res://scenes/title/title.tscn",
 	"Town": "res://scenes/world/painted/town.tscn",  # M1 芳蕾鎮手繪版（舊 tile 版已於 2026-08-19 刪除，見 TASKS/13 CH1-15）
+	"Home": "res://scenes/world/painted/home.tscn",   # 路德家一樓（小節 2 的夜晚）
+	"Loft": "res://scenes/world/painted/loft.tscn",   # 路德的房間：只在 s2_night 演出時出現
 	"Battle": "res://scenes/battle/battle.tscn",
 	# M3 東邊森林：手繪畫面地圖（連通真相源 assets-source/map/map-def.json；場景骨架由 scripts/map/build_scenes.gd 生成）
 	"EFA": "res://scenes/world/painted/ef_a.tscn",

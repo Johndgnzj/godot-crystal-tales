@@ -7,11 +7,13 @@
 script = ExtResource("1_line")
 speaker = "路德"
 text = "看好了——這一劍，就是打倒魔王的一劍！"
+stage = PackedStringArray("marin at 668 958", "marin face player", "player face 480 943")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "……你昨天也用同一劍打倒魔王了。前天那隻也是。"
+stage = PackedStringArray("player face marin")
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
@@ -26,12 +28,15 @@ text = "哥，等等——媽叫你劈的柴還在後院！亞倫大哥也說森
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（話還沒說完，路德已經抓起劍衝出巷口，只回頭揮了一下手。）"
+text = ""
+hold = 0.9
+stage = PackedStringArray("player walk 760 950 240", "marin face 760 950")
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "中午前回來！"
+stage = PackedStringArray("player face marin")
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
@@ -41,13 +46,20 @@ text = "哥哥是大笨蛋ーーーーー！！！！"
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
 speaker = ""
-text = "勇者的日常，第一天。——才怪。"
+text = ""
+hold = 1.0
+stage = PackedStringArray("player face 900 940", "marin face 560 950")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "瑪琳"
+text = "（嘆氣）什麼勇者的日常……才怪。"
 
 [resource]
 script = ExtResource("2_entry")
 id = "s1_open"
 once = "c_s1_open"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9")])
 transfer = PackedStringArray()
 setstep = 1
 party = PackedStringArray()

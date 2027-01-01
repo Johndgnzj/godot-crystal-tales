@@ -24,10 +24,17 @@ speaker = "巴頓鎮長"
 lines = PackedStringArray("聽說亞倫先生要帶你去礦山見習？", "好好跟著學，別亂跑。")
 cmd = "talk"
 
+[sub_resource type="Resource" id="after"]
+script = ExtResource("1_dm2me")
+when = "ch1_step>=7"
+speaker = "巴頓鎮長"
+lines = PackedStringArray("礦山最近不太平靜，連老獵人都不敢靠近。", "亞倫先生的事……我很遺憾。孩子，別勉強自己。")
+cmd = "talk"
+
 [sub_resource type="Resource" id="Resource_6l0j3"]
 script = ExtResource("1_dm2me")
 speaker = "巴頓鎮長"
-lines = PackedStringArray("礦山最近不太平靜，連老獵人都不敢靠近。", "亞倫先生的事……我很遺憾。孩子，別勉強自己。")
+lines = PackedStringArray("礦山最近不太平靜，連老獵人都不敢靠近。", "公會正在找人去看看。在那之前，孩子，別往北邊跑。")
 cmd = "talk"
 
 [sub_resource type="Resource" id="rumor_done"]
@@ -48,4 +55,4 @@ cmd = "talk"
 [resource]
 script = ExtResource("2_djpd7")
 id = "barton"
-entries = Array[ExtResource("1_dm2me")]([SubResource("Resource_xeui8"), SubResource("Resource_tcj3b"), SubResource("rumor_done"), SubResource("rumor"), SubResource("Resource_jolwk"), SubResource("Resource_6l0j3")])
+entries = Array[ExtResource("1_dm2me")]([SubResource("Resource_xeui8"), SubResource("Resource_tcj3b"), SubResource("rumor_done"), SubResource("rumor"), SubResource("Resource_jolwk"), SubResource("after"), SubResource("Resource_6l0j3")])

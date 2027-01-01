@@ -34,6 +34,7 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - `heroes/{tina,dora,shea,barton,gid,don}{,_normal}.png`、`*_shadow.glb`（2026-12-29）：六位屋主（緹娜、朵拉、席雅、巴頓、吉德、唐恩），做法同上，依各自核准立繪建模。待 John 驗收。
   ※ 2027-01-01（鎮民與屋主地圖圖重畫）：`heroes/{martha,gray,mira,rossel,hank,warden,tina,dora,shea,barton,gid,don}.png` 改由 OpenAI 內建 imagegen（Codex）依各自立繪與協作 Agent 的姿勢底稿（由上述舊圖變形）重畫，再轉成像素圖，經 John 驗收；法線圖由舊圖的法線變形而來，投影模型沿用。
 - 野外與礦坑（2026-12-29，待 John 驗收）：`tex/{cobble,gravel,forest,minefloor,fern,tuft3,tuft4,tuft5}.png` 地面與草叢、`trees/` 的灌木、枯木、老樹、`buildings/` 的岩壁、石柱、樹樁、倒木、營帳、祭壇、水晶、礦車、軌道、碎石、木板、工具、法陣、寶箱、鏡草、頭盔等，以及 `buildings/room_*.glb` 六間室內與其 `buildings/tex/oak.png` 木紋、`tex/flame.png`。協作 Agent 以程式繪製貼圖、以 Blender 程式建模，未使用第三方素材。
+  ※ 2027-01-01：`buildings/room_home.glb`（路德家一樓）、`room_loft.glb`／`room_loft_quilt.glb`（路德的房間與被子）以同一套房間零件與 Blender 程式建模（腳本 `assets-source/hd2d/room_home.py`，零件庫未收入 repo），未使用第三方素材。待 John 驗收。
 - `maps/*.json`（31 張地圖的地形高低、擺放、碰撞）由 `tools/hd2d_wild_data.py` 依 `assets-source/map/map-def.json` 的地格藍圖產生。
 
 ## 地形圖磚（LPC Terrain）
@@ -87,12 +88,14 @@ LPC 角色產生器圖層合成（CC-BY-SA/GPL），圖層配方參考 overworld
 - **戰鬥命中音效（2026-12-29 新增，AI 生成）**：`hit_slash.mp3`(斬擊、爪擊)、`hit_stab.mp3`(刺擊)、`hit_blunt.mp3`(鈍擊)、`hit_heavy_sword.mp3`(刀劍重擊)、`hit_heavy_blunt.mp3`(鈍器重擊)——素材 `hit_*.wav`、`club_hit_*.wav`、`low_punch_*.wav` 由 OpenAI Codex 內建 Sound 工具產生，再用 `mix_hits.py` 疊層、濾波、飽和；`hit_slash.mp3`、`hit_heavy_sword.mp3` 另疊了 John 提供的 `att_sword.mp3`、`att_sword_skill.mp3`（後者只用在刀劍重擊）刀劍聲。素材與腳本在 `assets-source/sound/codex/battle-hit/`。對外發行時需標明為 AI 生成。
   ※ 物理攻擊改用這四款後，`att_blade.mp3`、`att_sword_skill.mp3` 遊戲不再直接播放，檔案保留；`att_sword.mp3` 只當素材與備用。
 - **戰鬥攻擊音效（2026-07-18 新增，John 提供 mp3）**：`att_sword.mp3`(劍普攻)、`att_blade.mp3`(短劍/爪普攻)、`att_staff.mp3`(法杖普攻)、`att_sword_skill.mp3`(物理技能)、`att_magic.mp3`(魔法技能)、`att_miss.mp3`(閃避/揮空)、`att_monster_punch.mp3`(敵人普攻)、`enemy_down.mp3`(敵人死亡，2026-07-19 接線，John 提供)——由武器 `weapon_type`／技能 `sfx`／敵我方資料驅動（見 `battle_state_machine.gd` HIT_SFX）。另 `att_bow_arrow.mp3`／`sfx_monster-growl.mp3` 已備未接線，存 `assets-source/sound/`。**授權：Pixabay Content License**（下載自 Pixabay，可免費商用、毋須標註；仍列出以示感謝，同本檔既有 Pixabay 音效/音樂）。
+- **第一章劇情音效（2027-01-01 新增，AI 生成）**：`story_bear_roar.mp3`（熊吼）、`story_sword_rescue.mp3`（亞倫救場的劍擊）、`story_door_close.mp3`（漢克關門）、`story_footsteps.mp3`（亞倫離開的腳步）、`story_shadow_growl.mp3`（魔影低吼）、`story_mine_collapse.mp3`（坑道崩塌）、`story_crystal_shatter.mp3`（水晶碎裂）、`story_blade_drop.mp3`（彎刀落地；後四個 2027-01-02 新增）——由 OpenAI Codex 內建 Sound 工具生成，再以 ffmpeg 調整音量並轉 MP3；原音存 `assets-source/sound/codex/ch1-drama/`。對外發行時需標明為 AI 生成。
 - **教會祈禱恢復（2026-12-29 新增，AI 生成）**：`pray_heal.wav`——由 OpenAI Codex 內建的 Sound 音效工具生成，再以 Codex 撰寫的 `pray_heal.py` 後製；原音、腳本與三款候選存 `assets-source/sound/codex/pray_heal/`，遊戲內採 b 款並降 4.6 dB（≈ -17.4 LUFS，對齊 learn.mp3）。授權：依 OpenAI 使用條款，輸出歸使用者所有；對外發行時需標明為 AI 生成。
 
 ## 背景音樂（Pixabay Music，2026-07-12 新增）
 - 授權：Pixabay Content License（免費商用、毋須標註；仍列出以示感謝）。
 - bgm_title.mp3 — "Calm Ambient Music – Wizard's Road (Fantasy Background)" by Clavier-Music（標題；1:58。2026-07-16 換入，原為 "Fantasy Adventure Quest" by alex-morgan）
 - bgm_town.mp3 — "Fantasy RPG Exploration V2" by RubyZephyr（芳蕾鎮；3:23。2026-07-16 換入，原為 "Medieval Folk Music" by watermelon_beats。Pixabay 標記為 AI 生成，授權仍為 Pixabay Content License）
+- bgm_home.mp3 — "O Herbologista" by Composiia（路德家 `Home`；1:56，吉他與長笛。2027-01-01 新增，來源 https://pixabay.com/music/solo-piano-o-herbologista-171843/ ，原檔 `assets-source/sound/bgm/home_bgm.mp3`，只剪掉開頭 1 秒空白）
 - bgm_forest.mp3 — "Adventure Forest Exploration" by nathan-180（東之森）
 - bgm_dungeon.mp3 — "Dark Fantasy Ambient Dungeon Synth" by deuslower（原礦山/洞穴，2026-07-28 已被 bgm_nm.mp3 取代）
 - bgm_battle.mp3 — 戰鬥循環 BGM（loop）。2026-07-27 換入 John 從 Pixabay 抓的新曲（原為 "Powerful Epic Orchestral History Loop" by sonican）。Pixabay Content License（可商用毋須標註）；曲名/作者待補。

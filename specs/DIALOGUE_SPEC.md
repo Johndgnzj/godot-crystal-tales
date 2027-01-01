@@ -1,11 +1,18 @@
 # 規格：對話／過場／觸發／撿取資料格式
 
-- Spec 版本: v3.4
+- Spec 版本: v3.6
 - 對應 GDevelop 原始碼快照: `reference/gdevelop/build_cq2.py`（2026-07 快照）L941-1015（DLG）、
   L1016-1036（CUTS）、L1302-1306（matchWhen）、L1564-1566（openOwnerCmd）、L1575-1582（buildIntCmds）、
   L1859-1864（室外 NPC 對話）；其餘段落（劇情佇列/出口/觸發區/pickups）行號仍對應 v1.1 舊快照，待全面校對
 - 狀態: 定案
 - 用途: MOD-A（對話/劇情）、MOD-B（撿取/觸發）實作依據
+- v3.6 變更記錄（2027-01-02）：`stage` 新增 `slide`（移動但不轉身）、`lie`（倒地），隊員與地圖事件魔物可被點名接手，無 3D 角色圖的魔物用戰鬥圖上場；
+  `view` 各地圖通用 `dim`／`lit`，芳蕾鎮另有 `night`／`day`；`style` 新增 `dawn`（CG 由夜色轉晨光）；`__lose__` 改由希雅修女開口。
+- v3.5 變更記錄（2027-01-01，第一章演出節奏；皆為 Godot 端新增，預設值下舊資料行為不變）：(1) `CutsceneLine` 新增
+  `hold`／`sfx`／`bgm`／`stage`，`image` 新增關鍵字 `black`（黑幕）與 `none`（收起 CG）；`CutsceneEntry` 新增 `action`（播完執行）。
+  (2) 世界場景 `npc_list` 新增 `when`（顯示條件）與 `still`（不閒晃），新增 `lead_walk`（NPC 帶路）。
+  (3) 新 action `warden_ask`／`gid_ask`。欄位語意見 D-8。
+  (4) `style` 新增 `scene`（有對話框、不放立繪）；`stage` 新增 `view` 鏡頭指令與 `player walk` 的速度參數。
 - v3.4 變更記錄（2026-12-28）：(1) Godot 端比對 `when` 時改用 `GameState.match_state()`＝旗標＋背包數量
   （道具 id 可當旗標名用，同名時旗標優先），修正「繳交狼牙」`wolf_fang>=2` 永遠不成立的主線卡關；比對器語法不變。
   (2) `register`／`mira_reward`／`turnin_wolf`／`rumor_*`／`relic_turnin` 的報酬改讀 `resources/content/quests/*.tres`，
@@ -145,7 +152,7 @@ CUTS = {
 - **`__lose__` 特例**（L1439/L1623）：不是 `CUTS` 表裡的 key，是戰敗時寫死的一句話
   `"你們在芳蕾鎮教堂的祭壇前醒來……蓋婭女神接住了倒下的旅人。（隊伍已完全恢復）"`，沒有 `once`/`battle`/
   `transfer`/`setstep`，播放前 GDevelop 端已經呼叫過 `healAll()`。Godot 端對應
-  `DialogueSystem.play_defeat_narration()`。
+  `DialogueSystem.play_defeat_narration()`，2027-01-02 起改為希雅修女說「你們醒了？是蓋婭女神接住了你們。」，再顯示「（隊伍已完全恢復）」。
 
 ## D-4　場景觸發區 `CFG.triggers`（L2318-2331）
 
@@ -254,6 +261,18 @@ pickups: [
   `Area2D` + 自訂 Resource 儲存規則參數，判定邏輯收斂在各自的 MOD-B 腳本裡，不要散落在場景腳本各處
   （對應現況「每幀跑一大段 if」的技術債，Godot 版用 Area2D 的 `body_entered` 訊號取代逐幀矩形比對）。
 - `FlagMatcher.matches()` 純函式（見 D-1，MOD-B 建立）供以上三種都呼叫。
+
+### v3.5 新增欄位
+
+| 欄位 | 語意 |
+|---|---|
+| `CutsceneLine.hold: float` | 幾秒內不能翻頁。`text` 為空或 `style="timecard"` 時，時間到自動進下一行 |
+| `CutsceneLine.sfx: String` | 這一行出現時播放的音效檔名（`assets/sfx/`） |
+| `CutsceneLine.bgm: String` | `stop`＝淡出、`resume`＝恢復、其他＝換成該檔。過場結束一律恢復 |
+| `CutsceneLine.stage: PackedStringArray` | 走位指令，依序執行：`<誰> at x y`、`<誰> walk x y`、`<誰> face player／<誰>／x y`、`<誰> slide x y`（後退，不轉身）、`<誰> lie`（倒地）、`<誰> hide`、`player walk x y 速度`（px/s）、`view <鏡位> <秒數>`（場景的 3D 節點要提供 `view()`，例 `loft_3d.gd`；秒數省略＝直接切；`dim`／`lit` 各地圖通用，鎮上另有 `night`／`day`）。誰＝`player`、場上 NPC id、隊員或事件魔物（由過場接手）、或角色圖名稱（臨時登場；沒有 3D 圖的魔物用 `foe_<名>_N.png`，多隻在名字後加數字）。座標為場景 2D 像素 |
+| `CutsceneEntry.action: String` | 過場播完時執行的 action（與 DLG `action` 共用 `_run_action()`） |
+| `WorldScene.lead_walk: Dictionary` | `actor` 角色圖名稱、`path` 路徑點、`when` 條件陣列（全部成立才啟用）、`glance`（停下時是否回頭）。玩家落後超過 170px 停下、回到 95px 內續走；帶路中不遇敵 |
+| `npc_list[].when`／`.still` | 條件成立才顯示（D-1 語法）／`true`＝站在原地不閒晃 |
 
 ## 待確認事項
 

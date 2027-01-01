@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="QuestDef" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="QuestDef" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/quest/quest_def.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/quest/quest_step.gd" id="2"]
@@ -12,10 +12,17 @@ targets = PackedStringArray("EFG")
 
 [sub_resource type="Resource" id="s2"]
 script = ExtResource("2")
-text = "撐過巨熊的攻擊"
-hint = "打不贏就撐住。"
-done_when = "ch1_step>=3"
+text = "面對擋路的巨熊"
+hint = "是你自己說要帶戰果回去的。"
+done_when = "c_s1_bear>=1"
 targets = PackedStringArray("EFG")
+
+[sub_resource type="Resource" id="s3"]
+script = ExtResource("2")
+text = "跟著亞倫走出森林"
+hint = "他走在前面，會停下來等你。"
+done_when = "ch1_step>=3"
+targets = PackedStringArray("EFG/TriggerHome")
 
 [resource]
 script = ExtResource("1")
@@ -25,4 +32,4 @@ kind = "main"
 summary = "告示板上寫著「東之森有魔物」。帶點戰果回來，緹娜姐就不能再拿「沒經驗」堵人了。"
 start_when = "always"
 done_when = "ch1_step>=3"
-steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2")])
+steps = Array[ExtResource("2")]([SubResource("s1"), SubResource("s2"), SubResource("s3")])

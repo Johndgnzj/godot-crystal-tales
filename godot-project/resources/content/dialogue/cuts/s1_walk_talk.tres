@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 0.8
+stage = PackedStringArray("player face alan")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（望著前面的背影）……剛剛只用了兩劍。"
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（我喊救命的時候……他已經站在我前面了。）"
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "亞倫"
+text = "（停下來，回過頭）跟得上嗎？再不走，你妹要殺進來找人了。"
+stage = PackedStringArray("alan face player")
+
+[resource]
+script = ExtResource("2_cut")
+id = "s1_walk_talk"
+once = "c_s1_walk_talk"
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4")])
+transfer = PackedStringArray()
+setstep = -1
+party = PackedStringArray()

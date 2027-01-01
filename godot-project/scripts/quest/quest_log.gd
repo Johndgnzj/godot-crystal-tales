@@ -7,7 +7,7 @@ const TRACK_KEY := "q_track"   ## GameState.flags 內存任務 id（String，同
 
 ## 第一章場景連通（給指引箭頭找路用）；tests/check_quests.gd 會和場景的出口節點對照。
 const LINKS := {
-	"Town": ["EFA", "NMA"],
+	"Town": ["EFA", "NMA"], "Home": [], "Loft": [],
 	"EFA": ["Town", "EFB"], "EFB": ["EFA", "EFE", "EFC"], "EFC": ["EFB", "EFD"], "EFD": ["EFC"],
 	"EFE": ["EFB", "EFH", "EFG", "EFF"], "EFF": ["EFE"], "EFG": ["EFE"], "EFH": ["EFE", "EFI"], "EFI": ["EFH"],
 	"NMA": ["Town", "NMB"], "NMB": ["NMA", "NMC", "NMD"], "NMC": ["NMB", "NME"], "NMD": ["NMB", "NME"],
@@ -38,7 +38,7 @@ static func finished() -> Array[QuestDef]:
 ## 現在該做的步驟：循序任務＝第一個未完成的必做步驟；parallel＝全部未完成的步驟。
 static func current_steps(q: QuestDef) -> Array[QuestStep]:
 	var out: Array[QuestStep] = []
-	for s in q.steps:
+	for s in q.steps.slice(0 if q.parallel else _reached(q)):
 		if s.optional or ok(s.done_when):
 			continue
 		out.append(s)
@@ -47,13 +47,25 @@ static func current_steps(q: QuestDef) -> Array[QuestStep]:
 	return out
 
 
+## 循序任務走到第幾步：後面的步驟成立，就當前面的都做過了（舊存檔沒有新步驟的旗標）。
+static func _reached(q: QuestDef) -> int:
+	for i in range(q.steps.size() - 1, -1, -1):
+		if not q.steps[i].optional and ok(q.steps[i].done_when):
+			return i + 1
+	return 0
+
+
 ## 任務頁要列的步驟：做過的、現在的；循序任務不預告後面的步驟，免得破梗。
 static func visible_steps(q: QuestDef) -> Array[QuestStep]:
 	if q.parallel or is_done(q):
 		return q.steps.duplicate()
+	var reached := _reached(q)
 	var out: Array[QuestStep] = []
-	for s in q.steps:
+	for i in q.steps.size():
+		var s := q.steps[i]
 		out.append(s)
+		if i < reached:
+			continue
 		if not s.optional and not ok(s.done_when):
 			break
 	return out
@@ -62,7 +74,9 @@ static func visible_steps(q: QuestDef) -> Array[QuestStep]:
 static func progress(s: QuestStep) -> String:
 	if s.count_key == "":
 		return ""
-	var n := int(GameState.match_state().get(s.count_key, 0))
+	var keys := s.count_key.split(",")   # 多個旗標以逗號分開＝數有幾項成立
+	var state := GameState.match_state()
+	var n := int(state.get(s.count_key, 0)) if keys.size() == 1 else Array(keys).filter(func(k: String) -> bool: return int(state.get(k, 0)) != 0).size()
 	return "%d/%d" % [mini(n, s.need), s.need]
 
 

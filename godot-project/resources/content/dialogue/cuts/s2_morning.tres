@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 0.8
+stage = PackedStringArray("hank at 745 1000", "hank face player")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "漢克"
+text = "等等。"
+hold = 0.4
+stage = PackedStringArray("player face hank")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.0
+stage = PackedStringArray("hank walk 668 976")
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（那是……一直掛在牆上的那把劍。）"
+stage = PackedStringArray("hank face player")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "爸……那不是你的——"
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "漢克"
+text = "（沉默了一會兒，把劍塞進他懷裡）拿去。放在牆上，只會積灰。"
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "漢克"
+text = "這把陪我走過不少地方。……別死在外面。"
+hold = 0.6
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = ""
+text = "（獲得『漢克的舊劍』！開啟 選單→角色→裝備 換上它。）"
+sfx = "learn.mp3"
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（雙手捧著劍，比想像中沉得多）……爸沒有說「不准去」。"
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（鎮上還有人能幫忙。先把行裝備齊，再去公會看看有沒有亞倫大哥的消息。）"
+
+[resource]
+script = ExtResource("2_cut")
+id = "s2_morning"
+once = "c_s2_morning"
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10")])
+transfer = PackedStringArray()
+setstep = -1
+party = PackedStringArray()
+action = "give_sword"

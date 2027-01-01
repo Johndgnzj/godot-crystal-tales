@@ -69,6 +69,7 @@ var scripted: bool = false
 var survive_acts: int = 3
 var acted: int = 0
 var story_end: bool = false
+var scripted_def: EncounterDef = null   ## 劇情戰的固定攻擊（scripted_hits）
 
 var win_msg: String = ""
 var end_state: String = ""
@@ -175,6 +176,7 @@ func _init_battle() -> void:
 		group.resize(2)
 
 	scripted = encounter_def != null and encounter_def.scripted_survive > 0
+	scripted_def = encounter_def
 	survive_acts = encounter_def.scripted_survive if scripted else 3
 	acted = 0
 
@@ -226,7 +228,7 @@ func _init_battle() -> void:
 	anim_t = 1.0
 	story_end = false
 	win_msg = ""
-	msg = ("強敵當前，實力懸殊……先撐過牠的 %d 波攻勢！" % survive_acts) if scripted else "遭遇敵人！行動條蓄滿即可下令"
+	msg = "遭遇敵人！行動條蓄滿即可下令"
 	sel = 0
 	s_sel = 0
 	i_sel = 0
@@ -800,6 +802,9 @@ func _foe_act(a: Dictionary) -> void:
 	Atb.reset(a)
 	if scripted:
 		acted += 1
+		if acted <= scripted_def.scripted_hits.size():
+			_scripted_blow(a)
+			return
 	# 第 1 段：healer
 	if bool(a.get("healer", false)):
 		var low: Array = foes.filter(func(u):
@@ -861,6 +866,16 @@ func _foe_act(a: Dictionary) -> void:
 	_perform(a, "attack", [{"t": t, "dmg": float(r4["dmg"]), "crit": bool(r4["crit"]), "fx": fx}], melee, [HIT_SFX.get(fx, "att_monster_punch.mp3")])
 	_banner(who + " 攻擊 " + String(t.get("name", "")) + "，造成 " + str(r4["dmg"]) + " 傷害" \
 		+ ("（會心！）" if r4["crit"] else "") + ("（防禦中）" if bool(t.get("defending", false)) else ""))
+	_finish_foe()
+
+
+## 劇情戰的固定攻擊（EncounterDef.scripted_hits）：傷害照比例，不看運氣，強弱順序才演得出來。
+func _scripted_blow(a: Dictionary) -> void:
+	var t: Dictionary = heroes.filter(func(u): return bool(u.get("alive", false)))[0]
+	var dmg := roundf(float(t["maxhp"]) * scripted_def.scripted_hits[acted - 1] * (0.5 if bool(t.get("defending", false)) else 1.0))
+	_foe_blow(a, t, {"dmg": int(dmg), "crit": false}, true)
+	_perform(a, "attack", [{"t": t, "dmg": dmg, "crit": false, "fx": "claw"}], true, [HIT_SFX.get("heavy" if acted > 1 else "claw", "att_monster_punch.mp3")])
+	_banner(String(a.get("name", "")) + " 攻擊 " + String(t.get("name", "")) + "，造成 " + str(int(dmg)) + " 傷害")
 	_finish_foe()
 
 

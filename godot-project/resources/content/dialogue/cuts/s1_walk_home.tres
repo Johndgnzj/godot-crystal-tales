@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = "——傍晚，芳蕾鎮。"
+style = "timecard"
+hold = 2.0
+
+[resource]
+script = ExtResource("2_cut")
+id = "s1_walk_home"
+lines = Array[ExtResource("1_line")]([SubResource("L1")])
+transfer = PackedStringArray("Home", "start")
+setstep = 3
+party = PackedStringArray()
+action = "heal"
