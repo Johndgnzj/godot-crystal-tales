@@ -18,7 +18,7 @@ text = "（叉腰）虧我還追出去！要不是亞倫大哥剛好路過——
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "我知道啦……我只是想證明我可以。"
+text = "對不起！（搶在瑪琳罵完之前）……我只是想證明我可以。"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")

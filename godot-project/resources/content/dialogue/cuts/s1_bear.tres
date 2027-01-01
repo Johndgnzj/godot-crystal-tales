@@ -65,7 +65,7 @@ style = "scene"
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
 speaker = "亞倫"
-text = "（收劍，一臉嫌麻煩）喂喂，這種地方，小鬼跑進來找死啊？"
+text = "（收劍，一臉嫌麻煩）喂喂，誰家小鬼跑進來找死……怎麼是你啊。"
 image = "none"
 bgm = "resume"
 hold = 0.4
@@ -74,7 +74,7 @@ stage = PackedStringArray("alan at 585 660", "alan face player", "player face al
 [sub_resource type="Resource" id="L11"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "（眼淚還掛在臉上）你是……每天躺在旅店屋簷下、還叫我幫你買麵包的亞倫大哥……！"
+text = "（眼淚還掛在臉上）亞倫大哥……？你不是每天都躺在旅店屋簷下，叫我幫你買麵包的嗎……！"
 
 [sub_resource type="Resource" id="L12"]
 script = ExtResource("1_line")

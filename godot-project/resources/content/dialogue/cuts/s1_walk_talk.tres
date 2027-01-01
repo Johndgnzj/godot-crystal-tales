@@ -18,7 +18,7 @@ text = "（望著前面的背影）……剛剛只用了兩劍。"
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "原來厲害的冒險者，不是敢不敢拔劍——是危險來的時候，能立刻站到別人前面。"
+text = "（我喊救命的時候……他已經站在我前面了。）"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")

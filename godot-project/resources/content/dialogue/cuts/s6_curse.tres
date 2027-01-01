@@ -55,7 +55,7 @@ stage = PackedStringArray("player face necro")
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
 speaker = "死靈術士"
-text = "（看見咒印的瞬間，準備反擊的手停住了）……我，無能為力。（望向路德胸前未熄的綠光）你有『加護』，她沒有。現在——她跟我一樣了。"
+text = "（看見咒印的瞬間，準備反擊的手停住了）……我要是救得了，就不會在這裡了。（望向路德胸前未熄的綠光）你有『加護』，她沒有。現在——她跟我一樣了。"
 bgm = "resume"
 
 [sub_resource type="Resource" id="L9"]
@@ -80,7 +80,7 @@ stage = PackedStringArray("skeleton2 lie")
 [sub_resource type="Resource" id="L12"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "（抱起瑪琳。採礦場另一端裂開一條向下的黑暗礦道，冷風從地底吹上來）……亞倫大哥的下落、救瑪琳的方法——答案都在下面、都在那個男人身上。我一定會查清楚。"
+text = "（抱起瑪琳）撐著，我帶妳回家。（望向另一端裂開的黑暗礦道，冷風從地底吹上來）……亞倫大哥。再等我一下。"
 stage = PackedStringArray("necro hide", "player walk 560 505")
 
 [sub_resource type="Resource" id="L13"]

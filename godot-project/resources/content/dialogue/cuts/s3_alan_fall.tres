@@ -45,7 +45,7 @@ text = "你留在這裡，只會讓我多救一個人！"
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "亞倫"
-text = "（難得認真地笑了一下）回鎮上，把這裡的事回報公會。這是大哥給你的最後一個委託——完成它。"
+text = "（難得認真）回鎮上，把這裡的事回報公會。這是大哥給你的委託。（忽然笑了一下）……順便幫我買個麵包。錢，我會還。"
 
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")

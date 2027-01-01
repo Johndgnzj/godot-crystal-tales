@@ -20,7 +20,7 @@ stage = PackedStringArray("player face 430 645", "view dim 2.2")
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "（沒有風……火怎麼往裡面歪？）"
+text = "（沒有風……火怎麼往裡面歪？胸口也好燙……是希雅修女說的那個記號？）"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")

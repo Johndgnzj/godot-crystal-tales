@@ -43,7 +43,7 @@ text = "（指著那些戴礦工帽的骷髏）這些礦工——是你把他們
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_nec_l")
 speaker = "死靈術士"
-text = "（沉默片刻，聲音裡沒有得意，只有疲憊）家人再怎麼等，死人也不會回來。我沒打算傷害任何人——我只需要知道，這些水晶到底能做到什麼。"
+text = "（沉默片刻，聲音裡沒有得意，只有疲憊）家人再怎麼等，死人也不會回來。……所以，要趕在那之前。這些水晶到底能做到什麼，我非知道不可。"
 
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_nec_l")

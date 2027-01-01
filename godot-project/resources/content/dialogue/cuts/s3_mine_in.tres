@@ -12,7 +12,7 @@ stage = PackedStringArray("alan at 640 1010", "alan face 640 800", "player face 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = "路德"
-text = "（心虛現身）我、我也要去！我有裝備，也帶了藥，我可以幫忙！"
+text = "（心虛現身）對不起！……可是我也要去！我有裝備，也帶了藥，我可以幫忙！"
 stage = PackedStringArray("player walk 640 1085 90", "alan face player")
 
 [sub_resource type="Resource" id="L3"]

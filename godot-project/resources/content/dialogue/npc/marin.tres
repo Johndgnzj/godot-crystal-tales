@@ -7,7 +7,7 @@
 script = ExtResource("1_entry")
 when = "ch1_step==4"
 speaker = "瑪琳"
-lines = PackedStringArray("（壓低聲音）爸講話就是那樣。你沒回來的時候，他在門口站了一個下午，你知道嗎？", "……下次真的要去，至少叫上我。你一個人，我才不放心。")
+lines = PackedStringArray("（小聲）爸沒有在生氣啦……大概。", "傷口記得讓媽看。")
 cmd = "talk"
 
 [sub_resource type="Resource" id="generic"]

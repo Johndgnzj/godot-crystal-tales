@@ -22,7 +22,7 @@ cmd = "talk"
 [sub_resource type="Resource" id="Resource_r27mq"]
 script = ExtResource("1_dgtl8")
 speaker = "吉德"
-lines = PackedStringArray("第一次上門吧？來，先送你 2 瓶藥水，別客氣。", "補給要趁早，這是老冒險者的鐵則！", "（獲得『藥水』×2！）")
+lines = PackedStringArray("第一次以冒險者的身分上門吧？來，先送你 2 瓶藥水，別客氣。", "補給要趁早，這是老冒險者的鐵則！", "（獲得『藥水』×2！）")
 action = "give_potion"
 cmd = "gid_gift"
 label = "新客招待"

@@ -18,7 +18,7 @@ stage = PackedStringArray("player face 583 1100")
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "緹娜"
-text = "（聽完回報，神色凝重）礦工、黑水晶、還有那個術士……這已經超出芳蕾鎮分處能處理的範圍。我會把所有內容送往休斯城總部——這次，不能只等一封沒有回音的支援請求。"
+text = "（聽完回報，神色凝重）礦工、黑水晶、還有那個術士……這已經不是我們分處扛得住的事了。我今晚就寫信給休斯城總部。他們不回，我就再寄，寄到有人回為止。"
 stage = PackedStringArray("tina at 540 945", "tina face player", "player face tina", "shea face tina")
 
 [sub_resource type="Resource" id="L4"]
