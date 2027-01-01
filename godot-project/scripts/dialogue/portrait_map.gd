@@ -19,12 +19,14 @@ const FACE := {
 	"希雅修女": "shea",
 	"巴頓鎮長": "barton",
 	"吉德": "gid",
+	"唐恩": "don",
 	"漢克": "hank",
 	"瑪莎": "martha",
 	"老葛雷": "gray",
 	"米拉": "mira",
 	"羅素隊長": "rossel",
 	"死靈術士": "necro",
+	"哥布林頭目": "goblin_chief",
 }
 
 

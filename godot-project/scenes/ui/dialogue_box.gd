@@ -20,13 +20,17 @@ extends CanvasLayer
 @onready var _cg: TextureRect = $Box/Cg
 @onready var _timecard: ColorRect = $Box/Timecard
 @onready var _timecard_label: Label = $Box/Timecard/TimecardLabel
+var _live: LivingPortrait      # 目前說話者的會動立繪，掛在 _portrait 底下，顯示與否跟著 _portrait
+var _lives := {}               # 這段對話用過的會動立繪，換回同一人時不重建
 
-# 立繪幾何（換算自 build_cq2.py setFace L1417-1420，座標系與 GDevelop 相同＝1280x720）：
-# 目標高 380；等比換寬，過寬（拖擺長袍等）限 470；貼近左緣 x=14；底邊固定在 y=540（對話框上緣附近）。
-const PORTRAIT_H := 380.0
+# 立繪幾何（1280x720）：與屋內立繪同大（畫面高×0.82），站在左側、下半身在對話框後面。
+# 有事件 CG 時縮小、擱在對話框上緣，免得蓋住 CG。
+const PORTRAIT_H := 590.0
+const PORTRAIT_CG_H := 380.0
 const PORTRAIT_MAX_W := 470.0
 const PORTRAIT_X := 14.0
-const PORTRAIT_BASELINE_Y := 540.0
+const PORTRAIT_BASELINE_Y := 720.0
+const PORTRAIT_BOX_Y := 540.0
 
 
 func _ready() -> void:
@@ -76,6 +80,7 @@ func _on_line_changed(speaker: String, text: String) -> void:
 	_speaker_label.text = speaker
 	_text_label.text = text
 	_set_portrait(speaker)
+	if _live: _live.talk(text)
 	_apply_cutscene_visual()
 
 
@@ -125,6 +130,8 @@ func _hide_cg() -> void:
 ## 依當前說話者顯示名切換半身立繪（NPC 對話與過場共用；比照 build_cq2.py setFace L1410-1421）。
 ## 對照走 PortraitMap（顯示名→立繪 id）；查不到（旁白/無立繪角色）或素材缺檔一律隱藏，不擋對話。
 func _set_portrait(speaker: String) -> void:
+	if _live: _live.hide()
+	_live = null
 	# 立繪＋選單式室內：室內已有右下角的大型主人立繪（interior.gd），對話框不再重複顯示小頭像
 	# （對應 build_cq2.py setFace L1414：intMode==="menu" 時 hide DlgArt）。
 	var interior := get_tree().get_first_node_in_group("cq_interior")
@@ -140,25 +147,35 @@ func _set_portrait(speaker: String) -> void:
 		push_warning("dialogue_box: 找不到立繪 %s（speaker=%s），改為不顯示" % [path, speaker])
 		_portrait.visible = false
 		return
+	if not _lives.has(pid):
+		_lives[pid] = LivingPortrait.make(pid)
+		if _lives[pid]: _portrait.add_child(_lives[pid])
+	_live = _lives[pid]
 	var tex := load(path) as Texture2D
 	if tex == null:
 		push_warning("dialogue_box: 立繪載入失敗 %s（speaker=%s），改為不顯示" % [path, speaker])
 		_portrait.visible = false
 		return
-	# 等比換算尺寸（see build_cq2.py L1417-1420）：先以高 380 算寬，過寬則改以寬 470 回算高。
+	# 等比換算尺寸（see build_cq2.py L1417-1420）：先以高算寬，過寬則改以寬 470 回算高。
 	var native := tex.get_size()
-	var h := PORTRAIT_H
-	var w := PORTRAIT_H
+	var line := DialogueSystem.current_cutscene_line()
+	var cg: bool = line != null and (line.image.begins_with("res://") or (line.image == "" and _cg.visible))
+	var h := PORTRAIT_CG_H if cg else PORTRAIT_H
+	var w := h
 	if native.y > 0.0:
 		var nr: float = native.x / native.y
 		w = round(h * nr)
 		if w > PORTRAIT_MAX_W:
 			w = PORTRAIT_MAX_W
 			h = round(w / nr)
-	_portrait.texture = tex
+	_portrait.texture = null if _live else tex
 	_portrait.size = Vector2(w, h)
-	_portrait.position = Vector2(PORTRAIT_X, PORTRAIT_BASELINE_Y - h)  # 底邊對齊 y=540
+	# 方形的半身圖（哥布林頭目）沒有下半身，改成擱在對話框上緣
+	_portrait.position = Vector2(PORTRAIT_X, (PORTRAIT_BOX_Y if cg or native.x > native.y * 0.9 else PORTRAIT_BASELINE_Y) - h)
 	_portrait.visible = true
+	if _live:
+		_live.size = _portrait.size
+		_live.show()
 
 
 func _on_ended(_npc_id: String) -> void:
