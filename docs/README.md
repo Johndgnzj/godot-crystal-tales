@@ -50,7 +50,7 @@
 |---|---|
 | [pipeline/設計員指南.md](pipeline/設計員指南.md) | 怎麼在 Godot 編輯器改角色/道具/武器/數值/美術/地圖（不寫程式）|
 | [pipeline/角色立繪流程.md](pipeline/角色立繪流程.md) | 角色/敵人立繪：產圖→去背螢光底→切圖→整合＋**prompt 固定開頭模板**＋交付檢查＋帳本（`gen-role-prompt` skill 引用）|
-| [pipeline/對話立繪分層流程.md](pipeline/對話立繪分層流程.md) | 屋內對話**會動的立繪**：補畫底圖→拆成獨立圖層→設定動作；只用位移／旋轉／換圖，不可拉伸變形 |
+| [pipeline/對話立繪分層流程.md](pipeline/對話立繪分層流程.md) | 對話**會動的立繪**：補畫底圖→拆成獨立圖層→設定動作；只用位移／旋轉／換圖，不可拉伸變形 |
 | [pipeline/battle_art/](pipeline/battle_art/workflow.md) | 戰鬥立繪**產線**（唯一入口，`gen-battle-prompt` skill 引用）：G0～G7 分階段 Gate（Seed 鍵色靜態→Seed Alpha→動作首幀→Strip 鍵色靜態→Alpha 靜態→GIF→整合）＋checklist 驗收＋`prompts/`（我方正式 `battle_role_hd_pixel_v5`、actions／sections／presets／descriptions）；待辦總表見 [`TASKS/17_戰鬥角色美術統一.md`](../TASKS/17_戰鬥角色美術統一.md) |
 | [pipeline/戰鬥背景流程.md](pipeline/戰鬥背景流程.md) | 戰鬥背景的產圖→預覽驗收→整合流程，含固定 prompt 核心與地面／腳點檢查清單 |
 | [pipeline/world_object_art/](pipeline/world_object_art/workflow.md) | 地圖互動物件**與道具/裝備圖示產線**：獨立 design anchor→狀態圖→固定命名→整合；類型 `chest`／`quest_item`／`icon`（圖示規格見 design/道具武器設計.md §三）|

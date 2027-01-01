@@ -26,10 +26,11 @@ def grid(i,b,s,st=20):
     for x in range(-(-x0//st)*st,x1,st): cv2.line(c,(int((x-x0)*s),0),(int((x-x0)*s),9999),(0,0,255) if x%(st*5)==0 else (255,255,255),1);cv2.putText(c,str(x),(int((x-x0)*s),10),0,.38,(0,0,255))
     for y in range(-(-y0//st)*st,y1,st): cv2.line(c,(0,int((y-y0)*s)),(9999,int((y-y0)*s)),(0,0,255) if y%(st*5)==0 else (255,255,255),1);cv2.putText(c,str(y),(0,int((y-y0)*s)),0,.38,(0,0,255))
     return c
-MAIN=("ludo","marin","alan"); src=lambda id: f"{REPO}/assets-source/role/{'main' if id in MAIN else 'enemies' if id=='necro' else 'npc'}/{id}/live/codex"
+MAIN=("ludo","marin","alan"); src=lambda id: f"{REPO}/assets-source/role/{'main' if id in MAIN else 'enemies' if id in('necro','goblin_chief') else 'npc'}/{id}/live/codex"
 class Char:
     def __init__(s,id):
         s.id=id; o=cv2.imread(f"{REPO}/godot-project/assets/ui/portrait_{id}.png",-1).astype(np.float32); o[...,:3]*=o[...,3:]/255
+        if o.shape[0]==o.shape[1]: o=np.vstack([np.zeros((o.shape[1]*H//W-o.shape[0],o.shape[1],4),np.float32),o])   # 方形半身圖：上面補空白成 3:4
         O=np.clip(cv2.resize(o,(W,H),interpolation=cv2.INTER_CUBIC),0,255); a=O[...,3:]/255; s.A=a[...,0]; s.col=np.where(a>.02,np.clip(O[...,:3]/np.maximum(a,.02),0,255),0)
         s.G=s.col*a+CY*(1-a); s.C={}; s.L=OrderedDict()
     def load(s,name,box,move=True):
@@ -113,3 +114,43 @@ class Char:
     def white(s,dark=115,sat=85,n=3):
         """白髮、白鬍子：夠亮又不帶顏色的筆觸，連同旁邊的描線。"""
         m=((s.col.min(2)>dark)&(np.ptp(s.col,axis=2)<sat)).astype(np.float32); return blur(grow(close(shrink(m,1),2),n),.8)
+    # ---- 有 07_eyes、08_shut 時的拆法（底圖和原圖逐像素對齊，相減就能得到完整五官與頭髮）
+    def gem(s,n,bg=CY):
+        """讀 live/gemini 的底圖；透明圖層回傳 (顏色, 透明度)。"""
+        i=cv2.imread(f"{os.path.dirname(src(s.id))}/gemini/{n}.png",-1).astype(np.float32); i=cv2.resize(i,(W,H),interpolation=cv2.INTER_AREA)
+        if i.shape[2]==4: return i[...,:3],i[...,3]/255
+        d=np.abs(i-s.G).mean(2); print(n,"和原圖相同的像素",round(float((d[s.A>.95]<12).mean()),3)); return i
+    def face7(s,facep,bald,eyes,shut,eyedef,brows,mouth,hairbox,lo=24,hi=70,rest="open",keep=None):
+        """eyedef＝{l/r: (開口, 眼珠中心, 半徑, 整眼範圍)}；brows＝{l/r: 範圍}；回傳頭髮遮罩。"""
+        y=np.clip(poly(hairbox,0)*matte(s.G,eyes,lo,hi),0,1); k,lab,st,_=cv2.connectedComponentsWithStats((y>.3).astype(np.uint8),connectivity=8)
+        y*=blur(grow(np.isin(lab,[i for i in range(1,k) if st[i,4]>150]).astype(np.float32),2),.6); hair=np.maximum(y,blur(close((y>.4).astype(np.float32),4),.6))*s.A
+        k,lab,st,_=cv2.connectedComponentsWithStats((hair<.4).astype(np.uint8),connectivity=4); hair=np.maximum(hair,blur(grow(np.isin(lab,[i for i in range(1,k) if st[i,4]<150]).astype(np.float32),1),.6)*s.A)   # 髮色剛好像膚色造成的小洞
+        ez=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]); hair=hair*(1-ez)+np.minimum(hair,matte(s.G,np.clip(s.G,cv2.erode(eyes,np.ones((3,3))),cv2.dilate(eyes,np.ones((3,3)))),24,60))*ez   # 眼睛附近容許 1 像素的線條誤差，免得睫毛混進頭髮
+        f=poly(facep,1.2); ft=np.maximum.reduce([poly(e[3],2) for e in eyedef.values()]+[poly(p,2) for p in list(brows.values())+[mouth]])
+        vis=blur(shrink(((hair<.05)&(s.A>.95)&(ft<.02)&(np.abs(s.col-bald).max(2)<70)&(f>.99)).astype(np.float32),3),2)   # 露出來的皮膚用原圖，保留雀斑、疤痕
+        if keep is not None: vis=np.maximum(vis,keep if isinstance(keep,np.ndarray) else poly(keep,1.5))   # 一定要用原圖的皮膚（明顯的疤）
+        s.put("face",despill(mix(bald,s.col,vis)),key(bald)*f); s.hair=hair; s.bare=eyes; old=s.col; s.col=eyes
+        for k,(op,ce,ra,zo) in eyedef.items(): 
+            s.eye(k,op,ce,ra,zo,bald,shut); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
+            low=np.clip((Y-np.interp(X,[l[0],q[0]],[l[1],q[1]])-4)/3,0,1); a=s.L["lash_"+k][...,3]/255   # 下眼線留在臉上，眨眼時只有上眼皮動
+            f0=s.L["face"]; f0[...,:3]=mix(f0[...,:3],eyes,a*low); s.L["lash_"+k][...,3]*=1-low
+            s.put("shut_"+k,shut,poly(zo,3))
+        for k,p in brows.items(): s.feature("brow_"+k,eyes,p,bald)
+        o,c=(eyes,shut) if rest=="open" else (shut,eyes); m=poly(mouth,1.5)
+        s.put("mouth_open",o,matte(o,bald,8,26)*m); s.put("mouth_shut",c,matte(c,bald,8,26)*m); s.col=old; return hair
+    def stack(s,layers,base=None,n=30,over=None):
+        """layers 由後到前：(層名, 範圍, 補畫圖或 None)。看得到的部分歸最上層，被上層蓋住的內側再補 n 像素。範圍可以畫得寬，只有最上層的邊要準。"""
+        base=s.col if base is None else base; A=s.A
+        if hasattr(s,"bare"): h=grow(s.hair,2); base=mix(base,s.bare,h); A=A*(1-h)+key(s.bare)*h   # 頭髮、鬍子後面的身體用沒有頭髮的那張
+        up=np.zeros((H,W),np.float32) if over is None else over   # over＝不在這一疊裡、但蓋在最上面的東西（例如臉）
+        for name,p,fill in reversed(layers):
+            p=p if isinstance(p,np.ndarray) else poly(p,.8); p0=p; p=p*A; vis=p*(1-up); core=(vis>.9)
+            ext=grow((vis>.5).astype(np.float32),n)*(up>0)*(p if fill is None else np.maximum(p,key(fill)*(up>0)*shrink((s.A>.5).astype(np.float32),3)))
+            if fill is None:
+                _,lb=cv2.distanceTransformWithLabels((~core).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); ys,xs=np.where(core); t=np.zeros((lb.max()+1,2),int); t[lb[ys,xs]]=np.stack([ys,xs],1); q=t[lb]; fl=cv2.GaussianBlur(base[q[...,0],q[...,1]],(0,0),1.2)
+            else: near=grow((vis>.5).astype(np.float32),2)>.5; ext*=np.maximum(key(fill),near); fl=np.where(near[...,None],base,fill)   # 交界 2 像素內用原圖，免得露出細線
+            s.put(name,despill(np.where((vis>.9)[...,None],base,np.where((up>.02)[...,None],fl,base))),np.maximum(vis,ext)); up=np.maximum(up,p0)
+    def hairs(s,parts,hair=None):
+        """parts＝{層名: 範圍}；範圍互相重疊幾個像素，分開擺動時不會露縫。"""
+        h=s.hair if hair is None else hair
+        for n,p in parts.items(): s.put(n,s.col,h*(p if isinstance(p,np.ndarray) else poly(p,.8)))
