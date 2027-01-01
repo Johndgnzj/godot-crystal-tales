@@ -133,6 +133,8 @@ func _apply_cutscene_visual() -> void:
 			_hold = TIMECARD_HOLD
 	else:
 		_timecard.visible = false
+		if line.style == "scene":
+			_portrait.visible = false
 	if line.image == "none":
 		_hide_cg()
 	elif line.image == "black":

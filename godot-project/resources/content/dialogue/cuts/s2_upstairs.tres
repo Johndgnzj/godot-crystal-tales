@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CutsceneEntry" format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://scripts/dialogue/cutscene_entry.gd" id="2_cut"]
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.4
+sfx = "story_footsteps.mp3"
+stage = PackedStringArray("player face 340 40")
+
+[resource]
+script = ExtResource("2_cut")
+id = "s2_upstairs"
+lines = Array[ExtResource("1_line")]([SubResource("L1")])
+transfer = PackedStringArray("Loft", "start")
+setstep = -1
+party = PackedStringArray()

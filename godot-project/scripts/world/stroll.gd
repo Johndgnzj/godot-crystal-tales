@@ -18,13 +18,13 @@ func _init(home: Vector2, pace: float, pick_fn: Callable, clear_fn: Callable) ->
 	clear = clear_fn
 
 
-## hold：對話、選單或玩家靠近時站著不動。
 ## 被過場帶到別處：從那裡重新開始。
 func halt(where: Vector2) -> void:
 	at = where
 	_goal = where
 
 
+## hold：對話、選單或玩家靠近時站著不動。
 func tick(delta: float, hold: bool) -> void:
 	if hold: return
 	if at != _goal:

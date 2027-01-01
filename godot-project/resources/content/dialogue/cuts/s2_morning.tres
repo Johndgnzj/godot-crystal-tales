@@ -26,8 +26,8 @@ stage = PackedStringArray("hank walk 668 976")
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（漢克手上拿著那把一直掛在牆上、用舊了的劍。）"
+speaker = "路德"
+text = "（那是……一直掛在牆上的那把劍。）"
 stage = PackedStringArray("hank face player")
 
 [sub_resource type="Resource" id="L5"]
@@ -59,8 +59,8 @@ text = "（雙手捧著劍，比想像中沉得多）……爸沒有說「不准
 
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（鎮上還有人能幫忙。把行裝備齊，再去公會看看有沒有亞倫的消息。）"
+speaker = "路德"
+text = "（鎮上還有人能幫忙。先把行裝備齊，再去公會看看有沒有亞倫大哥的消息。）"
 
 [resource]
 script = ExtResource("2_cut")

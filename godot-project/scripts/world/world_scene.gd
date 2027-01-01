@@ -373,7 +373,8 @@ const LEAD_RESUME := 95.0
 
 ## CutsceneLine.stage，一行一個動作。名字＝player、npc_list 的 id，或角色圖名（臨時上場）：
 ##   「alan at 585 660」放到該處　「alan walk 300 650」走過去　「alan face player」「alan face 300 650」面向
-##   「alan hide」離場
+##   「alan hide」離場　「player walk 300 650 60」路德可以指定走路速度（px/s）
+##   「view 鏡位 秒數」換鏡頭（3D 場景要有 view()，例：loft_3d.gd 的 SHOTS）
 func _on_cut_line(_speaker: String, _text: String) -> void:
 	var line := DialogueSystem.current_cutscene_line()
 	if line == null:
@@ -386,11 +387,14 @@ func _on_cut_line(_speaker: String, _text: String) -> void:
 func _run_stage(cmd: String) -> void:
 	var w := cmd.split(" ", false)
 	var who := w[0]
-	var to := Vector2(float(w[2]), float(w[3])) if w.size() == 4 else (_spot_of(w[2]) if w.size() == 3 else Vector2.ZERO)
+	if who == "view":
+		$View3D.view(w[1], float(w[2]) if w.size() > 2 else 0.0)
+		return
+	var to := Vector2(float(w[2]), float(w[3])) if w.size() >= 4 else (_spot_of(w[2]) if w.size() == 3 else Vector2.ZERO)
 	if who == "player":
 		match w[1]:
 			"at": _player.global_position = to
-			"walk": _player.walk_to(to)
+			"walk": _player.walk_to(to, float(w[4]) if w.size() > 4 else 0.0)
 			"face": player_look = to
 		return
 	var a := _actor(who)
@@ -399,6 +403,8 @@ func _run_stage(cmd: String) -> void:
 			a["node"].position = to
 			a["node"].visible = true
 			a["goal"] = null
+			if a.has("stroll"):
+				a["stroll"].halt(to)
 		"walk":
 			a["goal"] = to
 			a["look"] = null

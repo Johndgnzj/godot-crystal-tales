@@ -7,7 +7,7 @@ const TRACK_KEY := "q_track"   ## GameState.flags 內存任務 id（String，同
 
 ## 第一章場景連通（給指引箭頭找路用）；tests/check_quests.gd 會和場景的出口節點對照。
 const LINKS := {
-	"Town": ["EFA", "NMA"], "Home": [],
+	"Town": ["EFA", "NMA"], "Home": [], "Loft": [],
 	"EFA": ["Town", "EFB"], "EFB": ["EFA", "EFE", "EFC"], "EFC": ["EFB", "EFD"], "EFD": ["EFC"],
 	"EFE": ["EFB", "EFH", "EFG", "EFF"], "EFF": ["EFE"], "EFG": ["EFE"], "EFH": ["EFE", "EFI"], "EFI": ["EFH"],
 	"NMA": ["Town", "NMB"], "NMB": ["NMA", "NMC", "NMD"], "NMC": ["NMB", "NME"], "NMD": ["NMB", "NME"],

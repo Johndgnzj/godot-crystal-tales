@@ -73,7 +73,7 @@ visible = false
 position = Vector2(331, 155)
 script = ExtResource("2_trig")
 when = "gotRing>=1"
-cut_id = "s2_night"
+cut_id = "s2_upstairs"
 cut_once_flag = "c_s2_night"
 has_step = true
 step = 4

@@ -18,6 +18,7 @@ func _initialize() -> void:
 func _run() -> void:
 	await process_frame
 	gs = root.get_node("GameState")
+	physics_frame.connect(_watch_walls)
 	ds = root.get_node("DialogueSystem")
 	sr = root.get_node("SceneRouter")
 	load("res://scripts/game_flow.gd").new_game()
@@ -249,3 +250,18 @@ func _expect(cond: bool, msg: String) -> void:
 	if not cond:
 		_fail += 1
 		if _fail > 5: quit(1)
+
+
+var _in_wall := {}
+
+## 過場走位、帶路的人（含被帶走的鎮民）每一幀都不能在牆或房子裡。
+func _watch_walls() -> void:
+	var s := current_scene
+	if s == null or s.get("_npc_nodes") == null or not s.has_node("View3D"): return
+	for a in s._npc_nodes + s.actors.values():
+		if not a["node"].visible or a["node"].is_queued_for_deletion(): continue
+		var at: Vector2 = a["node"].position / 32.0
+		for w in s.get_node("View3D").map.get("solids", []):
+			if at.x > w.x and at.x < w.X and at.y > w.z and at.y < w.Z and not _in_wall.has([s.scene_id, a["id"]]):
+				_in_wall[[s.scene_id, a["id"]]] = true
+				_expect(false, "%s 在 %s 走進牆或房子（%s）" % [a["id"], s.scene_id, a["node"].position])

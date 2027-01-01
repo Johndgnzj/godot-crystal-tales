@@ -6,23 +6,75 @@
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（樓梯吱呀作響。經過爸媽房門時，裡頭的燈還亮著，卻沒有人說話。）"
+text = ""
+hold = 2.6
+stage = PackedStringArray("player at 124 140", "view wide", "player walk 187 46 60")
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
-speaker = "路德"
-text = "（躺在床上，盯著天花板）……沒有下次，是嗎。"
-image = "black"
-bgm = "stop"
-hold = 0.6
+speaker = ""
+text = ""
+hold = 2.6
+stage = PackedStringArray("player face 187 0", "view window 4")
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
-speaker = ""
-text = ""
-hold = 1.5
+speaker = "路德"
+text = "（爸媽房裡的燈還亮著……卻沒有人說話。）"
+style = "scene"
 
 [sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 2.4
+stage = PackedStringArray("view sword 2.4", "player walk 198 78 60")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 2.0
+stage = PackedStringArray("player face 228 84")
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 1.4
+stage = PackedStringArray("view dark", "player face 260 40")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+image = "black"
+hold = 1.0
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+image = "none"
+hold = 2.2
+bgm = "stop"
+stage = PackedStringArray("view bed")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（躺在床上，盯著天花板）……沒有下次，是嗎。"
+style = "scene"
+hold = 0.8
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = ""
+text = ""
+hold = 3.0
+stage = PackedStringArray("view above 5")
+
+[sub_resource type="Resource" id="L11"]
 script = ExtResource("1_line")
 speaker = ""
 text = "——隔天。"
@@ -33,7 +85,7 @@ hold = 2.0
 script = ExtResource("2_cut")
 id = "s2_night"
 once = "c_s2_night"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11")])
 transfer = PackedStringArray("Town", "home")
 setstep = -1
 party = PackedStringArray()

@@ -47,36 +47,32 @@ hold = 1.0
 script = ExtResource("1_line")
 speaker = ""
 text = ""
-hold = 1.5
+hold = 2.2
+stage = PackedStringArray("martha face hank")
 
 [sub_resource type="Resource" id="L9"]
-script = ExtResource("1_line")
-speaker = ""
-text = "（房間安靜下來。瑪莎手上的藥布，停了一下。）"
-
-[sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "可你們當年不也——"
 
-[sub_resource type="Resource" id="L11"]
+[sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
 speaker = "漢克"
 text = "所以我才知道。我和你媽在外面走了那麼多年，沒成為什麼英雄，只學會哪些墓碑原本不該立在那裡。"
 
-[sub_resource type="Resource" id="L12"]
+[sub_resource type="Resource" id="L11"]
 script = ExtResource("1_line")
 speaker = "漢克"
 text = "……別把我們走過的路，想得太漂亮。"
 
-[sub_resource type="Resource" id="L13"]
+[sub_resource type="Resource" id="L12"]
 script = ExtResource("1_line")
 speaker = ""
 text = ""
 hold = 1.8
 stage = PackedStringArray("hank walk 272 205")
 
-[sub_resource type="Resource" id="L14"]
+[sub_resource type="Resource" id="L13"]
 script = ExtResource("1_line")
 speaker = ""
 text = ""
@@ -84,7 +80,7 @@ hold = 3.0
 sfx = "story_door_close.mp3"
 stage = PackedStringArray("hank hide")
 
-[sub_resource type="Resource" id="L15"]
+[sub_resource type="Resource" id="L14"]
 script = ExtResource("1_line")
 speaker = "瑪莎"
 text = "（替他敷上藥草，輕聲）你爸說得難聽，是因為他記得的事，比你知道的多。先別急著怪他。"
@@ -95,7 +91,7 @@ stage = PackedStringArray("player face martha")
 script = ExtResource("2_cut")
 id = "s2_home"
 once = "c_s2_home"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14")])
 transfer = PackedStringArray()
 setstep = 4
 party = PackedStringArray()

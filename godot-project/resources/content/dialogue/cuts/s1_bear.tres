@@ -6,10 +6,11 @@
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = ""
-text = "熊一掌橫掃。短劍飛進草叢，路德重重摔在濕冷的落葉上，肺裡的空氣全被擠了出去。"
+text = ""
 image = "black"
+hold = 1.2
+sfx = "hit_heavy_blunt.mp3"
 bgm = "stop"
-hold = 1.0
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
@@ -24,8 +25,8 @@ text = "（吸不到氣，手臂一撐就軟）……站起來……快站起來
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
-speaker = ""
-text = "（瑪琳的聲音、爸皺起的眉、亞倫那句「別走太深」——全在這一瞬間回到腦中。原來知道自己錯了，時間也不會倒回去。）"
+speaker = "路德"
+text = "（瑪琳……爸……。亞倫大哥也說過，別走太深。我明明……都聽到了。）"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
@@ -51,9 +52,17 @@ image = "res://assets/cg/cg_s1_bear.png"
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（寒光先落下。劍背重擊熊的前肢；第二劍劈在地面，泥土炸起。熊咆哮著徘徊兩圈，帶著不甘退回樹叢。）"
+text = ""
+hold = 1.0
+sfx = "hit_heavy_sword.mp3"
 
 [sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "路德"
+text = "（……熊……退走了？）"
+style = "scene"
+
+[sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "（收劍，一臉嫌麻煩）喂喂，這種地方，小鬼跑進來找死啊？"
@@ -62,40 +71,41 @@ bgm = "resume"
 hold = 0.4
 stage = PackedStringArray("alan at 585 660", "alan face player", "player face alan")
 
-[sub_resource type="Resource" id="L10"]
+[sub_resource type="Resource" id="L11"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（眼淚還掛在臉上）你是……每天躺在旅店屋簷下、還叫我幫你買麵包的亞倫大哥……！"
 
-[sub_resource type="Resource" id="L11"]
+[sub_resource type="Resource" id="L12"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "這種時候，不是應該先說謝謝嗎？而且那次的錢我有還吧。"
 
-[sub_resource type="Resource" id="L12"]
+[sub_resource type="Resource" id="L13"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "（伸手）……能站嗎？"
 stage = PackedStringArray("alan walk 612 658")
 hold = 0.6
 
-[sub_resource type="Resource" id="L13"]
+[sub_resource type="Resource" id="L14"]
 script = ExtResource("1_line")
 speaker = ""
 text = ""
 hold = 1.0
 
-[sub_resource type="Resource" id="L14"]
+[sub_resource type="Resource" id="L15"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（路德被一把拉起。亞倫沒有訓話，轉身往林子外走。）"
+text = ""
+hold = 1.4
 stage = PackedStringArray("alan walk 585 660")
 
 [resource]
 script = ExtResource("2_cut")
 id = "s1_bear"
 once = "c_s1_bear"
-lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14")])
+lines = Array[ExtResource("1_line")]([SubResource("L1"), SubResource("L2"), SubResource("L3"), SubResource("L4"), SubResource("L5"), SubResource("L6"), SubResource("L7"), SubResource("L8"), SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15")])
 transfer = PackedStringArray()
 setstep = -1
 party = PackedStringArray()

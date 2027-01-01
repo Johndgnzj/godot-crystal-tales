@@ -14,7 +14,8 @@ stage = PackedStringArray("player at 540 1206", "tina at 566 1118", "alan at 612
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = ""
-text = "（傍晚。公會外的路口，緹娜把一張蓋了紅印的委託書遞給亞倫。）"
+text = ""
+hold = 1.2
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
