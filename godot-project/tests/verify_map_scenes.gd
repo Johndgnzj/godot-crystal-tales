@@ -62,6 +62,7 @@ func _load_one(path: String) -> void:
 	var sid := ""
 	var spawns := {}
 	var exits := []
+	var cuts := []                      # 此場景會播的過場 id（進場過場＋觸發區）
 	var has_player := false
 	var has_bg := false
 	var player_box := Rect2()
@@ -74,12 +75,16 @@ func _load_one(path: String) -> void:
 		if i == 0:
 			sid = nm
 			spawns = props.get("spawns", {})
+			for c: Dictionary in props.get("cut_on_enter", []):
+				cuts.append(str(c["cut"]))
 		elif props.has("to_scene"):
 			exits.append({
 				"name": nm, "to_scene": str(props.get("to_scene", "")),
 				"spawn_id": str(props.get("spawn_id", "")), "enabled": bool(props.get("enabled", true)),
 				"pos": props.get("position", Vector2.ZERO), "rect": null,
 			})
+		if str(props.get("cut_id", "")) != "":
+			cuts.append(str(props["cut_id"]))
 		var shape: Variant = props.get("shape", null)
 		if shape is RectangleShape2D:
 			var owner_path := str(st.get_node_path(i, true))   # true＝取父節點路徑
@@ -105,10 +110,9 @@ func _load_one(path: String) -> void:
 		return
 	if not has_player:
 		_errors.append("%s 缺 Player 節點" % sid)
-	if not has_bg:
-		_errors.append("%s 缺 Background 節點" % sid)
 	_scenes[sid] = {
 		"spawns": spawns, "exits": exits, "path": path, "player_box": player_box,
+		"has_bg": has_bg, "cut_targets": _cut_targets(cuts),
 	}
 	_ok += 1
 
@@ -125,6 +129,8 @@ func _check_exits_vs_mapdef() -> void:
 				if _has_image(reg, m, k):
 					_errors.append("map-def 有 %s 且有圖，但找不到場景檔" % sid)
 				continue
+			if not _scenes[sid]["has_bg"]:      # 不在 map-def 的純 3D 室內（Home/Loft）沒有手繪底圖
+				_errors.append("%s 缺 Background 節點" % sid)
 			var have: Dictionary = {}          # 此場景所有 enabled 出口的目標
 			for ex in _scenes[sid]["exits"]:
 				if ex["enabled"] and ex["to_scene"] != "":
@@ -207,10 +213,11 @@ func _check_bfs() -> void:
 	var queue := [start]
 	while not queue.is_empty():
 		var cur: String = queue.pop_front()
+		var targets: Array = _scenes[cur]["cut_targets"].duplicate()
 		for ex in _scenes[cur]["exits"]:
-			if not ex["enabled"] or ex["to_scene"] == "":
-				continue
-			var t: String = ex["to_scene"]
+			if ex["enabled"]:
+				targets.append(ex["to_scene"])
+		for t: String in targets:
 			if _scenes.has(t) and not seen.has(t):
 				seen[t] = true
 				queue.append(t)
@@ -220,6 +227,18 @@ func _check_bfs() -> void:
 
 
 # ---- helpers ----
+## 過場播完會把玩家送去的場景（CutsceneEntry.transfer）；Home／Loft 只有這條路能進。
+func _cut_targets(cuts: Array) -> Array:
+	var out := []
+	for id: String in cuts:
+		var cut: Resource = load("res://resources/content/dialogue/cuts/%s.tres" % id)
+		if cut == null:
+			_errors.append("過場 %s 載入失敗" % id)
+		elif cut.transfer.size() >= 2:
+			out.append(cut.transfer[0])
+	return out
+
+
 func _scene_id(rc: String, k: String, m: Dictionary) -> String:
 	var sc: String = m.get("scene", "")
 	return sc if sc != "" else str(_regions[rc].get("scene_prefix", "")) + k.to_upper()

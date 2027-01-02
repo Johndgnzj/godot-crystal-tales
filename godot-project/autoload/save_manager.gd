@@ -96,8 +96,9 @@ const NO_COORD := -1.0
 ## 場景（芳蕾鎮 Town＋北礦 NMA-NMF＋東森 EFA-EFI），舊 tile 場景（Forest/Forest2/Mine/Cave）主線已不走、
 ## 待 CH1-15 封存，故白名單換成 painted 主線場景名。仍**不含** Title/Battle（讀檔不直接 resume 進戰鬥/標題）。
 ## 場景名對齊 SceneRouter.SCENE_PATHS 的 scene_id。
+## Loft（閣樓）刻意不列：只用來演 s2_night、沒有出口，會存到它代表那場戲已演完，讀檔要回家門口。
 const VALID_RESUME_SCENES := [
-	"Town", "Home", "Loft",
+	"Town", "Home",
 	"NMA", "NMB", "NMC", "NMD", "NME", "NMF",
 	"EFA", "EFB", "EFC", "EFD", "EFE", "EFF", "EFG", "EFH", "EFI",
 	"EFDA", "EFDB", "EFDC", "EFDD", "EFDE", "EFDF", "EFDG",
@@ -209,6 +210,9 @@ func load_game(slot: int = 0) -> bool:
 	GameState.result = "resume"
 	GameState.return_x = float(data.get("x", NO_COORD))
 	GameState.return_y = float(data.get("y", NO_COORD))
+	if scene_name != String(data.get("scene", "")):
+		GameState.return_x = NO_COORD      # 換了場景，舊座標不適用，站場景預設位置
+		GameState.return_y = NO_COORD
 
 	current_slot = target
 	return true
