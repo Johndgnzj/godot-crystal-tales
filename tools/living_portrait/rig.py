@@ -82,5 +82,9 @@ for i,r in RIG.items():
     for n,(x,y) in pos.items():
         g,p,a,t,ph,d,lag=r["L"].get(n) or ("head",r["neck"],0,1,0,FACE[n],0)
         ls+='\t\t\t["%s", Vector2(%d, %d), "%s", Vector2(%d, %d), %s, %s, %s, %s, %s],\n'%(n,x,y,g,*p,*map(float,(a,t,ph,d,lag)))
-    out+='\t"%s": {\n\t\t"size": Vector2(1086, 1448),\n\t\t"neck": Vector2(%d, %d),\n\t\t"breath": %s,\n\t\t"lid": %s,\n\t\t"glance": %s,\n\t\t"mouth": "%s",\n\t\t"layers": [\n%s\t\t],\n\t},\n'%(i,*r["neck"],float(r["breath"]),float(r["lid"]),float(r["glance"]),r["mouth"],ls)
+    fp=f"{HERE}/pos/{i}_faces.json"; fs=""   # 表情：只列有重畫的圖層位置
+    if os.path.exists(fp):
+        for n,f in json.load(open(fp)).items(): fs+='\t\t\t"%s": {"mouth": "%s", "lid": %s, "layers": {%s}},\n'%(n,f["mouth"],float(f["lid"]),", ".join('"%s": Vector2(%d, %d)'%(k,*v) for k,v in f["layers"].items()))
+        fs='\t\t"faces": {\n%s\t\t},\n'%fs
+    out+='\t"%s": {\n\t\t"size": Vector2(1086, 1448),\n\t\t"neck": Vector2(%d, %d),\n\t\t"breath": %s,\n\t\t"lid": %s,\n\t\t"glance": %s,\n\t\t"mouth": "%s",\n\t\t"layers": [\n%s\t\t],\n%s\t},\n'%(i,*r["neck"],float(r["breath"]),float(r["lid"]),float(r["glance"]),r["mouth"],ls,fs)
 s=s.rstrip(); assert s.endswith("}"); s=s[:-1]+out+"}\n"; open(G,"w").write(s)
