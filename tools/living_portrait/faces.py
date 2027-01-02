@@ -6,6 +6,8 @@ BOX={"ludo":(385,70,360),"marin":(355,118,380),"alan":(387,52,260),"hank":(395,5
 # 每種表情：mouth＝沒說話的嘴、lid＝眨眼時上眼皮落下幾像素；eye＝{l/r: (開口, 眼珠中心, 半徑, 整眼範圍)}；brow＝眉毛範圍。座標用 1086×1448。
 MOUTH={"ludo":[(522,326),(628,322),(628,372),(600,394),(545,394),(522,380)],
  "marin":[(508,416),(594,412),(594,455),(575,474),(530,474),(508,455)],"alan":[(488,243),(512,241),(528,237),(545,232),(560,234),(560,270),(548,290),(510,291),(490,274)],
+ "necro":[(514,376),(563,376),(563,402),(514,402)],
+ "goblin_chief":[(572,1090),(600,1060),(625,1030),(655,1008),(680,1008),(740,1040),(778,1040),(792,1052),(790,1110),(776,1138),(740,1142),(650,1135),(590,1135),(572,1125)],
  "hank":[(498,306),(600,300),(602,336),(500,342)],"martha":[(506,370),(580,370),(580,410),(506,410)],"tina":[(490,308),(560,306),(560,340),(540,350),(496,350)]}
 FACES={"ludo":{
 "serious":dict(mouth="shut",lid=12,eye={
@@ -72,16 +74,28 @@ FACES={"ludo":{
  "l":([(428,262),(433,258),(440,255),(448,253),(458,253),(466,255),(470,259),(474,264),(473,269),(468,272),(458,274),(448,276),(440,275),(433,271)],(455.5,259.5),(16,15.5),[(412,262),(416,250),(424,241),(440,237),(455,236.5),(472,240),(480,252),(480,266),(470,276),(450,280),(435,278),(422,268)]),
  "r":([(541,247),(545,241),(551,236),(558,232),(566,229),(575,228),(584,229),(590,232),(588,238),(584,243),(577,247),(569,249.5),(558,251),(548,250)],(564,236.5),(15.5,15),[(528,238),(533,226),(545,218),(560,214.5),(575,213.5),(592,214),(604,222),(600,234),(590,246),(575,251),(560,254.5),(545,253),(532,247)])},brow={
  "r":[(511,219),(520,213),(540,204),(565,196),(591,196),(590,200),(570,204),(550,211),(530,218),(515,222.5)]}),
+"worry":dict(mouth="shut",lid=14,eye={
+ "l":([(428,262),(432,257),(438,253),(447,250.5),(457,250),(465,251),(470,255),(474,261),(474,268),(469,271),(458,274),(448,276),(440,275),(433,271)],(456,260),(16,16),[(412,262),(416,250),(425,241),(436,238),(450,234.5),(462,234.5),(473,241),(480,256),(480,268),(470,277),(450,281),(435,279),(422,270)]),
+ "r":([(541,248),(545,242),(551,236),(558,231.5),(568,230),(578,230.5),(588,233),(590.5,236),(590,243),(585,248),(577,251),(567,253),(555,254),(547,252)],(564,240),(15.5,15.5),[(529,236),(534,224),(545,218),(560,217),(575,217),(594,220),(608,227),(600,238),(590,250),(575,255),(555,257.5),(543,256),(531,249)])},brow={
+ "r":[(512,191),(518,192),(535,197),(560,202),(595,208),(595,211),(570,209.5),(545,208),(525,205),(515,199)]}),
+},"necro":{
+"sad":dict(mouth="shut",lid=6,eye={
+ "l":([(471,323),(478,321.5),(488,321.5),(497,322.5),(502,324.5),(496,329),(487,331.5),(480,331.5),(475,328)],(488.5,325),(6.5,7),[(459,321),(475,317.5),(495,317.5),(508,324),(502,333),(482,337),(468,331)]),
+ "r":([(540,317),(546,312),(556,309.5),(568,307),(576,305.5),(573,311),(567,316),(558,319),(548,319)],(558,313.5),(6.5,6.5),[(533,318),(540,309),(555,305),(570,303),(584,301),(582,309),(574,318),(560,323),(540,322)])},brow={}),
+},"goblin_chief":{
+"sad":dict(mouth="shut",lid=12,eye={
+ "l":([(646,934),(655,935),(670,935.5),(690,934.5),(700,933),(707,933),(704,941),(697,947),(685,950),(672,949),(660,944),(650,938)],(688,940),(19,12),[(604,914),(640,914),(700,916),(722,922),(722,944),(704,957),(670,958),(640,950),(612,930)]),
+ "r":([(803,945),(812,945.5),(822,944),(820,951),(815,957),(810,953)],(816,950),(4,5),[(796,936),(828,938),(826,950),(818,960),(806,954)])},brow={}),
 },
 }
-LAYERS=["face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_l","brow_r","mouth_open","mouth_shut"]
+LAYERS=["face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_l","brow_r","mouth_open","mouth_shut","hair"]
 
 
 def full(c,name):
     """讀一張表情底圖，換成全身圖座標並對齊 07_eyes；頭部特寫以外沿用 07_eyes。"""
     e=c.__dict__.setdefault("e7",None)
     if e is None: e=c.e7=c.gem("07_eyes") if os.path.exists(f"{os.path.dirname(src(c.id))}/gemini/07_eyes.png") else place(c,"00_head",c.G)   # 緹娜沒有 07_eyes，用 Codex 的光頭圖
-    return place(c,name,e)
+    return getattr(c,"shade",lambda i: i)(place(c,name,e))   # 死靈術士的臉在兜帽陰影裡
 
 
 def place(c,name,e):
@@ -102,7 +116,9 @@ def build(c,name,bald):
     f=FACES[c.id][name]; e,t=full(c,name),full(c,name+"_talk"); keep=c.L,c.col; c.L=OrderedDict(); c.col=e
     zone=np.maximum.reduce([poly(q[3],1) for q in f["eye"].values()]+[poly(q,1) for q in f["brow"].values()]+[poly(MOUTH[c.id],1)])
     near=lambda i: blur(shrink(((np.abs(e-i).max(2)<45)&(key(e)>.95)).astype(np.float32),2),1)*(1-np.clip(zone*9,0,1))
-    bald=c.match(bald,near(bald),12); t=c.match(t,near(t),12); a=grow(keep[0]["face"][...,3]/255,5)
+    whole=bald is None; t=c.match(t,near(t),12); bald=t if whole else c.match(bald,near(bald),12); a=keep[0]["face"][...,3]/255   # whole＝沒有無五官的底圖（哥布林頭目），眼、嘴整塊替換
+    if c.id!="necro": a=grow(a,5)   # 大喊時下巴比較寬
+    if whole: zone=np.maximum.reduce([poly(q[3],1) for q in f["eye"].values()])
     c.put("face",despill(mix(e,bald,blur(grow(zone,1),1))),np.minimum(a,key(e)))
     for k,(op,ce,ra,zo) in f["eye"].items():
         c.eye(k,op,ce,ra,zo,bald,t); op=np.array(op,float); l,q=op[op[:,0].argmin()],op[op[:,0].argmax()]
@@ -110,7 +126,8 @@ def build(c,name,bald):
         c.L["face"][...,:3]=mix(c.L["face"][...,:3],e,s*low); c.L["lash_"+k][...,3]*=1-low; c.put("shut_"+k,t,poly(zo,1.5))
     for k,q in f["brow"].items(): c.feature("brow_"+k,e,q,bald)
     m=poly(MOUTH[c.id],1.5); o,s=(e,t) if f["mouth"]=="open" else (t,e)
-    for n,i in (("mouth_open",o),("mouth_shut",s)): c.put(n,i,matte(i,bald,8,26)*m)
+    for n,i in (("mouth_open",o),("mouth_shut",s)): c.put(n,despill(i),(key(i) if whole else matte(i,bald,8,26))*m)
+    if hasattr(c,"wisp"): c.put("hair",keep[1],np.maximum(keep[0]["hair"][...,3]/255,c.wisp))   # 死靈術士平常的細髮絲畫在臉上，換表情時改放頭髮層
     L=c.L; c.L,c.col=keep; return L
 
 
@@ -130,7 +147,7 @@ def main():
         return
     mod=__import__(cid); c=mod.c; out=f"{REPO}/godot-project/assets/ui/portrait_live/{cid}/faces"; info={}; saved(c,mod.ORDER); base=c.L; sheet=[c.comp([n for n in mod.ORDER if n not in ("shut_l","shut_r","mouth_shut")])]
     for name,f in FACES[cid].items():
-        c.L=build(c,name,getattr(c,"bald",None) if cid=="tina" else c.gem("01_bald")); pos=c.save([n for n in LAYERS if n in c.L],out=f"{out}/{name}",index=False); info[name]=dict(mouth=f["mouth"],lid=f["lid"],layers=pos)
+        c.L=build(c,name,getattr(c,"bald",None) if cid in ("tina","necro","goblin_chief") else c.gem("01_bald")); pos=c.save([n for n in LAYERS if n in c.L],out=f"{out}/{name}",index=False); info[name]=dict(mouth=f["mouth"],lid=f["lid"],layers=pos)
         c.L={**base,**c.L}
         for hide in (("shut_l","shut_r","mouth_open"),("white_l","white_r","iris_l","iris_r","lid_l","lid_r","lash_l","lash_r","mouth_shut")): sheet.append(c.comp([n for n in mod.ORDER if n not in hide]))
         c.L=base
