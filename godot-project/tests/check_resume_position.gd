@@ -75,6 +75,19 @@ func _run() -> void:
 	sm.save_game()
 	_expect(_saved(sm, slot).get("scene") == "Town", "標題畫面存檔不覆寫場景")
 
+	# --- 閣樓只用來演出、沒有出口：演完切回鎮上的途中關遊戲，讀檔要回家門口，不能困在閣樓 ---
+	gs.flags["ch1_step"] = 4
+	await _go("Loft", "start")
+	_expect(ds.is_busy(), "閣樓的夜晚播放中")
+	while ds.is_busy():
+		ds.advance()
+	for i in 120:
+		await process_frame
+	_expect(current_scene.scene_id == "Town" and ds.is_busy(), "已切回鎮上，隔天早上播放中")
+	await _resume(sm, slot)
+	_expect(current_scene.scene_id == "Town", "讀檔回到鎮上（得到 %s）" % current_scene.scene_id)
+	_expect(_player().global_position.distance_to(current_scene.spawns["home"]) < 2.0, "站在家門口（%s）" % _player().global_position)
+
 	sm.delete_save(slot)
 	print("=== %s ===" % ("RESUME_POSITION OK" if _fail == 0 else "RESUME_POSITION FAIL（%d）" % _fail))
 	quit(0 if _fail == 0 else 1)
