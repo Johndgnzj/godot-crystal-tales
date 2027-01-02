@@ -1,8 +1,8 @@
 """表情圖層：python3 tools/living_portrait/faces.py <id> --input 產生輸入圖；不加 --input 由 live/faces/ 拆出各表情的臉部圖層。
-頭部特寫與全身圖的換算：全身圖座標 = BOX 左上角 + 特寫座標 / 3。"""
+頭部特寫與全身圖的換算：全身圖座標 = BOX 左上角 + 特寫座標 × N / 1080（BOX＝左, 上, 邊長 N）。"""
 import sys
 from kit import *
-BOX={"ludo":(385,70)}; N=360
+BOX={"ludo":(385,70,360),"marin":(355,118,380),"alan":(387,52,260),"hank":(395,58,340),"martha":(382,137,310),"necro":(391,140,290),"goblin_chief":(340,650,560),"tina":(315,10,400)}
 # 每種表情：mouth＝沒說話的嘴、lid＝眨眼時上眼皮落下幾像素；eye＝{l/r: (開口, 眼珠中心, 半徑, 整眼範圍)}；brow＝眉毛範圍。座標用 1086×1448。
 MOUTH={"ludo":[(522,326),(628,322),(628,372),(600,394),(545,394),(522,380)]}
 FACES={"ludo":{
@@ -34,7 +34,7 @@ def full(c,name):
     """讀一張表情底圖，換成全身圖座標並對齊 07_eyes；頭部特寫以外沿用 07_eyes。"""
     e=c.__dict__.setdefault("e7",None)
     if e is None: e=c.e7=c.gem("07_eyes")
-    i=cv2.imread(f"{os.path.dirname(src(c.id))}/faces/{name}.png").astype(np.float32); x,y=BOX[c.id]; k=i.shape[0]/N
+    i=cv2.imread(f"{os.path.dirname(src(c.id))}/faces/{name}.png").astype(np.float32); x,y,N=BOX[c.id]; k=i.shape[0]/N
     if k>2: i=cv2.resize(i,(N*2,N*2),interpolation=cv2.INTER_AREA); k=2   # 底圖大小不一，先統一
     i=cv2.warpAffine(i,np.float32([[1/k,0,x-.5+.5/k],[0,1/k,y-.5+.5/k]]),(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE); w=np.eye(2,3,dtype=np.float32)
     g=lambda q: cv2.cvtColor(np.clip(q,0,255).astype(np.uint8),cv2.COLOR_BGR2GRAY)
@@ -63,11 +63,10 @@ def build(c,name,bald):
 
 
 def main():
-    cid=sys.argv[1]; x,y=BOX[cid]; out=os.path.dirname(src(cid))+"/faces"; os.makedirs(out,exist_ok=True)
-    if "--input" in sys.argv:
-        i=cv2.imread(f"{os.path.dirname(src(cid))}/gemini/07_eyes.png"); k=i.shape[1]/W
-        M=np.float32([[k/3,0,(x+1/6)*k],[0,k/3,(y+1/6)*k]])
-        cv2.imwrite(out+"/00_head.png",cv2.warpAffine(i,M,(N*3,N*3),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))
+    cid=sys.argv[1]; x,y,N=BOX[cid]; out=os.path.dirname(src(cid))+"/faces"; os.makedirs(out,exist_ok=True)
+    if "--input" in sys.argv:   # 沒有 07_eyes 的角色（緹娜）先裁有頭髮的原圖，再由 Codex 改成光頭的 00_head
+        f=f"{os.path.dirname(src(cid))}/gemini/07_eyes.png"; n="00_head" if os.path.exists(f) else "00_hair"; i=cv2.imread(f if n=="00_head" else src(cid)+"/00_input.png"); k=i.shape[1]/W; s=N/1080
+        cv2.imwrite(f"{out}/{n}.png",cv2.warpAffine(i,np.float32([[k*s,0,(x+s/2)*k],[0,k*s,(y+s/2)*k]]),(1080,1080),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE))
         return
     mod=__import__(cid); c=mod.c; out=f"{REPO}/godot-project/assets/ui/portrait_live/{cid}/faces"; info={}; base=c.L; sheet=[c.comp([n for n in mod.ORDER if n not in ("shut_l","shut_r","mouth_shut")])]
     for name,f in FACES[cid].items():
@@ -76,7 +75,7 @@ def main():
         for hide in (("shut_l","shut_r","mouth_open"),("white_l","white_r","iris_l","iris_r","lid_l","lid_r","lash_l","lash_r","mouth_shut")): sheet.append(c.comp([n for n in mod.ORDER if n not in hide]))
         c.L=base
     json.dump(info,open(f"{HERE}/pos/{cid}_faces.json","w"))
-    x,y=BOX[cid]; s=[cv2.resize(i[y-50:y+370,x-20:x+380],None,fx=1.2,fy=1.2,interpolation=cv2.INTER_CUBIC) for i in sheet]
+    s=[cv2.resize(i[max(y-50,0):y+N+10,x-20:x+N+20],None,fx=1.2,fy=1.2,interpolation=cv2.INTER_CUBIC) for i in sheet]
     cv2.imwrite(f"{TMP}/{cid}_faces.png",np.vstack([np.hstack([s[0]]+s[1::2]),np.hstack([s[0]]+s[2::2])])); print(f"{TMP}/{cid}_faces.png")
 
 
