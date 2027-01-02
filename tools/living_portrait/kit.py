@@ -50,6 +50,9 @@ class Char:
         k=np.clip(known,0,1)[...,None]; d=(s.col-c)*k; n=cv2.GaussianBlur(k[...,0],(0,0),sig)[...,None]+1e-4
         return np.clip(c+(cv2.GaussianBlur(d,(0,0),sig)+1e-4*d.sum((0,1))/k.sum())/n*key(c)[...,None],0,255)
     def put(s,n,c,a): s.L[n]=np.dstack([np.clip(c,0,255),np.clip(a,0,1)*255]).astype(np.float32)
+    def erase(s,ns,ps):
+        for n in ns:
+            for p in ps: s.L[n][...,3]*=1-poly(p,.6)
     def comp(s,ns,bg=(215,205,200),tf={}):
         o=np.full((H,W,3),bg,np.float32)
         for n in ns:

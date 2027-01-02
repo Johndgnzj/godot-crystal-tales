@@ -33,6 +33,7 @@ t=inpaint(l[...,:3],poly([(x+(x-575)*.12,y) for x,y in tie],0),6); l[...,:3]=mix
 c.lay("strap",strap,[medal,belt]); c.lay("medal",medal)
 c.lay("hem",[(345,950),(400,890),(780,930),(784,1036),(658,1082),(612,980),(570,1079),(460,1036),(345,990)],[belt,handl],na)
 c.lay("belt",belt,[handl,fold]); c.lay("folder",fold,[hand]); c.lay("hand_r",hand); c.lay("hand_l",handl,extra=1-np.maximum(poly([(413,914),(450,899),(489,917),(496,963),(432,920)],.7),poly([(403,963),(458,984),(481,989),(453,1005),(424,976)],.7)))
+c.erase(("bangs_l", "bangs_r"),[[(521, 197), (548, 197), (548, 216), (521, 216)], [(588, 221), (597, 221), (596, 241), (588, 241)]])   # 瀏海上殘留的眉毛筆觸，換表情時會露出來
 ORDER=["hair_back","legs","skirt","arm_l","arm_r","body","tie","strap","medal","hem","belt","hand_l","folder","hand_r","face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_r","mouth_open","mouth_shut","bangs_l","bangs_r"]
 PAD=("legs",)
 if __name__=="__main__":
