@@ -15,26 +15,31 @@ stage = PackedStringArray("player face bear")
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（蜂蜜到手了。……這個聲音，我記得。）"
+face = "serious"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（前腳那道劍痕……是亞倫大哥留下的。肩膀早就好了，怎麼又痛起來了。）"
+face = "worry"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（壓低聲音）可以放下蜂蜜，慢慢退。"
+face = "worry"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "不。（拔劍，這次沒有往前衝）妳看左邊。我把牠引開——牠抬掌的時候，攻擊前腳。別追，牠退就讓牠退。"
+face = "serious"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（抽出武器）好。這次，我在。"
+face = "serious"
 
 [resource]
 script = ExtResource("2_entry")

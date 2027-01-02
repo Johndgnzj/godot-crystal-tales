@@ -11,16 +11,19 @@ text = "（洞熊倒下，崩石隨著牠的重量嘩啦鬆開，露出一道向
 script = ExtResource("1_pkg4r")
 speaker = "瑪琳"
 text = "這股味道……和那天，我們遇上那東西的時候一模一樣。"
+face = "serious"
 
 [sub_resource type="Resource" id="Resource_5ypnl"]
 script = ExtResource("1_pkg4r")
 speaker = "路德"
 text = "下面有東西。骷髏、洞熊……都是被它從這裡……"
+face = "serious"
 
 [sub_resource type="Resource" id="Resource_v7kiy"]
 script = ExtResource("1_pkg4r")
 speaker = "路德"
 text = "（亞倫大哥……當年擋在我面前的，是不是也和這底下的東西有關？）"
+face = "worry"
 
 [sub_resource type="Resource" id="Resource_reb33"]
 script = ExtResource("1_pkg4r")

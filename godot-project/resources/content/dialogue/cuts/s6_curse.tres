@@ -32,6 +32,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（胸口的記號驟然發燙，淡綠的光在他面前撐開一層薄薄的屏障）唔——這光、是……？"
 image = "res://assets/cg/cg_s6_curse.png"
+face = "pain"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
@@ -45,18 +46,21 @@ stage = PackedStringArray("marin lie", "player face marin")
 script = ExtResource("1_line")
 speaker = "路德"
 text = "瑪琳！！……妳的手腕……這黑色的是什麼？"
+face = "worry"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "瑪琳！瑪琳！——（猛然抬頭）你知道這是什麼對吧？救她！"
 stage = PackedStringArray("player face necro")
+face = "pain"
 
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
 speaker = "死靈術士"
 text = "（看見咒印的瞬間，準備反擊的手停住了）……我要是救得了，就不會在這裡了。（望向路德胸前未熄的綠光）你有『加護』，她沒有。現在——她跟我一樣了。"
 bgm = "resume"
+face = "sad"
 
 [sub_resource type="Resource" id="L9"]
 script = ExtResource("1_line")
@@ -82,6 +86,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（抱起瑪琳）撐著，我帶妳回家。（望向另一端裂開的黑暗礦道，冷風從地底吹上來）……亞倫大哥。再等我一下。"
 stage = PackedStringArray("necro hide", "player walk 560 505")
+face = "serious"
 
 [sub_resource type="Resource" id="L13"]
 script = ExtResource("1_line")

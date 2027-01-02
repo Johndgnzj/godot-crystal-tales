@@ -24,6 +24,7 @@ text = "昨天角度不對！公會貼了告示——東之森有魔物。我去
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "哥，等等——媽叫你劈的柴還在後院！亞倫大哥也說森林最近不對勁——喂，路德！"
+face = "angry"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
@@ -42,6 +43,7 @@ stage = PackedStringArray("player face marin")
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "哥哥是大笨蛋ーーーーー！！！！"
+face = "angry"
 
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
@@ -54,6 +56,7 @@ stage = PackedStringArray("player face 900 940", "marin face 560 950")
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（嘆氣）什麼勇者的日常……才怪。"
+face = "angry"
 
 [resource]
 script = ExtResource("2_entry")

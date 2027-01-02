@@ -9,6 +9,7 @@ speaker = "路德"
 text = "（亞倫大哥出鎮了……再不走，就跟丟了。）"
 hold = 0.5
 stage = PackedStringArray("player face 753 120")
+face = "worry"
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
@@ -22,17 +23,20 @@ bgm = "stop"
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（煙囪在冒煙……媽大概在煮晚飯了。）"
+face = "sad"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "……下次要走，先說一聲。"
 hold = 0.5
+face = "sad"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（握緊舊劍）……對不起，媽。"
+face = "sad"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
@@ -40,6 +44,7 @@ speaker = "路德"
 text = "（熊留下的瘀青還在痛。……沒關係。這次，我準備好了。）"
 bgm = "resume"
 stage = PackedStringArray("player face 753 120")
+face = "serious"
 
 [resource]
 script = ExtResource("2_cut")

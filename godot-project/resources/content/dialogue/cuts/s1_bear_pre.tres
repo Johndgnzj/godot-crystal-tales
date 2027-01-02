@@ -16,21 +16,25 @@ speaker = "路德"
 text = "（……路中間，有東西在動。）"
 hold = 0.6
 stage = PackedStringArray("player face 642 700")
+face = "serious"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（腳步釘在原地）……那、那麼大隻……"
+face = "worry"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（牠還沒發現我。現在慢慢退回去……誰也不會知道，我在這裡怕過。）"
+face = "worry"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（握緊短劍）……不行。我是要成為冒險者的人。區區一隻熊——怎麼能怕！"
+face = "serious"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")

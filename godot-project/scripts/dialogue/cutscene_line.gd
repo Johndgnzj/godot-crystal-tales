@@ -21,10 +21,14 @@ extends Resource
 ##   - sfx：這一行出現時播的音效檔名。
 ##   - bgm："stop"＝音樂淡出、"resume"＝接回，其他＝切到該曲。
 ##   - stage：場景人物的動作，由 WorldScene 執行（語法見 world_scene.gd 的 _run_stage）。
+##
+## v3.7（2027-01-02）face：說這句時的表情（docs/pipeline/對話立繪分層流程.md）；空＝平常的臉，
+##   該角色還沒畫這種表情時也用平常的臉。
 ## 各欄皆有安全預設值，未填的既有 .tres 行為完全不變。
 
 @export var speaker: String = ""
 @export_multiline var text: String = ""
+@export_custom(PROPERTY_HINT_ENUM_SUGGESTION, "serious,worry,sad,pain,angry,shout") var face: String = ""
 @export var image: String = ""
 @export var style: String = ""
 @export var hold: float = 0.0
@@ -37,6 +41,7 @@ static func from_dict(d: Dictionary) -> CutsceneLine:
 	var r := CutsceneLine.new()
 	r.speaker = str(d.get("speaker", ""))
 	r.text = str(d.get("text", ""))
+	r.face = str(d.get("face", ""))
 	r.image = str(d.get("image", ""))
 	r.style = str(d.get("style", ""))
 	r.hold = float(d.get("hold", 0.0))

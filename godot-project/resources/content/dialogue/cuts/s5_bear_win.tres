@@ -7,6 +7,7 @@
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（喘著氣，直到確定熊不會再回來，才慢慢放下劍）……我贏了。這次，我沒有逃。"
+face = "serious"
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")

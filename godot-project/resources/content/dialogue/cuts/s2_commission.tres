@@ -37,6 +37,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（發燙……？）"
 stage = PackedStringArray("shea walk 536 1060")
+face = "worry"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
@@ -50,6 +51,7 @@ script = ExtResource("1_line")
 speaker = "緹娜"
 text = "北方礦山。二十年前封閉的礦坑，最近夜裡有人聽見怪聲。……只是調查，看到什麼就回來說，別逞強。"
 stage = PackedStringArray("shea hide")
+face = "serious"
 
 [sub_resource type="Resource" id="L9"]
 script = ExtResource("1_line")
@@ -76,12 +78,14 @@ script = ExtResource("1_line")
 speaker = "緹娜"
 text = "……每次都這樣，連頭也不回。"
 stage = PackedStringArray("alan hide", "tina face 590 740")
+face = "worry"
 
 [sub_resource type="Resource" id="L13"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（手搭上父親的舊劍，躲在轉角）……跟上去。這次，我不會扯後腿。"
 stage = PackedStringArray("player face 590 740")
+face = "serious"
 
 [resource]
 script = ExtResource("2_cut")

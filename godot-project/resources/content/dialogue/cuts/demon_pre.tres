@@ -12,6 +12,7 @@ text = "（低沉的咆哮迴盪在洞穴深處──）"
 script = ExtResource("1_2kq2n")
 speaker = "亞倫"
 text = "趴下！路德──這傢伙不是這裡該有的東西！"
+face = "shout"
 
 [sub_resource type="Resource" id="Resource_m2k75"]
 script = ExtResource("1_2kq2n")

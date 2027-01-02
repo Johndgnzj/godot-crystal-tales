@@ -1,11 +1,12 @@
 # 規格：對話／過場／觸發／撿取資料格式
 
-- Spec 版本: v3.6
+- Spec 版本: v3.7
 - 對應 GDevelop 原始碼快照: `reference/gdevelop/build_cq2.py`（2026-07 快照）L941-1015（DLG）、
   L1016-1036（CUTS）、L1302-1306（matchWhen）、L1564-1566（openOwnerCmd）、L1575-1582（buildIntCmds）、
   L1859-1864（室外 NPC 對話）；其餘段落（劇情佇列/出口/觸發區/pickups）行號仍對應 v1.1 舊快照，待全面校對
 - 狀態: 定案
 - 用途: MOD-A（對話/劇情）、MOD-B（撿取/觸發）實作依據
+- v3.7 變更記錄（2027-01-02）：`CutsceneLine` 新增 `face`（說這句時的立繪表情），第一章過場已標 15 組、114 句。
 - v3.6 變更記錄（2027-01-02）：`stage` 新增 `slide`（移動但不轉身）、`lie`（倒地），隊員與地圖事件魔物可被點名接手，無 3D 角色圖的魔物用戰鬥圖上場；
   `view` 各地圖通用 `dim`／`lit`，芳蕾鎮另有 `night`／`day`；`style` 新增 `dawn`（CG 由夜色轉晨光）；`__lose__` 改由希雅修女開口。
 - v3.5 變更記錄（2027-01-01，第一章演出節奏；皆為 Godot 端新增，預設值下舊資料行為不變）：(1) `CutsceneLine` 新增
@@ -267,6 +268,7 @@ pickups: [
 | 欄位 | 語意 |
 |---|---|
 | `CutsceneLine.hold: float` | 幾秒內不能翻頁。`text` 為空或 `style="timecard"` 時，時間到自動進下一行 |
+| `CutsceneLine.face: String`（v3.7） | 立繪表情：`serious` 嚴肅、`worry` 擔心害怕、`sad` 悲傷、`pain` 痛苦、`angry` 生氣吐槽、`shout` 急迫大喊；空＝平常的臉。該角色還沒畫的表情也用平常的臉 |
 | `CutsceneLine.sfx: String` | 這一行出現時播放的音效檔名（`assets/sfx/`） |
 | `CutsceneLine.bgm: String` | `stop`＝淡出、`resume`＝恢復、其他＝換成該檔。過場結束一律恢復 |
 | `CutsceneLine.stage: PackedStringArray` | 走位指令，依序執行：`<誰> at x y`、`<誰> walk x y`、`<誰> face player／<誰>／x y`、`<誰> slide x y`（後退，不轉身）、`<誰> lie`（倒地）、`<誰> hide`、`player walk x y 速度`（px/s）、`view <鏡位> <秒數>`（場景的 3D 節點要提供 `view()`，例 `loft_3d.gd`；秒數省略＝直接切；`dim`／`lit` 各地圖通用，鎮上另有 `night`／`day`）。誰＝`player`、場上 NPC id、隊員或事件魔物（由過場接手）、或角色圖名稱（臨時登場；沒有 3D 圖的魔物用 `foe_<名>_N.png`，多隻在名字後加數字）。座標為場景 2D 像素 |

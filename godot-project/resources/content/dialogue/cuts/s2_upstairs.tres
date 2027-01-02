@@ -15,21 +15,25 @@ script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（壓低聲音）哥。爸講話就是那樣，你別往心裡去。"
 stage = PackedStringArray("marin face player")
+face = "worry"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "你沒回來的時候，他在門口站了一個下午。"
+face = "serious"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "……一個下午？"
+face = "sad"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "下次真的要去，至少叫上我。你一個人，我才不放心。"
+face = "worry"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
