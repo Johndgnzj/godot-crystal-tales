@@ -12,11 +12,13 @@ text = "路德！你總算肯出房門了。"
 script = ExtResource("1_kxqxs")
 speaker = "瑪琳"
 text = "……亞倫先生的事，不是你的錯。"
+face = "worry"
 
 [sub_resource type="Resource" id="Resource_kfu2b"]
 script = ExtResource("1_kxqxs")
 speaker = "路德"
 text = "瑪琳。我決定了——我要成為真正的冒險者，查出那天的真相。"
+face = "serious"
 
 [sub_resource type="Resource" id="Resource_who7y"]
 script = ExtResource("1_kxqxs")

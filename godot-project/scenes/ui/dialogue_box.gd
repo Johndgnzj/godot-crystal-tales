@@ -119,7 +119,10 @@ func _on_line_changed(speaker: String, text: String) -> void:
 	_speaker_label.text = speaker
 	_text_label.text = text
 	_set_portrait(speaker)
-	if _live: _live.talk(text)
+	if _live:
+		var line := DialogueSystem.current_cutscene_line()
+		_live.set_face(line.face if line else "")
+		_live.talk(text)
 	_apply_cutscene_visual()
 
 

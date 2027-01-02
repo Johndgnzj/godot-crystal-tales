@@ -50,6 +50,9 @@ class Char:
         k=np.clip(known,0,1)[...,None]; d=(s.col-c)*k; n=cv2.GaussianBlur(k[...,0],(0,0),sig)[...,None]+1e-4
         return np.clip(c+(cv2.GaussianBlur(d,(0,0),sig)+1e-4*d.sum((0,1))/k.sum())/n*key(c)[...,None],0,255)
     def put(s,n,c,a): s.L[n]=np.dstack([np.clip(c,0,255),np.clip(a,0,1)*255]).astype(np.float32)
+    def erase(s,ns,ps):
+        for n in ns:
+            for p in ps: s.L[n][...,3]*=1-poly(p,.6)
     def comp(s,ns,bg=(215,205,200),tf={}):
         o=np.full((H,W,3),bg,np.float32)
         for n in ns:
@@ -80,7 +83,7 @@ class Char:
                 x=e+i*side
                 if 0<=x<W: c[y,x]=s.col[y,e-side*min(4+i,len(xs)-1)]; add[y,x]=True
         return np.where(add[...,None],cv2.GaussianBlur(c,(0,0),1.4),c),np.where(add,1,a)
-    def save(s,order,pad=(),out=None):
+    def save(s,order,pad=(),out=None,index=True):
         out=out or f"{REPO}/godot-project/assets/ui/portrait_live/{s.id}"; os.makedirs(out,exist_ok=True); pos={}
         for f in os.listdir(out):
             if f.endswith(".png") and f[:-4] not in order: os.remove(f"{out}/{f}")
@@ -88,7 +91,8 @@ class Char:
             l=np.clip(s.L[n],0,255).astype(np.uint8); ys,xs=np.where(l[...,3]>4); x0,y0,x1,y1=max(xs.min()-2,0),max(ys.min()-2,0),min(xs.max()+3,W),min(ys.max()+3,H); c=l[y0:y1,x0:x1]
             if n in pad: c=np.vstack([c,c[-2:-26:-1]])   # 底部多留一段，擺動時不會露出下緣
             cv2.imwrite(f"{out}/{n}.png",c); pos[n]=[int(x0),int(y0)]
-        json.dump(pos,open(f"{HERE}/pos/{s.id}.json","w"))
+        if index: json.dump(pos,open(f"{HERE}/pos/{s.id}.json","w"))
+        return pos
     # ---- 通用拆法
     def lay(s,n,p,hid=(),fill=None,f=.8,hf=1.2,alpha=None,r=5,extra=None):
         """p＝整層的完整範圍；hid＝其中被別層遮住的地方，用 fill（補畫圖，None＝就近推補）填滿。"""

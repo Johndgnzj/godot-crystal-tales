@@ -27,6 +27,7 @@ c.stack([("cape",(Y>275)*1.,None),("neck",[(440,240),(610,240),(600,330),(560,40
 ma=np.maximum(poly(ML,1.2),poly(MR,1.2)); A2=mix(c.col,arm,np.maximum(ma,(1-c.A)))
 c.put("arm_l",despill(A2),AL); c.put("arm_r",despill(A2),AR)
 c.stack([("mantle_l",ML,None),("mantle_r",MR,None),("clasp",CL,None)])
+c.erase(("hair_l", "hair_r"),[[(447, 191), (458, 189.5), (470, 190.5), (496, 188), (496, 198), (462, 200), (450, 197)], [(515, 183), (521, 178.8), (527, 175.5), (540, 170), (540, 177), (517, 188)], [(542, 167), (551, 165), (559, 163), (561, 166), (553, 169), (543, 173)]])   # 瀏海上殘留的眉毛筆觸，換表情時會露出來
 ORDER=["hair_back","cape","neck","legs","torso","sword","flap","belt","pouch","arm_l","arm_r","mantle_l","mantle_r","clasp","face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_l","brow_r","mouth_open","mouth_shut","hair_r","hair_l"]
 PAD=("cape","legs","mantle_l","sword")
 if __name__=="__main__":

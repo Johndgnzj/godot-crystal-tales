@@ -12,26 +12,31 @@ text = "（推門進來）你總算沒鎖門。"
 script = ExtResource("1_line")
 speaker = "路德"
 text = "……鎖壞了。"
+face = "sad"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "那也算進步。（在床沿坐下）你打算在這裡等多久？等亞倫大哥自己回來，還是等總部替你找到答案？"
+face = "serious"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "……麵包，我每天都有買。放到硬了，他還是沒回來。（停頓）是我害他留在那裡。"
+face = "sad"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "你跟去，是錯的。（直視他）可是叫你回來，是亞倫大哥自己決定的。他拚了命讓你帶回來的消息，你要丟在這個房間裡嗎？"
+face = "serious"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（握緊膝上的手）……他叫我回報公會，我回報了。沒有人來。（抬起頭）那就我去。我要去登錄，當真正的冒險者，把亞倫大哥找回來。"
+face = "serious"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")

@@ -14,11 +14,13 @@ stage = PackedStringArray("player face alan")
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（望著前面的背影）……剛剛只用了兩劍。"
+face = "serious"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（我喊救命的時候……他已經站在我前面了。）"
+face = "serious"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")

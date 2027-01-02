@@ -15,6 +15,7 @@ script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（哥，帳篷裡……好像有小小的眼睛在看我們。）"
 stage = PackedStringArray("player face 780 440")
+face = "worry"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
@@ -28,6 +29,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "……那隻特別大。牠是頭目！"
 stage = PackedStringArray("goblin_chief face player", "player face goblin_chief")
+face = "serious"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
@@ -38,6 +40,7 @@ text = "人類。停。（刀尖在泥地上劃出一條線）這裡，我們的
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（愣住）……你會說話？"
+face = "worry"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
@@ -48,11 +51,13 @@ text = "以前，住山裡。山底下，有東西，夜裡叫。叫一晚，少
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（壓低聲音）哥，牠說的山……是礦山。"
+face = "worry"
 
 [sub_resource type="Resource" id="L9"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（握緊劍柄）那你們就跑來搶路人的東西？森林外面就是我們的鎮子！"
+face = "serious"
 
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
@@ -63,6 +68,7 @@ text = "（回頭看了一眼帳篷，舉起彎刀）小的，餓。包袱留下
 script = ExtResource("1_line")
 speaker = "瑪琳"
 text = "（抽出武器）看來談不攏了。"
+face = "serious"
 
 [resource]
 script = ExtResource("2_entry")

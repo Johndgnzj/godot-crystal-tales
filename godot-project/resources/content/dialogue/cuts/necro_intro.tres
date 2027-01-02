@@ -21,6 +21,7 @@ stage = PackedStringArray("player face necro", "necro face 900 384")
 script = ExtResource("1_nec_l")
 speaker = "瑪琳"
 text = "（壓低聲音）哥……那個人後面，全是骷髏。"
+face = "worry"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_nec_l")
@@ -39,6 +40,7 @@ stage = PackedStringArray("necro face player")
 script = ExtResource("1_nec_l")
 speaker = "路德"
 text = "（指著那些戴礦工帽的骷髏）這些礦工——是你把他們變成這樣的嗎！他們有家人在等！"
+face = "pain"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_nec_l")
@@ -49,6 +51,7 @@ text = "（沉默片刻，聲音裡沒有得意，只有疲憊）家人再怎麼
 script = ExtResource("1_nec_l")
 speaker = "路德"
 text = "所以別人的命，就可以拿來試嗎！"
+face = "pain"
 
 [sub_resource type="Resource" id="L9"]
 script = ExtResource("1_nec_l")

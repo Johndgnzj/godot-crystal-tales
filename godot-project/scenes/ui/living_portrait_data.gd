@@ -294,6 +294,12 @@ const RIGS := {
 			["hair_r", Vector2(576, 40), "head", Vector2(600, 80), 0.6, 4.3, 1.3, 1.3, 0.25],
 			["hair_l", Vector2(348, 29), "head", Vector2(590, 80), 0.6, 3.8, 0.2, 1.3, 0.25],
 		],
+		"faces": {
+			"serious": {"mouth": "shut", "lid": 12.0, "layers": {"face": Vector2(431, 94), "white_l": Vector2(474, 275), "iris_l": Vector2(490, 269), "white_r": Vector2(593, 268), "iris_r": Vector2(599, 263), "lid_l": Vector2(473, 261), "lash_l": Vector2(460, 263), "lid_r": Vector2(592, 254), "lash_r": Vector2(582, 257), "shut_l": Vector2(455, 260), "shut_r": Vector2(579, 253), "brow_l": Vector2(459, 248), "brow_r": Vector2(570, 241), "mouth_open": Vector2(519, 321), "mouth_shut": Vector2(519, 321)}},
+			"worry": {"mouth": "shut", "lid": 19.0, "layers": {"face": Vector2(431, 94), "white_l": Vector2(473, 267), "iris_l": Vector2(494, 275), "white_r": Vector2(591, 256), "iris_r": Vector2(600, 265), "lid_l": Vector2(472, 253), "lash_l": Vector2(456, 254), "lid_r": Vector2(591, 242), "lash_r": Vector2(582, 242), "shut_l": Vector2(455, 251), "shut_r": Vector2(579, 241), "brow_l": Vector2(461, 226), "brow_r": Vector2(573, 222), "mouth_open": Vector2(518, 321), "mouth_shut": Vector2(518, 322)}},
+			"sad": {"mouth": "shut", "lid": 12.0, "layers": {"face": Vector2(431, 94), "white_l": Vector2(474, 281), "iris_l": Vector2(489, 277), "white_r": Vector2(591, 274), "iris_r": Vector2(598, 266), "lid_l": Vector2(473, 267), "lash_l": Vector2(454, 265), "lid_r": Vector2(590, 260), "lash_r": Vector2(579, 257), "shut_l": Vector2(453, 262), "shut_r": Vector2(575, 253), "brow_l": Vector2(462, 234), "brow_r": Vector2(570, 230), "mouth_open": Vector2(518, 321), "mouth_shut": Vector2(518, 322)}},
+			"pain": {"mouth": "shut", "lid": 6.0, "layers": {"face": Vector2(431, 94), "white_l": Vector2(477, 287), "iris_l": Vector2(492, 272), "white_r": Vector2(590, 272), "iris_r": Vector2(599, 259), "lid_l": Vector2(476, 273), "lash_l": Vector2(456, 270), "lid_r": Vector2(589, 258), "lash_r": Vector2(581, 258), "shut_l": Vector2(455, 269), "shut_r": Vector2(578, 255), "brow_l": Vector2(457, 257), "brow_r": Vector2(563, 237), "mouth_open": Vector2(517, 320), "mouth_shut": Vector2(518, 320)}},
+		},
 	},
 	"marin": {
 		"size": Vector2(1086, 1448),

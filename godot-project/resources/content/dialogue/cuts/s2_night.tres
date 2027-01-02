@@ -22,6 +22,7 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（爸媽房裡的燈還亮著……卻沒有人說話。）"
 style = "scene"
+face = "worry"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
@@ -66,6 +67,7 @@ speaker = "路德"
 text = "（躺在床上，盯著天花板）……沒有下次，是嗎。"
 style = "scene"
 hold = 0.8
+face = "sad"
 
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")

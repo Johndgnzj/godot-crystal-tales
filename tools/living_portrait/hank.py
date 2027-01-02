@@ -20,6 +20,7 @@ RR=[(428,1083),(530,1083),(560,1200),(560,1452),(540,1452),(500,1380),(470,1280)
 TO=[(150,300),(950,300),(950,950),(875,1062),(790,1062),(775,990),(690,1000),(505,1000),(500,974),(325,960),(314,1058),(205,1005),(150,900)]
 body=(Y>270)*1.0
 c.stack([("legs",body*(Y>950),na),("robe_l",RL,na),("robe_r",RR,na),("sash",SH,na),("belt",BT,na),("torso",poly(TO,.8)*body,na),("sword",SW,None),("arms",AR,None)],over=poly(jaw,.8))
+c.erase(("hair",),[[(583, 187), (610, 187), (610, 207), (583, 207)], [(459, 205), (472, 205), (472, 226), (459, 226)]])   # 瀏海上殘留的眉毛筆觸，換表情時會露出來
 ORDER=["hair_back","legs","robe_l","robe_r","sash","belt","torso","sword","arms","face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_l","brow_r","mouth_open","mouth_shut","hair","beard","moustache"]
 PAD=("legs","robe_l","robe_r","sash","sword")
 if __name__=="__main__":

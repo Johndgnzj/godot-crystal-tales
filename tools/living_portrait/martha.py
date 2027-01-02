@@ -25,6 +25,7 @@ HD=[(394,1092),(418,1076),(452,1083),(475,1101),(492,1096),(516,1125),(542,1140)
 BT=[(380,874),(650,880),(628,947),(390,937)]
 body=(Y>392)*1.0*(1-poly(EL,1))*(1-poly(ER,1))
 c.stack([("dress",body*(Y>900),na),("torso",body*np.clip((915-Y)/2,0,1),na),("belt",BT,na),("sleeve_l",S1,None),("sleeve_r",S2,None),("hands",HD,None),("shawl_l",SLL,None),("shawl_m",SLM,None),("shawl_r",SLR,None),("brooch",BR,None)],over=poly(jaw,.8))
+c.erase(("hair_l", "hair_r", "lock_l", "lock_r"),[[(577, 271), (589, 271), (589, 277.5), (577, 277)], [(456, 302), (466, 295.5), (467, 299.5), (457, 306.5)]])   # 瀏海上殘留的眉毛筆觸，換表情時會露出來
 ORDER=["hair_back","dress","torso","belt","sleeve_l","sleeve_r","hands","shawl_l","shawl_m","shawl_r","brooch","bun","face","white_l","iris_l","white_r","iris_r","lid_l","lash_l","lid_r","lash_r","shut_l","shut_r","brow_l","brow_r","mouth_open","mouth_shut","ear_l","ear_r","hair_l","hair_r","lock_l","lock_r"]
 PAD=("dress","sleeve_r","shawl_l","shawl_r")
 if __name__=="__main__":

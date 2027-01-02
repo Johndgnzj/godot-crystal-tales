@@ -29,22 +29,26 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（那是……一直掛在牆上的那把劍。）"
 stage = PackedStringArray("hank face player")
+face = "serious"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "爸……那不是你的——"
+face = "worry"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "漢克"
 text = "（沉默了一會兒，把劍塞進他懷裡）拿去。放在牆上，只會積灰。"
+face = "sad"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "漢克"
 text = "這把陪我走過不少地方。……別死在外面。"
 hold = 0.6
+face = "sad"
 
 [sub_resource type="Resource" id="L8"]
 script = ExtResource("1_line")
@@ -56,11 +60,13 @@ sfx = "learn.mp3"
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（雙手捧著劍，比想像中沉得多）……爸沒有說「不准去」。"
+face = "serious"
 
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（鎮上還有人能幫忙。先把行裝備齊，再去公會看看有沒有亞倫大哥的消息。）"
+face = "serious"
 
 [resource]
 script = ExtResource("2_cut")

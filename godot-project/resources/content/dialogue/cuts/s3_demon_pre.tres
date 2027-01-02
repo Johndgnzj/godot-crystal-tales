@@ -21,6 +21,7 @@ stage = PackedStringArray("player face 430 645", "view dim 2.2")
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（沒有風……火怎麼往裡面歪？胸口也好燙……是希雅修女說的那個記號？）"
+face = "worry"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
@@ -36,16 +37,19 @@ script = ExtResource("1_line")
 speaker = "亞倫"
 text = "（笑容瞬間消失，擋到路德身前）路德，退後。"
 stage = PackedStringArray("player walk 290 655")
+face = "serious"
 
 [sub_resource type="Resource" id="L6"]
 script = ExtResource("1_line")
 speaker = "路德"
 text = "那、那是什麼——"
+face = "worry"
 
 [sub_resource type="Resource" id="L7"]
 script = ExtResource("1_line")
 speaker = "亞倫"
 text = "不知道。（拔劍）所以，更要跑。"
+face = "serious"
 
 [resource]
 script = ExtResource("2_entry")

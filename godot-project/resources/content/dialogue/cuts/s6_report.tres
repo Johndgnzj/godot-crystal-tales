@@ -14,12 +14,14 @@ script = ExtResource("1_line")
 speaker = "路德"
 text = "（那道光保護了我……為什麼沒有保護瑪琳。）"
 stage = PackedStringArray("player face 583 1100")
+face = "sad"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "緹娜"
 text = "（聽完回報，神色凝重）礦工、黑水晶、還有那個術士……這已經不是我們分處扛得住的事了。我今晚就寫信給休斯城總部。他們不回，我就再寄，寄到有人回為止。"
 stage = PackedStringArray("tina at 540 945", "tina face player", "player face tina", "shea face tina")
+face = "serious"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
@@ -28,6 +30,7 @@ text = "（邊寫邊念）找到亞倫大哥。解開瑪琳的咒印。查清黑
 image = "res://assets/cg/cg_s6_report.png"
 style = "scene"
 hold = 0.8
+face = "serious"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")

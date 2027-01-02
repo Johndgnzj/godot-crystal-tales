@@ -7,21 +7,25 @@
 script = ExtResource("1_line")
 speaker = "路德"
 text = "（推開公會的門，幾乎站不穩）緹娜姐……礦山裡面……亞倫大哥他——！"
+face = "pain"
 
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = "緹娜"
 text = "（從櫃檯後繞出來扶住他）慢慢說。我聽著，每一句都說完。"
+face = "worry"
 
 [sub_resource type="Resource" id="L3"]
 script = ExtResource("1_line")
 speaker = "緹娜"
 text = "（聽完，握筆的手慢慢收緊）……馬上封鎖礦山。通知總部，標最高警戒！"
+face = "serious"
 
 [sub_resource type="Resource" id="L4"]
 script = ExtResource("1_line")
 speaker = "緹娜"
 text = "（蹲到路德面前，放柔聲音）你完成他的委託了。剩下的先交給我們——回家吧，現在就回去。"
+face = "worry"
 
 [sub_resource type="Resource" id="L5"]
 script = ExtResource("1_line")
