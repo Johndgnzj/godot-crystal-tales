@@ -28,16 +28,14 @@ var _side := {}                      # 這段對話中每個人固定站的邊�
 var _live: LivingPortrait            # 正在說話的會動立繪
 var _lives := {}                     # 這個場景用過的會動立繪，換回同一人時不重建
 
-# 立繪幾何（1280x720）：與屋內立繪同大（畫面高×0.82），左右各一個位置、下半身在對話框後面。
-# 有事件 CG 時縮小、擱在對話框上緣，免得蓋住 CG。
-const PORTRAIT_H := 590.0
-const PORTRAIT_CG_H := 380.0
-const PORTRAIT_MAX_W := 470.0
-const PORTRAIT_X := 14.0            # 離左右邊緣的距離
+# 立繪幾何（1280x720）：所有人同一個比例尺、站在同一條看不見的地面上，照身高呈現高矮（PortraitMap.BODY）。
+# 左右各一個位置，容器裁在對話框上緣；有事件 CG 時整組縮小，免得蓋住 CG。
+const PORTRAIT_CM := 5.3             # 1 公分畫幾像素
+const PORTRAIT_FLOOR_Y := 1010.0
+const PORTRAIT_CG_SCALE := 0.64
+const PORTRAIT_X := 62.0             # 離左右邊緣的距離；對齊對話框
 const PORTRAIT_DIM := Color(0.5, 0.5, 0.56)
-const PORTRAIT_BASELINE_Y := 720.0
-const PORTRAIT_BOX_Y := 540.0
-const PORTRAIT_BUST := ["goblin_chief"]   # 只有半身圖，沒有下半身
+const PORTRAIT_BOX_Y := 540.0        # 對話框上緣
 const DAWN := Color(1.55, 1.38, 1.12)
 const TIMECARD_HOLD := 1.8       ## 字卡沒指定 hold 時的最短停留
 
@@ -272,15 +270,13 @@ func _exit_tree() -> void:
 
 func _place(i: int, cg: bool) -> void:
 	var tex := _slots[i].texture
-	var ratio := 0.75 if tex == null else tex.get_size().aspect()   # 分層立繪都是 3:4
-	var h := minf(PORTRAIT_CG_H if cg else PORTRAIT_H, PORTRAIT_MAX_W / ratio)
-	var w := h * ratio
+	var body: Array = PortraitMap.BODY[_who[i]]
+	var k := PORTRAIT_CM * (PORTRAIT_CG_SCALE if cg else 1.0)
+	var floor_y := PORTRAIT_BOX_Y + (PORTRAIT_FLOOR_Y - PORTRAIT_BOX_Y) * PORTRAIT_CG_SCALE if cg else PORTRAIT_FLOOR_Y
+	var h: float = k * body[0] / body[1]
+	var w := h * (0.75 if tex == null else tex.get_size().aspect())   # 分層立繪都是 3:4
 	_slots[i].size = Vector2(w, h)
-	# 半身圖擱在對話框上緣，免得臉被遮住；再往內移到框的範圍內，不露出底邊
-	var bust: bool = _who[i] in PORTRAIT_BUST
-	var x := 62.0 if bust else PORTRAIT_X
-	_slots[i].position = Vector2(x if i == 0 else _portrait.size.x - x - w, \
-			(PORTRAIT_BOX_Y if cg or bust else PORTRAIT_BASELINE_Y) - h)
+	_slots[i].position = Vector2(PORTRAIT_X if i == 0 else _portrait.size.x - PORTRAIT_X - w, floor_y - k * body[0] - body[2] * h)
 	if tex == null: _lives[_who[i]].size = _slots[i].size
 
 
